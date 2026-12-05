@@ -852,4 +852,7 @@
     <string name="bar_menu">Menú</string>
     <string name="bar_map">Mapa</string>
     <string name="bar_talk">Hablar</string>
+    <string name="key_like">Me gusta</string>
+    <string name="key_shuffle">Aleatorio</string>
+    <string name="key_queue">Cola</string>
 </resources>

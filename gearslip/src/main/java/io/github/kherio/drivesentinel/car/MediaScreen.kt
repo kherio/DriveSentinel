@@ -186,7 +186,7 @@ fun MediaScreen(app: MediaApp, onExit: () -> Unit) {
                     stringResource(R.string.media_search, app.label),
                     { searching = true },
                     colors = GsColors(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurface),
-                    size = 44.dp,
+                    size = 52.dp,
                     shape = MaterialTheme.shapes.large,
                 )
             }
@@ -194,7 +194,7 @@ fun MediaScreen(app: MediaApp, onExit: () -> Unit) {
         val tabContent: @Composable (Modifier) -> Unit = { contentModifier ->
             Box(contentModifier) {
                 when (tab) {
-                    Tab.NOW_PLAYING -> StageControls(now, media, Modifier.fillMaxSize().padding(bottom = barInset))
+                    Tab.NOW_PLAYING -> StageControls(now, media, Modifier.fillMaxSize().padding(bottom = barInset)) { tab = Tab.QUEUE }
                     Tab.BROWSE -> BrowsePanel(browse, media, app.label, Modifier.fillMaxSize().padding(bottom = barTop))
                     Tab.QUEUE -> QueuePanel(queue, now, media, Modifier.fillMaxSize().padding(bottom = barTop))
                     Tab.LYRICS -> LyricsPanel(now, Modifier.fillMaxSize().padding(bottom = barInset))
@@ -430,18 +430,18 @@ private fun SearchStatus(search: CarMedia.Search, appLabel: String, onDismiss: (
 private fun MediaTab(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     GsIconBox(
         onClick = onClick,
-        modifier = modifier.height(44.dp),
-        colors = if (selected) GsColors(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
+        modifier = modifier.height(52.dp),
+        colors = if (selected) GsColors(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
         else GsColors(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurface),
         shape = MaterialTheme.shapes.large,
         latched = selected,
     ) {
         Text(
             label,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = MaterialTheme.typography.titleSmall.fontSize),
+            autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = MaterialTheme.typography.titleMedium.fontSize),
             modifier = Modifier.padding(horizontal = 8.dp),
         )
     }
@@ -707,7 +707,7 @@ private fun CoverArt(art: android.graphics.Bitmap?, modifier: Modifier, alignmen
  * like, shuffle, repeat and the app's own buttons.
  */
 @Composable
-private fun StageControls(now: NowPlaying, media: CarMedia, modifier: Modifier) {
+private fun StageControls(now: NowPlaying, media: CarMedia, modifier: Modifier, onQueue: () -> Unit) {
     BoxWithConstraints(modifier) {
         // Short of height (a small screen, or Extra large size), the title steps down a size.
         val compact = maxHeight < 360.dp
@@ -741,15 +741,26 @@ private fun StageControls(now: NowPlaying, media: CarMedia, modifier: Modifier) 
                 }
             }
             PlayerProgress(now, media, Modifier.fillMaxWidth().padding(top = if (compact) 4.dp else 12.dp), showTimes = showTimes, timeStyle = MaterialTheme.typography.titleLarge)
-            // What's left goes to the buttons: play takes about half of it, the row below a third,
-            // and neither grows past what a row of them fits across.
+            // What's left goes to the buttons: play takes about half of it, the keys below a third,
+            // and neither grows past what a row of them fits across. The keys get their names when
+            // there is height and width enough for them to be read.
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 val gap = (maxHeight * 0.08f).coerceIn(6.dp, 20.dp)
-                val play = minOf(maxHeight * 0.5f, maxWidth / 3.2f, 128.dp).coerceAtLeast(56.dp)
-                val mode = minOf(maxHeight * 0.32f, maxWidth / 6.5f, 80.dp).coerceAtLeast(44.dp)
+                val labelled = maxHeight >= 150.dp && maxWidth >= 380.dp
+                val key = if (labelled) (maxHeight * 0.36f).coerceIn(60.dp, 88.dp)
+                else minOf(maxHeight * 0.32f, maxWidth / 6.5f, 80.dp).coerceAtLeast(44.dp)
+                val play = (if (labelled) minOf(maxHeight - key - gap, maxWidth / 3.2f, 128.dp) else minOf(maxHeight * 0.5f, maxWidth / 3.2f, 128.dp))
+                    .coerceAtLeast(56.dp)
                 Column(verticalArrangement = Arrangement.spacedBy(gap), horizontalAlignment = Alignment.CenterHorizontally) {
-                    TransportRow(now, media, skip = play / 1.5f, playScale = 1.5f, modifier = Modifier.fillMaxWidth())
-                    PlayModeRow(now, media, size = mode, modifier = Modifier.fillMaxWidth(), maxOther = 2)
+                    TransportRow(now, media, skip = play / 1.35f, playScale = 1.35f, modifier = Modifier.fillMaxWidth())
+                    PlayModeRow(
+                        now, media, size = key, modifier = Modifier.fillMaxWidth(),
+                        // The queue key takes the place of the app's own extra buttons where names show.
+                        maxOther = if (labelled) 0 else 2,
+                        arrangement = if (labelled) Arrangement.spacedBy(10.dp) else Arrangement.SpaceEvenly,
+                        labelled = labelled,
+                        onQueue = onQueue.takeIf { labelled },
+                    )
                 }
             }
         }
