@@ -175,6 +175,7 @@ internal fun CarNavBar(navigator: CarNavigator) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(NAV_BAR_HEIGHT).padding(horizontal = 10.dp)) {
             // Labels need room: on a narrow or short screen the buttons are icons alone.
             val labelled = !LocalShortScreen.current && maxWidth >= LABELS_MIN_WIDTH
+            val roomForExtraApp = maxWidth >= EXTRA_APP_MIN_WIDTH
             val mediaFallback = AppUsage.startMedia
             val ranked by AppUsage.ranked.collectAsState()
             val usable = entries.filter { it.componentId != null && it.template?.isNavigation != true && it.builtIn !== BuiltInApps.Exit }
@@ -196,7 +197,7 @@ internal fun CarNavBar(navigator: CarNavigator) {
                 NavHomeButton(navigator, entries, running, labelled)
                 slotIds.forEach { id -> usable[id]?.let { NavEntryIcon(it, running, navigator, frame, labelled) } }
                 // On a wide screen there is room for one more: something open that has no place yet.
-                if (maxWidth >= EXTRA_APP_MIN_WIDTH) {
+                if (roomForExtraApp) {
                     running.keys.firstOrNull { it !in slotIds && running[it] != RunningSlot.NAV && it in usable }
                         ?.let { usable[it] }
                         ?.let {
