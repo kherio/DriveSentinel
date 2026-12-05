@@ -102,9 +102,9 @@
       bind it and read what it shows (docs/BUILDING_APPS.md, "Gearslip apps").
     -->
     <permission
-        android:name="app.seb3thehacker.gearslip.permission.BIND_APP"
+        android:name="${applicationId}.permission.BIND_APP"
         android:protectionLevel="signature" />
-    <uses-permission android:name="app.seb3thehacker.gearslip.permission.BIND_APP" />
+    <uses-permission android:name="${applicationId}.permission.BIND_APP" />
 
     <uses-feature android:name="android.hardware.usb.accessory" android:required="true" />
 
@@ -251,7 +251,7 @@
         <activity
             android:name=".ui.ManageSpaceActivity"
             android:exported="true"
-            android:label="Gearslip storage" />
+            android:label="DriveSentinel storage" />
 
         <activity
             android:name=".PermissionActivity"
@@ -350,7 +350,7 @@
         <service
             android:name=".mirror.TouchRelayService"
             android:exported="true"
-            android:label="Gearslip car touch"
+            android:label="DriveSentinel car touch"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -367,7 +367,7 @@
         <service
             android:name=".notify.GearslipNotificationListener"
             android:exported="true"
-            android:label="Gearslip notifications"
+            android:label="DriveSentinel notifications"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -383,7 +383,7 @@
         <service
             android:name=".call.GearslipCallScreening"
             android:exported="true"
-            android:label="Gearslip calls"
+            android:label="DriveSentinel calls"
             android:permission="android.permission.BIND_SCREENING_SERVICE">
             <intent-filter>
                 <action android:name="android.telecom.CallScreeningService" />

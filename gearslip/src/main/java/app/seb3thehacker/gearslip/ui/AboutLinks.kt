@@ -11,7 +11,6 @@ import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Edit
@@ -44,8 +43,7 @@ internal object GearslipLinks {
     const val PAYMENT_LINK = ""
     /** Gearslip's Monero address. Its row stays hidden while this is empty. */
     const val MONERO = "44gTVxQJY3cirBJ41J5i1bPUVnSkTMhn9esSp1kg9MHwJ3TUz8tkkigUTKwiok5zA5RZvNxyM4pqkAfPs79pPLfaNG21pCn"
-    const val MATRIX = "https://matrix.to/#/!mf0_mgBd5KqKpc9FfX_wHp1jFCcwAtPrndIn_oGIyMk?via=matrix.org"
-    const val SOURCE = "https://github.com/twinksoftware/gearslip"
+    const val SOURCE = "https://github.com/kherio/DriveSentinel"
     const val CARS = "$SOURCE/blob/main/CARS.md"
     const val PRIVACY = "$SOURCE/blob/main/PRIVACY.md"
     const val TRANSLATE = "https://hosted.weblate.org/engage/gearslip/"
@@ -164,14 +162,6 @@ internal fun AboutLinkRows() {
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-    SettingsRow(
-        stringResource(R.string.about_matrix),
-        Modifier.clickable { GearslipLinks.open(context, GearslipLinks.MATRIX) },
-        subtitle = stringResource(R.string.about_matrix_sub),
-        icon = Icons.AutoMirrored.Filled.Send,
-        trailing = arrow,
-    )
-    SettingsDivider()
     SettingsRow(
         stringResource(R.string.about_translate),
         Modifier.clickable { GearslipLinks.open(context, GearslipLinks.TRANSLATE) },

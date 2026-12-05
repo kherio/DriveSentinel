@@ -180,7 +180,7 @@ class GearslipAppSession(context: Context, val component: ComponentName) {
                         if (!alive.get() || mine != request.get()) return
                         val parsed = GearslipScreen.parse(screenJson)
                         if (parsed == null) {
-                            Log.w(TAG, "${component.packageName} sent a screen Gearslip can't read")
+                            Log.w(TAG, "${component.packageName} sent a screen DriveSentinel can't read")
                             if (screenFlow.value == null) fail(Reason.BAD_SCREEN)
                             return
                         }

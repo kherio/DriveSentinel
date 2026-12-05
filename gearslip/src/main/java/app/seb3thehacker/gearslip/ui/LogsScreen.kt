@@ -161,7 +161,7 @@ fun LogsScreen(onBack: () -> Unit) {
 private fun shareLog(context: android.content.Context, uri: android.net.Uri) {
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/plain")
-        .putExtra(Intent.EXTRA_SUBJECT, "Gearslip log")
+        .putExtra(Intent.EXTRA_SUBJECT, "DriveSentinel log")
         .putExtra(Intent.EXTRA_STREAM, uri)
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     context.startActivity(Intent.createChooser(send, "Share log"))

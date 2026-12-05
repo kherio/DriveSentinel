@@ -1,3 +1,5 @@
+> DriveSentinel note: this is Gearslip's privacy policy. DriveSentinel builds have no statistics server, so no usage notes are sent, and updates come from github.com/kherio/DriveSentinel.
+
 # Privacy policy
 
 Gearslip belongs to Twink Software LLC ("we"). This policy says what Gearslip sends off your

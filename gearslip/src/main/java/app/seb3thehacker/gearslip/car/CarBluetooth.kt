@@ -223,7 +223,7 @@ object CarBluetooth {
                 log.i("the car is keeping its screen, and its Bluetooth isn't connected to the phone")
                 if (app.seb3thehacker.gearslip.SessionStatus.state.value.phase == app.seb3thehacker.gearslip.SessionStatus.Phase.CONNECTING) {
                     app.seb3thehacker.gearslip.SessionStatus.connecting(
-                        "Connect the phone's Bluetooth to $name. Some cars only show Gearslip once it is connected.",
+                        "Connect the phone's Bluetooth to $name. Some cars only show DriveSentinel once it is connected.",
                     )
                 }
             }

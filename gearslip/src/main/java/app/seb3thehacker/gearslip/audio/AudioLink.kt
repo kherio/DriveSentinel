@@ -411,7 +411,7 @@ class AudioLink(
         if (!ready || started) return
         if (asksFocus && !focusRequested && !screenUp()) {
             // Asked now, the car says LOSS at once and the music never plays: wait for the screen.
-            if (!waitingForScreen) GearslipLog.i("$tag: the car isn't showing Gearslip yet - holding the music until it does")
+            if (!waitingForScreen) GearslipLog.i("$tag: the car isn't showing DriveSentinel yet - holding the music until it does")
             waitingForScreen = true
             return
         }

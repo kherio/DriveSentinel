@@ -98,7 +98,7 @@ class AudioCaptureService : Service() {
             startForeground(NOTIFICATION_ID, notification(), if (micGranted) withMic else projectionOnly)
         } catch (e: SecurityException) {
             if (!micGranted) throw e
-            GearslipLog.w("audio: Android won't let Gearslip claim the microphone from the background, so voice replies can't hear the driver with the phone locked this drive")
+            GearslipLog.w("audio: Android won't let DriveSentinel claim the microphone from the background, so voice replies can't hear the driver with the phone locked this drive")
             startForeground(NOTIFICATION_ID, notification(), projectionOnly)
         }
         ScreenShareGuard.lift(this)
@@ -249,7 +249,7 @@ class AudioCaptureService : Service() {
         )
         return Notification.Builder(this, CHANNEL)
             .setContentTitle("Playing to the car")
-            .setContentText("Gearslip is sending a media app's audio to the car.")
+            .setContentText("DriveSentinel is sending a media app's audio to the car.")
             .setSmallIcon(android.R.drawable.ic_lock_silent_mode_off)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, "Stop", stop).build())

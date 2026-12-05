@@ -61,7 +61,7 @@ object ServerAssistant {
         val reply = OwnServer.post(server, url, "application/json", request.toString().toByteArray())
         val text = runCatching {
             JSONObject(reply).getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content")
-        }.getOrElse { throw OwnServer.Failed("Your AI server sent back something Gearslip can't read.") }
+        }.getOrElse { throw OwnServer.Failed("Your AI server sent back something DriveSentinel can't read.") }
         parse(text)
     }
 
