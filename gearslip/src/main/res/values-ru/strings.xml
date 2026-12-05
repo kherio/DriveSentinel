@@ -99,8 +99,8 @@
     <string name="settings_title">Настройки</string>
     <string name="settings_whats_new">Что нового</string>
     <string name="settings_whats_new_sub">Читать заметки о выпуске %1$s на GitHub</string>
-    <string name="settings_support">Поддержать Gearslip</string>
-    <string name="settings_support_footer">Gearslip бесплатный, без рекламы и слежки. Ваша поддержка помогает ему жить.</string>
+    <string name="settings_support">Поддержать DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel бесплатный, без рекламы и слежки. Ваша поддержка помогает ему жить.</string>
     <string name="settings_usage_notes">Заметки об использовании</string>
     <string name="settings_updates">Обновления</string>
     <string name="settings_about">О приложении</string>
@@ -361,7 +361,7 @@
     <string name="donate_bmac">Угостите меня кофе</string>
     <string name="donate_card">Поддержать разово картой</string>
 
-    <string name="donate_body">Gearslip бесплатный, без рекламы и слежки. Если он помогает вам в дороге, ваша поддержка помогает ему жить.</string>
+    <string name="donate_body">DriveSentinel бесплатный, без рекламы и слежки. Если он помогает вам в дороге, ваша поддержка помогает ему жить.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">Для этого DriveSentinel нужен доступ к Bluetooth и Wi-Fi поблизости.</string>

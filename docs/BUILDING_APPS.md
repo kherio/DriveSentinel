@@ -13,7 +13,7 @@ Write a templated app when your app fits the Car App Library's templates, becaus
 and it also runs on Android Auto. Write a media app when you ship audio. Write a Gearslip app
 when you want a screen the Car App Library cannot describe.
 
-Gearslip's package name is `app.seb3thehacker.gearslip`. It declares
+Gearslip's package name is `io.github.kherio.drivesentinel`. It declares
 `android.car.permission.TEMPLATE_RENDERER`.
 
 ---
@@ -39,7 +39,7 @@ entry:
 ```xml
 <!-- res/values/arrays.xml -->
 <array name="hosts_allowlist">
-    <item>4cc56ebdd13a54d260eca9b7e2b2ae6b30e2f225bfda8f508f0709edf084948b,app.seb3thehacker.gearslip</item>
+    <item>4cc56ebdd13a54d260eca9b7e2b2ae6b30e2f225bfda8f508f0709edf084948b,io.github.kherio.drivesentinel</item>
 </array>
 ```
 
@@ -273,19 +273,19 @@ protocol version it speaks:
 <service
     android:name=".GearslipService"
     android:exported="true"
-    android:permission="app.seb3thehacker.gearslip.permission.BIND_APP">
+    android:permission="io.github.kherio.drivesentinel.permission.BIND_APP">
     <intent-filter>
-        <action android:name="app.seb3thehacker.gearslip.APP" />
+        <action android:name="io.github.kherio.drivesentinel.APP" />
     </intent-filter>
     <meta-data
-        android:name="app.seb3thehacker.gearslip.version"
+        android:name="io.github.kherio.drivesentinel.version"
         android:value="1" />
 </service>
 ```
 
 Gearslip scans for these services once per car session and shows each one as a tile in the
 launcher, under your application's own label and icon. To override either on the car screen, add
-`app.seb3thehacker.gearslip.label` or `app.seb3thehacker.gearslip.icon`.
+`io.github.kherio.drivesentinel.label` or `io.github.kherio.drivesentinel.icon`.
 
 Gearslip binds to any app that declares this service. It asks the driver for nothing, exactly as
 a head unit asks nothing before running an Android Auto app.
@@ -301,27 +301,15 @@ no state that a rebind cannot rebuild.
 
 ### The interface
 
-The [Gearslip SDK](https://github.com/twinksoftware/gearslip-sdk) holds these three files, a base
-service that answers the handshake, and builders for the screen model. It is licensed under
-Apache-2.0, so a closed-source app can use it too. Add it from JitPack:
-
-```kotlin
-// settings.gradle.kts: repositories { maven("https://jitpack.io") }
-implementation("com.github.twinksoftware:gearslip-sdk:1.0.0")
-```
-
-Then extend `GearslipAppService` and return a screen from `onGetScreen`. The SDK's sample app
-uses every part of version 1.
-
-To write the binder side yourself, copy these files into
-`src/main/aidl/app/seb3thehacker/gearslip/api/`.
+To write the binder side, copy these files into
+`src/main/aidl/io/github/kherio/drivesentinel/api/`.
 
 ```aidl
 // IGearslipApp.aidl
-package app.seb3thehacker.gearslip.api;
+package io.github.kherio.drivesentinel.api;
 
-import app.seb3thehacker.gearslip.api.IGearslipHost;
-import app.seb3thehacker.gearslip.api.IScreenCallback;
+import io.github.kherio.drivesentinel.api.IGearslipHost;
+import io.github.kherio.drivesentinel.api.IScreenCallback;
 
 interface IGearslipApp {
     /** Return the highest version both sides speak. Gearslip passes the version it offers. */
@@ -341,7 +329,7 @@ interface IGearslipApp {
 
 ```aidl
 // IGearslipHost.aidl
-package app.seb3thehacker.gearslip.api;
+package io.github.kherio.drivesentinel.api;
 
 interface IGearslipHost {
     /** Tell Gearslip the screen changed. It calls getScreen again. */
@@ -363,7 +351,7 @@ interface IGearslipHost {
 
 ```aidl
 // IScreenCallback.aidl
-package app.seb3thehacker.gearslip.api;
+package io.github.kherio.drivesentinel.api;
 
 interface IScreenCallback {
     void onScreen(String screenJson);
@@ -503,7 +491,7 @@ way, so no app can dial out through it.
 Send a broadcast, which suits automation apps:
 
 ```
-am broadcast -a app.seb3thehacker.gearslip.action.COMMAND -e text "play jazz"
+am broadcast -a io.github.kherio.drivesentinel.action.COMMAND -e text "play jazz"
 ```
 
 Or open a link, which suits assistants:
@@ -525,10 +513,10 @@ Add these lines to `<application>`:
 
 ```xml
 <meta-data
-    android:name="app.seb3thehacker.gearslip.works_with"
+    android:name="io.github.kherio.drivesentinel.works_with"
     android:value="true" />
 <meta-data
-    android:name="app.seb3thehacker.gearslip.about"
+    android:name="io.github.kherio.drivesentinel.about"
     android:resource="@string/gearslip_about" />
 ```
 
@@ -543,33 +531,10 @@ The flag is a label. Gearslip finds and runs your app the same way with or witho
 
 A Gearslip app (see "Gearslip apps" above) needs no flag. Gearslip marks it on its own.
 
-### In your README
-
-Add the badge. The wide one suits a download section or a website:
-
-[![Works with Gearslip](badge/works-with-gearslip-wide.svg)](https://twinksoftware.github.io/gearslip/works-with/?app=com.example.yourapp)
-
-```markdown
-[![Works with Gearslip](https://raw.githubusercontent.com/twinksoftware/gearslip/main/docs/badge/works-with-gearslip-wide.svg)](https://twinksoftware.github.io/gearslip/works-with/?app=com.example.yourapp)
-```
-
-The flat one fits in a row of README badges:
-
-[![Works with Gearslip](badge/works-with-gearslip.svg)](https://twinksoftware.github.io/gearslip/works-with/?app=com.example.yourapp)
-
-```markdown
-[![Works with Gearslip](https://raw.githubusercontent.com/twinksoftware/gearslip/main/docs/badge/works-with-gearslip.svg)](https://twinksoftware.github.io/gearslip/works-with/?app=com.example.yourapp)
-```
-
-Put your package name after `app=`. On a phone with Gearslip, the link opens your app's page in
-Gearslip. Anywhere else, it opens a web page about Gearslip.
-
 
 ---
 
 ## Further reading
 
 - [README.md](../README.md) - what Gearslip is.
-- [CONTRIBUTING.md](../CONTRIBUTING.md) - how to build Gearslip and report bugs.
-- [Android for Cars App Library](https://developer.android.com/training/cars/apps) - the
   reference for templated apps.

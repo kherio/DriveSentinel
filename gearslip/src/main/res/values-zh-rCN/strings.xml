@@ -99,8 +99,8 @@
     <string name="settings_title">设置</string>
     <string name="settings_whats_new">新功能</string>
     <string name="settings_whats_new_sub">在 GitHub 上阅读 %1$s 版本说明</string>
-    <string name="settings_support">支持 Gearslip</string>
-    <string name="settings_support_footer">Gearslip 免费，没有广告，也不追踪您。您的支持让它得以继续。</string>
+    <string name="settings_support">支持 DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel 免费，没有广告，也不追踪您。您的支持让它得以继续。</string>
     <string name="settings_usage_notes">使用记录</string>
     <string name="settings_updates">更新</string>
     <string name="settings_about">关于</string>
@@ -358,7 +358,7 @@
     <string name="donate_bmac">请我喝杯咖啡</string>
     <string name="donate_card">用银行卡捐助一次</string>
 
-    <string name="donate_body">Gearslip 免费，没有广告，也不追踪您。如果它帮您上了路，您的支持能让它继续下去。</string>
+    <string name="donate_body">DriveSentinel 免费，没有广告，也不追踪您。如果它帮您上了路，您的支持能让它继续下去。</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">此功能需要蓝牙和附近 Wi-Fi 的访问权限。</string>

@@ -12,9 +12,8 @@ NAME = re.compile(r"Gearslip(?![A-Za-z0-9_])")
 NEW = "DriveSentinel"
 MAIN = pathlib.Path("gearslip/src/main")
 
-# These refer to the original project or its author.
-KEEP_STRINGS = {"settings_support", "settings_support_footer", "donate_body",
-                "works_with_gearslip", "about_translate"}
+# Translations are managed by the original project.
+KEEP_STRINGS = {"about_translate"}
 KEEP_FILES = {"Changelog.kt", "SelfSignedCert.kt"}
 LITERAL = re.compile(r'"(?:\\.|[^"\\\n])*"')
 

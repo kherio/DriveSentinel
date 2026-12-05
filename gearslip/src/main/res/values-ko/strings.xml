@@ -99,8 +99,8 @@
     <string name="settings_title">설정</string>
     <string name="settings_whats_new">새로운 기능</string>
     <string name="settings_whats_new_sub">GitHub에서 %1$s 릴리스 노트 읽기</string>
-    <string name="settings_support">Gearslip 후원</string>
-    <string name="settings_support_footer">Gearslip은 무료이며 광고와 추적이 없습니다. 여러분의 후원으로 유지됩니다.</string>
+    <string name="settings_support">DriveSentinel 후원</string>
+    <string name="settings_support_footer">DriveSentinel은 무료이며 광고와 추적이 없습니다. 여러분의 후원으로 유지됩니다.</string>
     <string name="settings_usage_notes">사용 기록</string>
     <string name="settings_updates">업데이트</string>
     <string name="settings_about">정보</string>
@@ -358,7 +358,7 @@
     <string name="donate_bmac">커피 한 잔 사 주기</string>
     <string name="donate_card">카드로 한 번 후원</string>
 
-    <string name="donate_body">Gearslip은 무료이며 광고와 추적이 없습니다. 운전에 도움이 되었다면 후원으로 계속 이어 갈 수 있게 해 주세요.</string>
+    <string name="donate_body">DriveSentinel은 무료이며 광고와 추적이 없습니다. 운전에 도움이 되었다면 후원으로 계속 이어 갈 수 있게 해 주세요.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">이 기능을 사용하려면 블루투스 및 근처 Wi-Fi 액세스가 필요합니다.</string>

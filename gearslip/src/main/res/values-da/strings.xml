@@ -91,8 +91,8 @@
     <string name="settings_title">Indstillinger</string>
     <string name="settings_whats_new">Hvad er nyt</string>
     <string name="settings_whats_new_sub">Læs %1$s udgivelsesnoterne på GitHub</string>
-    <string name="settings_support">Støt Gearslip</string>
-    <string name="settings_support_footer">Gearslip er gratis, uden reklamer og uden sporing. Det er jeres støtte, der holder det kørende.</string>
+    <string name="settings_support">Støt DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel er gratis, uden reklamer og uden sporing. Det er jeres støtte, der holder det kørende.</string>
     <string name="settings_usage_notes">Bemærkninger til brugen</string>
     <string name="settings_updates">Opdateringer</string>
     <string name="settings_about">Om</string>

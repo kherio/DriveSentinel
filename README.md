@@ -2,10 +2,9 @@
 
 An open-source alternative to Android Auto on the phone side.
 
-DriveSentinel is a fork of [Gearslip](https://github.com/twinksoftware/Gearslip) by Twink Software
-LLC and contributors. All the core work is theirs. This fork is not affiliated with or endorsed by
-them. Report DriveSentinel problems [here](https://github.com/kherio/DriveSentinel/issues), not to
-the Gearslip project.
+DriveSentinel is a fork of Gearslip. Report problems
+[here](https://github.com/kherio/DriveSentinel/issues). The original copyright is in
+[NOTICE.md](NOTICE.md).
 
 > [!WARNING]
 > This is alpha software. It can drop the connection, freeze the car screen, or fail to start.
@@ -13,12 +12,11 @@ the Gearslip project.
 
 ## What differs from Gearslip
 
-- Name and application ID (`io.github.kherio.drivesentinel`).
+- Name, application ID, and code package (`io.github.kherio.drivesentinel`).
 - Updates come from this repository's releases.
 - Usage statistics have no server, so nothing is sent.
-- No donation pop-up. The support section still points to the original author.
-
-Code packages and the app protocol keep their Gearslip names, to make upstream merges easier.
+- No donation requests.
+- No developer page or SDK links.
 
 ## Limitations
 
@@ -41,7 +39,8 @@ previous one before installing.
 
 ## Syncing with upstream
 
-After merging upstream changes, run `python3 scripts/rebrand.py` to rename any new strings.
+After merging upstream changes, move new files into the `io/github/kherio/drivesentinel` package
+and run `python3 scripts/rebrand.py` to rename new strings.
 
 ## License
 
