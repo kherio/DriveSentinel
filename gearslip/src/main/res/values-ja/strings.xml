@@ -99,8 +99,8 @@
     <string name="settings_title">設定</string>
     <string name="settings_whats_new">新機能</string>
     <string name="settings_whats_new_sub">GitHub で %1$s のリリースノートを読む</string>
-    <string name="settings_support">Gearslip を支援</string>
-    <string name="settings_support_footer">Gearslip は無料で、広告もトラッキングもありません。皆さんの支援で続いています。</string>
+    <string name="settings_support">DriveSentinel を支援</string>
+    <string name="settings_support_footer">DriveSentinel は無料で、広告もトラッキングもありません。皆さんの支援で続いています。</string>
     <string name="settings_usage_notes">利用メモ</string>
     <string name="settings_updates">アップデート</string>
     <string name="settings_about">このアプリについて</string>
@@ -358,7 +358,7 @@
     <string name="donate_bmac">コーヒーをおごる</string>
     <string name="donate_card">カードで 1 回支援</string>
 
-    <string name="donate_body">Gearslip は無料で、広告もトラッキングもありません。ドライブの役に立っていたら、支援をお願いします。</string>
+    <string name="donate_body">DriveSentinel は無料で、広告もトラッキングもありません。ドライブの役に立っていたら、支援をお願いします。</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">これには Bluetooth と付近の Wi-Fi へのアクセスが必要です。</string>

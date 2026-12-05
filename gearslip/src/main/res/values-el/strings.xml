@@ -99,8 +99,8 @@
     <string name="settings_title">Ρυθμίσεις</string>
     <string name="settings_whats_new">Τι νέο υπάρχει</string>
     <string name="settings_whats_new_sub">Διαβάστε τις σημειώσεις έκδοσης %1$s στο GitHub</string>
-    <string name="settings_support">Υποστηρίξτε το Gearslip</string>
-    <string name="settings_support_footer">Το Gearslip είναι δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Η υποστήριξή σας το κρατά ζωντανό.</string>
+    <string name="settings_support">Υποστηρίξτε το DriveSentinel</string>
+    <string name="settings_support_footer">Το DriveSentinel είναι δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Η υποστήριξή σας το κρατά ζωντανό.</string>
     <string name="settings_usage_notes">Σημειώσεις χρήσης</string>
     <string name="settings_updates">Ενημερώσεις</string>
     <string name="settings_about">Πληροφορίες</string>
@@ -377,7 +377,7 @@
     <string name="donate_card">Μια δωρεά με κάρτα</string>
 
     <!--  -->
-    <string name="donate_body">Το Gearslip είναι δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Αν σας βοηθά να ξεκινήσετε, η υποστήριξή σας το κρατά ζωντανό.</string>
+    <string name="donate_body">Το DriveSentinel είναι δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Αν σας βοηθά να ξεκινήσετε, η υποστήριξή σας το κρατά ζωντανό.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">Το DriveSentinel χρειάζεται άδεια Bluetooth και πρόσβαση σε κοντινό Wi-Fi για αυτό.</string>

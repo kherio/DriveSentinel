@@ -99,8 +99,8 @@
     <string name="settings_title">Ayarlar</string>
     <string name="settings_whats_new">Yenilikler</string>
     <string name="settings_whats_new_sub">%1$s sürüm notlarını GitHub’da okuyun</string>
-    <string name="settings_support">Gearslip’i destekleyin</string>
-    <string name="settings_support_footer">Gearslip ücretsizdir, reklamsız ve takipsizdir. Desteğiniz onu ayakta tutar.</string>
+    <string name="settings_support">DriveSentinel’i destekleyin</string>
+    <string name="settings_support_footer">DriveSentinel ücretsizdir, reklamsız ve takipsizdir. Desteğiniz onu ayakta tutar.</string>
     <string name="settings_usage_notes">Kullanım notları</string>
     <string name="settings_updates">Güncellemeler</string>
     <string name="settings_about">Hakkında</string>
@@ -359,7 +359,7 @@
     <string name="donate_bmac">Bana bir kahve ısmarla</string>
     <string name="donate_card">Kartla bir kez bağış yap</string>
 
-    <string name="donate_body">Gearslip ücretsizdir, reklamsız ve takipsizdir. Sizi yola çıkarıyorsa desteğiniz onu ayakta tutar.</string>
+    <string name="donate_body">DriveSentinel ücretsizdir, reklamsız ve takipsizdir. Sizi yola çıkarıyorsa desteğiniz onu ayakta tutar.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">DriveSentinel’in bunun için Bluetooth ve yakındaki Wi-Fi erişimine ihtiyacı var.</string>

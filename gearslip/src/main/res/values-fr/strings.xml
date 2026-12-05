@@ -99,8 +99,8 @@
     <string name="settings_title">Paramètres</string>
     <string name="settings_whats_new">Nouveautés</string>
     <string name="settings_whats_new_sub">Lire les notes de version %1$s sur GitHub</string>
-    <string name="settings_support">Soutenir Gearslip</string>
-    <string name="settings_support_footer">Gearslip est gratuit, sans publicité ni pistage. Votre soutien le fait vivre.</string>
+    <string name="settings_support">Soutenir DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel est gratuit, sans publicité ni pistage. Votre soutien le fait vivre.</string>
     <string name="settings_usage_notes">Notes d’utilisation</string>
     <string name="settings_updates">Mises à jour</string>
     <string name="settings_about">À propos</string>
@@ -360,7 +360,7 @@
     <string name="donate_bmac">Offrez-moi un café</string>
     <string name="donate_card">Donner une fois par carte</string>
 
-    <string name="donate_body">Gearslip est gratuit, sans publicité ni pistage. S’il vous met sur la route, votre soutien le fait vivre.</string>
+    <string name="donate_body">DriveSentinel est gratuit, sans publicité ni pistage. S’il vous met sur la route, votre soutien le fait vivre.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">DriveSentinel a besoin de l’accès au Bluetooth et au Wi-Fi à proximité pour cela.</string>

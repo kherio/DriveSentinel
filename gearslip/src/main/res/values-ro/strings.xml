@@ -91,8 +91,8 @@
     <string name="settings_title">Setări</string>
     <string name="settings_whats_new">Noutăți</string>
     <string name="settings_whats_new_sub">Citește notele de lansare ale %1$s pe GitHub</string>
-    <string name="settings_support">Susține Gearslip</string>
-    <string name="settings_support_footer">Gearslip este gratuit, fără reclame și fără urmărire. Sprijinul tău ne ajută să continuăm.</string>
+    <string name="settings_support">Susține DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel este gratuit, fără reclame și fără urmărire. Sprijinul tău ne ajută să continuăm.</string>
     <string name="settings_usage_notes">Note privind utilizarea</string>
     <string name="settings_updates">Actualizări</string>
     <string name="settings_about">Despre</string>
@@ -327,7 +327,7 @@
     <string name="donate_title">Mă bucur că călătoria a fost reușită</string>
     <string name="donate_bmac">Cumpără-mi o cafea</string>
     <string name="donate_card">Fă o donație unică cu cardu</string>
-    <string name="donate_body">Gearslip este gratuit, fără reclame și fără urmărire. Dacă te ajută să pornești la drum, sprijinul tău îi permite să continue să funcționeze.</string>
+    <string name="donate_body">DriveSentinel este gratuit, fără reclame și fără urmărire. Dacă te ajută să pornești la drum, sprijinul tău îi permite să continue să funcționeze.</string>
     <string name="wireless_needs_permission">Pentru aceasta, DriveSentinel are nevoie de conexiune Bluetooth și de acces la o rețea Wi-Fi din apropiere.</string>
     <string name="wireless_enable_permission">Activează permisiunea „Dispozitive din apropiere”</string>
     <string name="wireless_connect">Conectare fără fir</string>

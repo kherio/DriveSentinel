@@ -61,7 +61,7 @@ val gitVersion: GitVersion = run {
 layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("gearslip"))
 
 android {
-    namespace = "app.seb3thehacker.gearslip"
+    namespace = "io.github.kherio.drivesentinel"
     compileSdk = 37
 
     defaultConfig {

@@ -99,8 +99,8 @@
     <string name="settings_title">Instellingen</string>
     <string name="settings_whats_new">Wat is er nieuw</string>
     <string name="settings_whats_new_sub">Lees de release notes van %1$s op GitHub</string>
-    <string name="settings_support">Steun Gearslip</string>
-    <string name="settings_support_footer">Gearslip is gratis, zonder advertenties en zonder tracking. Jouw steun houdt het draaiende.</string>
+    <string name="settings_support">Steun DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel is gratis, zonder advertenties en zonder tracking. Jouw steun houdt het draaiende.</string>
     <string name="settings_usage_notes">Gebruiksnotities</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_about">Over</string>
@@ -359,7 +359,7 @@
     <string name="donate_bmac">Trakteer me op koffie</string>
     <string name="donate_card">Eén keer geven per kaart</string>
 
-    <string name="donate_body">Gearslip is gratis, zonder advertenties en zonder tracking. Brengt het je op weg, dan houdt jouw steun het draaiende.</string>
+    <string name="donate_body">DriveSentinel is gratis, zonder advertenties en zonder tracking. Brengt het je op weg, dan houdt jouw steun het draaiende.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">DriveSentinel heeft hiervoor toegang tot Bluetooth en wifi in de buurt nodig.</string>

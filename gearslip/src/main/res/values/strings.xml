@@ -98,7 +98,7 @@
     <string name="recommended_about_antennapod">Podcasts, chapters and all.</string>
     <string name="recommended_about_rfsentinel">Spots trackers and cameras nearby.</string>
     <!-- The mark on apps that declare they work with Gearslip, and the list's heading for them. -->
-    <string name="works_with_gearslip">Works with Gearslip</string>
+    <string name="works_with_gearslip">Works with DriveSentinel</string>
     <!-- One app's page, opened from Recommended apps. %1$s is the app's name. -->
     <string name="app_page_on_car">DriveSentinel shows it on the car screen.</string>
     <string name="app_page_get_hint">Install it, and DriveSentinel shows it on the car screen.</string>
@@ -110,8 +110,8 @@
     <string name="settings_title">Settings</string>
     <string name="settings_whats_new">What\'s new</string>
     <string name="settings_whats_new_sub">Read the %1$s release notes on GitHub</string>
-    <string name="settings_support">Support Gearslip</string>
-    <string name="settings_support_footer">Gearslip is free, with no ads and no tracking. Your support keeps it going.</string>
+    <string name="settings_support">Support DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel is free, with no ads and no tracking. Your support keeps it going.</string>
     <string name="settings_usage_notes">Usage notes</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_about">About</string>
@@ -455,7 +455,7 @@
     <string name="donate_card">Give once by card</string>
 
     <!--  -->
-    <string name="donate_body">Gearslip is free, with no ads and no tracking. If it gets you on the road, your support keeps it going.</string>
+    <string name="donate_body">DriveSentinel is free, with no ads and no tracking. If it gets you on the road, your support keeps it going.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">DriveSentinel needs Bluetooth and nearby Wi-Fi access for this.</string>

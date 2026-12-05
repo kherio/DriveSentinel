@@ -169,7 +169,7 @@ mono_xml = f'''<?xml version="1.0" encoding="utf-8"?>
 </vector>
 '''
 
-out = '/tmp/claude-1000/-home-seb-AABrowser/dadb0938-9338-4349-968f-4a89bc8de777/scratchpad/icon'
+out = '/tmp/icon'
 open(f'{out}/ic_launcher_background.xml', 'w').write(bg_xml)
 open(f'{out}/ic_launcher_foreground.xml', 'w').write(fg_xml)
 open(f'{out}/ic_launcher_monochrome.xml', 'w').write(mono_xml)

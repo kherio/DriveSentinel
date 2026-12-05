@@ -99,8 +99,8 @@
     <string name="settings_title">الإعدادات</string>
     <string name="settings_whats_new">الجديد</string>
     <string name="settings_whats_new_sub">اقرأ ملاحظات إصدار %1$s على GitHub</string>
-    <string name="settings_support">ادعم Gearslip</string>
-    <string name="settings_support_footer">Gearslip مجاني، بلا إعلانات ولا تتبع. دعمك يبقيه مستمرًا.</string>
+    <string name="settings_support">ادعم DriveSentinel</string>
+    <string name="settings_support_footer">DriveSentinel مجاني، بلا إعلانات ولا تتبع. دعمك يبقيه مستمرًا.</string>
     <string name="settings_usage_notes">ملاحظات الاستخدام</string>
     <string name="settings_updates">التحديثات</string>
     <string name="settings_about">حول</string>
@@ -363,7 +363,7 @@
     <string name="donate_bmac">اشترِ لي قهوة</string>
     <string name="donate_card">تبرّع مرة بالبطاقة</string>
 
-    <string name="donate_body">Gearslip مجاني، بلا إعلانات ولا تتبع. إن كان يوصلك إلى الطريق، فدعمك يبقيه مستمرًا.</string>
+    <string name="donate_body">DriveSentinel مجاني، بلا إعلانات ولا تتبع. إن كان يوصلك إلى الطريق، فدعمك يبقيه مستمرًا.</string>
 
     <!-- Wireless -->
     <string name="wireless_needs_permission">يحتاج DriveSentinel إلى الوصول إلى البلوتوث وشبكات Wi-Fi القريبة لهذا.</string>
