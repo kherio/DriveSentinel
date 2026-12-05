@@ -58,7 +58,7 @@ object WirelessAuto {
             .addDeviceFilter(BluetoothDeviceFilter.Builder().setAddress(address).build())
             .setSingleDevice(true)
             .build()
-        log.i("auto-connect: asking Android to let Gearslip watch for ${WirelessLink.name(device)}")
+        log.i("auto-connect: asking Android to let DriveSentinel watch for ${WirelessLink.name(device)}")
         @Suppress("DEPRECATION")
         manager.associate(request, object : CompanionDeviceManager.Callback() {
             @Deprecated("Deprecated in Java")
@@ -160,13 +160,13 @@ object WirelessAuto {
         val since = System.currentTimeMillis() - prefs.getLong(KEY_LIVE_SINCE, 0L)
         prefs.edit().remove(KEY_LIVE_CAR).remove(KEY_LIVE_SINCE).apply()
         if (since !in 0..LIVE_FOR_MS) return
-        log.i("auto-connect: Gearslip ended in the middle of a drive and the car is still here - connecting again")
+        log.i("auto-connect: DriveSentinel ended in the middle of a drive and the car is still here - connecting again")
         carAppeared(context, address)
     }
 
     /** From [CarPresenceService]: the car is here, so bring Gearslip up to connect to it. */
     fun carAppeared(context: Context, address: String) {
-        log.i("auto-connect: a car Gearslip knows connected over Bluetooth")
+        log.i("auto-connect: a car DriveSentinel knows connected over Bluetooth")
         runCatching {
             context.startActivity(
                 Intent(context, GearslipActivity::class.java)
@@ -174,6 +174,6 @@ object WirelessAuto {
                     .putExtra(EXTRA_ADDRESS, address)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             )
-        }.onFailure { log.w("auto-connect: couldn't open Gearslip (${it.message})") }
+        }.onFailure { log.w("auto-connect: couldn't open DriveSentinel (${it.message})") }
     }
 }

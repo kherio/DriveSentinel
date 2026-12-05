@@ -233,7 +233,7 @@ class GearslipRunner(
      * the next connection, which then never got its VersionRequest until the cable was pulled.
      * No goodbye when the cable is already gone: there is nobody to tell.
      */
-    fun stop(why: String = "Gearslip ended it", goodbye: Boolean = true) {
+    fun stop(why: String = "DriveSentinel ended it", goodbye: Boolean = true) {
         if (goodbye && running && !stopped && (state == State.DONE || state == State.WAIT_SDR)) {
             sayGoodbye(why)
         } else {
@@ -606,7 +606,7 @@ class GearslipRunner(
         val icons = if (plainDiscovery) emptyList() else runCatching(phoneIcons).getOrDefault(emptyList())
         var body = ByteArray(0)
         icons.take(3).forEachIndexed { i, png -> body += Protobuf.bytesField(i + 1, png) } // small, medium, large icon
-        body += Protobuf.stringField(4, "Gearslip") + // label_text
+        body += Protobuf.stringField(4, "DriveSentinel") + // label_text
             Protobuf.stringField(5, Build.MODEL) // device_name
         if (!plainDiscovery) body += Protobuf.bytesField(6, Protobuf.stringField(1, java.util.UUID.randomUUID().toString())) // session ID
         send(MSG_SERVICE_DISCOVERY_REQUEST, body, encrypted = true)
@@ -765,7 +765,7 @@ class GearslipRunner(
         BluetoothAudioCheck.onCarFound()
         app.seb3thehacker.gearslip.car.CarEnvironment.appContext?.let { app.seb3thehacker.gearslip.shizuku.ShizukuSetup.recheckOnConnect(it) }
         if (CarSettings.pipesNow) {
-            if (!CarSettings.pipeAudio.value) log.i("this car turns Bluetooth music off, so music goes through Gearslip")
+            if (!CarSettings.pipeAudio.value) log.i("this car turns Bluetooth music off, so music goes through DriveSentinel")
             openChannel(media.serviceId)
             // Asked for here, on every connection. The car screen's own ask runs once per screen,
             // and a screen kept from the drive before never asked again: a reconnect played
@@ -1802,7 +1802,7 @@ class GearslipRunner(
                     send(MSG_PING_REQUEST, Protobuf.varintField(1, System.nanoTime() / 1_000), encrypted = true)
                 }.onFailure { return@Thread }
                 pingsSent++
-                if (pingsSent == 1) log.i("-> PingRequest (Gearslip pings the car once a second)")
+                if (pingsSent == 1) log.i("-> PingRequest (DriveSentinel pings the car once a second)")
                 try {
                     Thread.sleep(PHONE_PING_MS)
                 } catch (e: InterruptedException) {
@@ -1878,7 +1878,7 @@ class GearslipRunner(
             State.DONE -> SessionStatus.disconnected()
             State.WAIT_VERSION -> SessionStatus.failed(
                 "Head unit never started talking",
-                "The connection opened but the head unit sent nothing. Check the phone is set to use Gearslip for this USB accessory.",
+                "The connection opened but the head unit sent nothing. Check the phone is set to use DriveSentinel for this USB accessory.",
             )
             State.TLS_HANDSHAKE, State.WAIT_AUTH -> SessionStatus.failed(
                 "Connection dropped during setup",

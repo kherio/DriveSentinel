@@ -291,7 +291,7 @@ object DirectionsVoice {
             return
         }
         val wav = Wav.read(file) ?: run {
-            GearslipLog.w("guidance: text-to-speech gave audio Gearslip can't read")
+            GearslipLog.w("guidance: text-to-speech gave audio DriveSentinel can't read")
             return
         }
         speakWav(sink, wav, "a turn")

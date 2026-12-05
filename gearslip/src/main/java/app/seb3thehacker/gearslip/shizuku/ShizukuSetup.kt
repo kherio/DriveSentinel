@@ -69,7 +69,7 @@ object ShizukuSetup {
             val next = afterPermission
             afterPermission = null
             if (result == PackageManager.PERMISSION_GRANTED) next?.invoke()
-            else log.i("the driver didn't allow Gearslip to use Shizuku")
+            else log.i("the driver didn't allow DriveSentinel to use Shizuku")
         }
         refresh()
     }
@@ -107,7 +107,7 @@ object ShizukuSetup {
         init(context)
         refresh()
         if (!_granted.value && _state.value == State.READY) {
-            log.i("a one-time setup step is missing, and Shizuku is running, so Gearslip is putting it back")
+            log.i("a one-time setup step is missing, and Shizuku is running, so DriveSentinel is putting it back")
             grant()
         }
     }

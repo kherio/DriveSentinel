@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="touch_relay_description">Το Gearslip επιτρέπει την αναπαραγωγή των αγγιγμάτων από την οθόνη του αυτοκινήτου στο τηλέφωνο κατά τη διάρκεια του κατόπτρου οθόνης (mirroring). Το Gearslip δεν διαβάζει το περιεχόμενο της οθόνης.</string>
+    <string name="touch_relay_description">Το DriveSentinel επιτρέπει την αναπαραγωγή των αγγιγμάτων από την οθόνη του αυτοκινήτου στο τηλέφωνο κατά τη διάρκεια του κατόπτρου οθόνης (mirroring). Το DriveSentinel δεν διαβάζει το περιεχόμενο της οθόνης.</string>
 
     <!-- Setup guide -->
     <string name="guide_usage_title">Βοηθήστε άλλους οδηγούς.</string>
     <string name="guide_safety_title">Οδηγήστε με ασφάλεια.</string>
-    <string name="guide_safety_body">Το Gearslip είναι μη επίσημο. Κανένας κατασκευαστής αυτοκινήτων δεν το έφτιαξε ή το έλεγξε και μπορεί να αποτύχει χωρίς προειδοποίηση. Εγκαταστήστε το πριν φύγετε, μετά κρατήστε τα μάτια σας στον δρόμο.</string>
+    <string name="guide_safety_body">Το DriveSentinel είναι μη επίσημο. Κανένας κατασκευαστής αυτοκινήτων δεν το έφτιαξε ή το έλεγξε και μπορεί να αποτύχει χωρίς προειδοποίηση. Εγκαταστήστε το πριν φύγετε, μετά κρατήστε τα μάτια σας στον δρόμο.</string>
     <string name="guide_mic_title">Μικρόφωνο.</string>
-    <string name="guide_mic_body">Το Gearslip το χρησιμοποιεί για να στείλει τη μουσική σας στο αυτοκίνητο και να ακούσει όταν ζητήσετε κάτι ή απαντήσετε σε μήνυμα. Αυτό που λέτε παραμένει στο τηλέφωνο.</string>
+    <string name="guide_mic_body">Το DriveSentinel το χρησιμοποιεί για να στείλει τη μουσική σας στο αυτοκίνητο και να ακούσει όταν ζητήσετε κάτι ή απαντήσετε σε μήνυμα. Αυτό που λέτε παραμένει στο τηλέφωνο.</string>
     <string name="guide_location_title">Θέση.</string>
     <string name="guide_location_body">Ο χάρτης του αυτοκινήτου και οι αναζητήσεις κοντά το χρειάζονται. Χωρίς αυτό, το ταμπλό δεν δείχνει χάρτη.</string>
     <string name="guide_calendar_title">Ημερολόγιο.</string>
-    <string name="guide_calendar_body">Η οθόνη του αυτοκινήτου δείχνει την επόμενη σας εκδήλωση. Το Gearslip διαβάζει μόνο το ημερολόγιό σας.</string>
+    <string name="guide_calendar_body">Η οθόνη του αυτοκινήτου δείχνει την επόμενη σας εκδήλωση. Το DriveSentinel διαβάζει μόνο το ημερολόγιό σας.</string>
     <string name="guide_calls_title">Κλήσεις και επαφές.</string>
-    <string name="guide_calls_body">Το αυτοκίνητο δείχνει ποιος καλεί με το όνομα και η εφαρμογή Τηλέφωνο μπορεί να καλέσει έναν αριθμό ή μία από τις επαφές σας. Το Gearslip τις διαβάζει μόνο.</string>
+    <string name="guide_calls_body">Το αυτοκίνητο δείχνει ποιος καλεί με το όνομα και η εφαρμογή Τηλέφωνο μπορεί να καλέσει έναν αριθμό ή μία από τις επαφές σας. Το DriveSentinel τις διαβάζει μόνο.</string>
     <string name="guide_bluetooth_title">Bluetooth.</string>
-    <string name="guide_bluetooth_body">Την πρώτη φορά που θα το συνδέσετε, το Gearslip προσφέρει να ζευγώσει το τηλέφωνό σας με το αυτοκίνητο, ώστε οι κλήσεις να ακούγονται από τα ηχεία του.</string>
+    <string name="guide_bluetooth_body">Την πρώτη φορά που θα το συνδέσετε, το DriveSentinel προσφέρει να ζευγώσει το τηλέφωνό σας με το αυτοκίνητο, ώστε οι κλήσεις να ακούγονται από τα ηχεία του.</string>
     <string name="guide_notifications_title">Ειδοποιήσεις.</string>
-    <string name="guide_notifications_body">Όταν το Gearslip είναι συνδεδεμένο, δείχνει μια ειδοποίηση με κουμπί για διακοπή. Χωρίς αυτό, το Android την κρύβει.</string>
+    <string name="guide_notifications_body">Όταν το DriveSentinel είναι συνδεδεμένο, δείχνει μια ειδοποίηση με κουμπί για διακοπή. Χωρίς αυτό, το Android την κρύβει.</string>
     <string name="guide_messages_title">Μηνύματα.</string>
-    <string name="guide_messages_body">Το αυτοκίνητο δείχνει τα μηνύματά σας, τα διαβάζει δυνατά και σας επιτρέπει να απαντήσετε. Ενεργοποιήστε το Gearslip στη λίστα που ανοίγει.</string>
+    <string name="guide_messages_body">Το αυτοκίνητο δείχνει τα μηνύματά σας, τα διαβάζει δυνατά και σας επιτρέπει να απαντήσετε. Ενεργοποιήστε το DriveSentinel στη λίστα που ανοίγει.</string>
     <string name="guide_android_auto_title">Απενεργοποιήστε το Android Auto.</string>
-    <string name="guide_android_auto_body">Το Android Auto είναι ακόμη εγκατεστημένο και ανταγωνίζεται το Gearslip για την USB σύνδεση του αυτοκινήτου. Απενεργοποιήστε ή αφαιρέστε το στην οθόνη που ανοίγει.</string>
-    <string name="guide_default_title">Επιλέξτε Gearslip.</string>
-    <string name="guide_default_body">Αν το τηλέφωνο ρωτά ποια εφαρμογή να ανοίξει όταν συνδέεστε στο αυτοκίνητο, επιλέξτε Gearslip και πατήστε Πάντα.</string>
+    <string name="guide_android_auto_body">Το Android Auto είναι ακόμη εγκατεστημένο και ανταγωνίζεται το DriveSentinel για την USB σύνδεση του αυτοκινήτου. Απενεργοποιήστε ή αφαιρέστε το στην οθόνη που ανοίγει.</string>
+    <string name="guide_default_title">Επιλέξτε DriveSentinel.</string>
+    <string name="guide_default_body">Αν το τηλέφωνο ρωτά ποια εφαρμογή να ανοίξει όταν συνδέεστε στο αυτοκίνητο, επιλέξτε DriveSentinel και πατήστε Πάντα.</string>
     <string name="guide_audio_title">Ήχος αυτοκινήτου.</string>
     <string name="guide_audio_body">Επιλέξτε πώς η μουσική φτάνει στο αυτοκίνητο. Οι κλήσεις πάνε μέσω Bluetooth ούτως ή άλλως.</string>
     <string name="guide_voice_title">Φωνή.</string>
     <string name="guide_voice_body">Ζητήστε κατευθύνσεις, μουσική ή κλήση με τη φωνή σας. Το τηλέφωνο μετατρέπει τον λόγο σε κείμενο μόνο του και τίποτα από όσα λέτε δεν φεύγει. Χρειάζεται %1$d MB, κατέβασμα μία φορά. Χρησιμοποιήστε Wi-Fi αν μπορείτε.</string>
     <string name="guide_audio_prompt_title">Χωρίς προτροπή ήχου.</string>
-    <string name="guide_audio_prompt_body">Εκτελέστε το από υπολογιστή με ενεργό USB debugging και το Android εμπιστεύεται το Gearslip για τον ήχο σας για πάντα. Χωρίς αυτό, πατάτε Έναρξη μία φορά κάθε ταξίδι.</string>
+    <string name="guide_audio_prompt_body">Εκτελέστε το από υπολογιστή με ενεργό USB debugging και το Android εμπιστεύεται το DriveSentinel για τον ήχο σας για πάντα. Χωρίς αυτό, πατάτε Έναρξη μία φορά κάθε ταξίδι.</string>
     <string name="guide_readable_title">Ανάγνωστες ειδοποιήσεις.</string>
-    <string name="guide_readable_body">Όταν ο ήχος πάει στο αυτοκίνητο, το Android κρύβει τι λένε οι ειδοποιήσεις, σαν να μοιράζεστε την οθόνη σας. Αυτό επιτρέπει στο Gearslip να τις δείχνει κατά τη διάρκεια μιας οδήγησης και να τις κρύβει ξανά μετά.</string>
+    <string name="guide_readable_body">Όταν ο ήχος πάει στο αυτοκίνητο, το Android κρύβει τι λένε οι ειδοποιήσεις, σαν να μοιράζεστε την οθόνη σας. Αυτό επιτρέπει στο DriveSentinel να τις δείχνει κατά τη διάρκεια μιας οδήγησης και να τις κρύβει ξανά μετά.</string>
     <string name="guide_answer_title">Απάντηση σε κλήσεις.</string>
-    <string name="guide_answer_body">Κάντε το Gearslip την εφαρμογή caller ID σας και το αυτοκίνητο μπορεί να απαντήσει και να απορρίψει κλήσεις. Χωρίς αυτό, οι κλήσεις χτυπούν ακόμη, αλλά μόνο το τηλέφωνο μπορεί να τις απαντήσει.</string>
+    <string name="guide_answer_body">Κάντε το DriveSentinel την εφαρμογή caller ID σας και το αυτοκίνητο μπορεί να απαντήσει και να απορρίψει κλήσεις. Χωρίς αυτό, οι κλήσεις χτυπούν ακόμη, αλλά μόνο το τηλέφωνο μπορεί να τις απαντήσει.</string>
     <string name="guide_apps_title">Καλές εταιρείες.</string>
     <string name="guide_buttons_title">Τα κουμπιά σας.</string>
     <string name="guide_buttons_body">Επιλέξτε πώς φαίνονται τα κουμπιά του αυτοκινήτου. Αλλάξτε το οποιαδήποτε στιγμή στις ρυθμίσεις του αυτοκινήτου.</string>
@@ -47,8 +47,8 @@
     <string name="guide_audio_bluetooth">Bluetooth</string>
     <string name="guide_recommended">Συνιστάται</string>
     <string name="guide_audio_bluetooth_body">Χωρίς προτροπή κάθε ταξίδι και η φωνή της εφαρμογής χάρτη σας φτάνει στο αυτοκίνητο.</string>
-    <string name="guide_audio_usb">Μέσω Gearslip</string>
-    <string name="guide_audio_usb_body">Πιο καθαρός ήχος χωρίς καθυστέρηση. Κάθε ταξίδι, το Android σας ζητά να μοιραστείτε την οθόνη σας, που επιτρέπει στο Gearslip να στείλει τον ήχο.</string>
+    <string name="guide_audio_usb">Μέσω DriveSentinel</string>
+    <string name="guide_audio_usb_body">Πιο καθαρός ήχος χωρίς καθυστέρηση. Κάθε ταξίδι, το Android σας ζητά να μοιραστείτε την οθόνη σας, που επιτρέπει στο DriveSentinel να στείλει τον ήχο.</string>
     <string name="guide_optional">ΠΡΟΑΙΡΕΤΙΚΟ</string>
     <string name="guide_already_allowed">Ήδη επιτράπηκε.</string>
     <string name="guide_scroll_more">Κύλιση για περισσότερα ↓</string>
@@ -60,7 +60,7 @@
     <string name="guide_back">Πίσω</string>
 
     <!-- Usage notes -->
-    <string name="usage_intro">Ενεργοποιήστε το και το Gearslip στέλνει μια σύντομη σημείωση όταν την ανοίγετε και μετά από κάθε ταξίδι. &lt;b&gt;Η σημείωση δεν περιέχει όνομα, λογαριασμό ή θέση. Ένας τυχαίος αριθμός μετρά το τηλέφωνό σας μία φορά και ο διακομιστής δεν κρατά διεύθυνση IP.&lt;/b&gt; Οι σημειώσεις δείχνουν ποια αυτοκίνητα λειτουργούν και πού αποτυγχάνουν τα άλλα.</string>
+    <string name="usage_intro">Ενεργοποιήστε το και το DriveSentinel στέλνει μια σύντομη σημείωση όταν την ανοίγετε και μετά από κάθε ταξίδι. &lt;b&gt;Η σημείωση δεν περιέχει όνομα, λογαριασμό ή θέση. Ένας τυχαίος αριθμός μετρά το τηλέφωνό σας μία φορά και ο διακομιστής δεν κρατά διεύθυνση IP.&lt;/b&gt; Οι σημειώσεις δείχνουν ποια αυτοκίνητα λειτουργούν και πού αποτυγχάνουν τα άλλα.</string>
     <string name="usage_send">Αποστολή σημειώσεων χρήσης</string>
     <string name="usage_also_share">Κοινοποίηση επίσης</string>
     <string name="usage_share_android">Έκδοση Android και σύστημα</string>
@@ -74,14 +74,14 @@
     <string name="usage_example">Παράδειγμα, δεν στέλνεται: ένα ταξίδι προσθέτει αυτό στα "sessions"</string>
     <string name="usage_no_server">Αυτή η κατασκευή δεν έχει διακομιστή στατιστικών, οπότε δεν στέλνει τίποτα</string>
     <string name="usage_debug_build">Κατασκευή debug: οι σημειώσεις κρατώνται ξεχωριστά και δεν μετρώνται ποτέ στη στατιστική</string>
-    <string name="worked_title">Το Gearslip λειτούργησε με το %1$s σας</string>
-    <string name="worked_title_unknown">Το Gearslip λειτούργησε με το αυτοκίνητό σας</string>
+    <string name="worked_title">Το DriveSentinel λειτούργησε με το %1$s σας</string>
+    <string name="worked_title_unknown">Το DriveSentinel λειτούργησε με το αυτοκίνητό σας</string>
     <string name="worked_body">Κοινοποιήστε το ώστε ο επόμενος οδηγός να ξέρει ότι λειτουργεί; Χωρίς όνομα, λογαριασμό ή θέση.</string>
     <string name="worked_not_now">Όχι τώρα</string>
     <string name="worked_share">Κοινοποίηση</string>
 
     <!-- Recommended apps -->
-    <string name="recommended_intro">Αυτές οι δωρεάν εφαρμογές εκτελούνται στην οθόνη του αυτοκινήτου Gearslip. Κάθε κουμπί ανοίγει τη σελίδα της εφαρμογής στο GitHub.</string>
+    <string name="recommended_intro">Αυτές οι δωρεάν εφαρμογές εκτελούνται στην οθόνη του αυτοκινήτου DriveSentinel. Κάθε κουμπί ανοίγει τη σελίδα της εφαρμογής στο GitHub.</string>
     <string name="recommended_title">Προτεινόμενες εφαρμογές</string>
     <string name="back">Επιστροφή</string>
     <string name="recommended_installed">Εγκατεστημένο</string>
@@ -107,8 +107,8 @@
     <string name="settings_replay">Επανάληψη του οδηγού εγκατάστασης</string>
     <string name="settings_replay_sub">Επαναλάβετε τα βήματα της πρώτης εκκίνησης</string>
     <string name="settings_connection">Σύνδεση</string>
-    <string name="settings_use_in_car">Χρήση του Gearslip στο αυτοκίνητο</string>
-    <string name="settings_use_in_car_on">Το Gearslip απαντά όταν συνδέεστε σε αυτοκίνητο</string>
+    <string name="settings_use_in_car">Χρήση του DriveSentinel στο αυτοκίνητο</string>
+    <string name="settings_use_in_car_on">Το DriveSentinel απαντά όταν συνδέεστε σε αυτοκίνητο</string>
     <string name="settings_use_in_car_off">Ανενεργό: Το Android Auto μπορεί να αναλάβει τη σύνδεση</string>
     <string name="settings_apps">Εφαρμογές</string>
     <string name="settings_certificate">Πιστοποιητικό</string>
@@ -176,7 +176,7 @@
     <string name="choice_open_home">Αρχική</string>
     <string name="summary_player_left">Player αριστερά</string>
     <string name="summary_player_right">Player δεξιά</string>
-    <string name="summary_usb_audio">Ήχος μέσω Gearslip</string>
+    <string name="summary_usb_audio">Ήχος μέσω DriveSentinel</string>
     <string name="summary_bluetooth_audio">Ήχος Bluetooth</string>
     <string name="summary_directions_on">Οδηγίες ενεργές</string>
     <string name="summary_directions_off">Οδηγίες ανενεργές</string>
@@ -223,7 +223,7 @@
     <string name="car_audio">Ήχος αυτοκινήτου</string>
     <string name="car_audio_bt">Bluetooth (Προτεινόμενο)</string>
     <string name="car_audio_bt_sub">Χωρίς προτροπή κάθε φορά που οδηγείτε και η φωνή της εφαρμογής χάρτη σας φτάνει στο αυτοκίνητο</string>
-    <string name="car_audio_usb_sub">Καθαρότερος ήχος χωρίς καθυστέρηση. Κάθε φορά που οδηγείτε, το Android σας ζητά να κοινοποιήσετε την οθόνη σας, η οποία επιτρέπει στο Gearslip να στείλει τον ήχο</string>
+    <string name="car_audio_usb_sub">Καθαρότερος ήχος χωρίς καθυστέρηση. Κάθε φορά που οδηγείτε, το Android σας ζητά να κοινοποιήσετε την οθόνη σας, η οποία επιτρέπει στο DriveSentinel να στείλει τον ήχο</string>
     <string name="car_audio_usb_footer">Εκτελέστε την εντολή στην Βοήθεια μία φορά και το Android θα σταματήσει να ζητά.</string>
     <string name="car_audio_bt_footer">Οι κλήσεις περνούν από το Bluetooth ούτως ή άλλως.</string>
 
@@ -234,7 +234,7 @@
     <string name="screen_preview_size">Μέγεθος προεπισκόπησης</string>
     <string name="screen_preview_note">Το μέγεθος στο οποίο ζωγραφίζεται η προεπισκόπηση του αυτοκινήτου, όπως 1920x720.</string>
     <string name="screen_car_screen">Οθόνη αυτοκινήτου</string>
-    <string name="screen_footer">Το Gearslip χρησιμοποιεί το μέγεθος που αναφέρει το αυτοκίνητο εκτός αν ορίσετε ένα.</string>
+    <string name="screen_footer">Το DriveSentinel χρησιμοποιεί το μέγεθος που αναφέρει το αυτοκίνητο εκτός αν ορίσετε ένα.</string>
     <string name="screen_size">Μέγεθος οθόνης</string>
     <string name="screen_from_car">Από το αυτοκίνητο</string>
     <string name="screen_crop">Κοπή των άκρων</string>
@@ -245,7 +245,7 @@
     <string name="screen_last_car">Τελευταίο αυτοκίνητο</string>
     <string name="screen_last_car_sub">Το μέγεθος του τελευταίου αυτοκινήτου auquel συνδεθήκατε</string>
     <string name="screen_this_screen">Αυτή η οθόνη</string>
-    <string name="screen_this_screen_sub">Γεμίζει την οθόνη αυτής της συσκευής, για κεντρική μονάδα που εκτελεί το Gearslip itself</string>
+    <string name="screen_this_screen_sub">Γεμίζει την οθόνη αυτής της συσκευής, για κεντρική μονάδα που εκτελεί το DriveSentinel itself</string>
     <string name="screen_custom">Προσαρμοσμένο</string>
     <string name="screen_enter_size">Εισαγωγή μεγέθους</string>
     <string name="screen_change_custom">Αλλαγή του προσαρμοσμένου μεγέθους</string>
@@ -263,28 +263,28 @@
     <string name="help_full_list">Δείτε την πλήρη λίστα</string>
     <string name="help_first_drive">Πριν την πρώτη σας διαδρομή</string>
     <string name="help_in_car">Μέσα στο αυτοκίνητο</string>
-    <string name="help_usb_audio">Ήχος μέσω Gearslip</string>
+    <string name="help_usb_audio">Ήχος μέσω DriveSentinel</string>
 
     <!--  -->
     <string name="help_aa_off">Απενεργοποιήστε το Android Auto.</string>
-    <string name="help_aa_off_detail">Απενεργοποιήστε ή αφαιρέστε την εφαρμογή Android Auto, ώστε το αυτοκίνητο να επικοινωνεί με το Gearslip αντί για αυτό.</string>
+    <string name="help_aa_off_detail">Απενεργοποιήστε ή αφαιρέστε την εφαρμογή Android Auto, ώστε το αυτοκίνητο να επικοινωνεί με το DriveSentinel αντί για αυτό.</string>
     <string name="help_cert">Φόρτωση πιστοποιητικού.</string>
     <string name="help_cert_detail">Στις Ρυθμίσεις, κατεβάστε το πιστοποιητικό aasdk, το οποίο οι περισσότερες αυτοκίνες αποδέχονται. Αν το αυτοκίνητό σας το απορρίψει, εισάγετε το δικό σας.</string>
     <string name="help_mic">Επιτρέψτε το μικρόφωνο.</string>
-    <string name="help_mic_detail">Το Android δεν θα επιτρέψει σε μια εφαρμογή να περάσει μουσική στο αυτοκίνητο χωρίς αυτό. Το Gearslip ακούει μόνο όταν πατάτε το μικρόφωνο ή το κουμπί ομιλίας στον τιμόνι.</string>
+    <string name="help_mic_detail">Το Android δεν θα επιτρέψει σε μια εφαρμογή να περάσει μουσική στο αυτοκίνητο χωρίς αυτό. Το DriveSentinel ακούει μόνο όταν πατάτε το μικρόφωνο ή το κουμπί ομιλίας στον τιμόνι.</string>
     <string name="help_plug_in">Συνδέστε με καλώδιο ή ασύρματα.</string>
-    <string name="help_plug_in_detail">Το Gearslip ανοίγει αυτόματα όταν συνδέεται το αυτοκίνητο. Για ασύρματη σύνδεση, συζεύξτε πρώτα το τηλέφωνο με το αυτοκίνητο, μετά πατήστε Σύνδεση ασύρματα στην Αρχική.</string>
+    <string name="help_plug_in_detail">Το DriveSentinel ανοίγει αυτόματα όταν συνδέεται το αυτοκίνητο. Για ασύρματη σύνδεση, συζεύξτε πρώτα το τηλέφωνο με το αυτοκίνητο, μετά πατήστε Σύνδεση ασύρματα στην Αρχική.</string>
     <string name="help_usb_data">Επιτρέψτε τα δεδομένα USB.</string>
     <string name="help_usb_data_detail">Το GrapheneOS μπορεί να μπλοκάρει τα δεδομένα στη θύρα USB. Αν ο έλεγχος θύρας USB-C είναι σε Φόρτιση-μόνο, το αυτοκίνητο δεν βλέπει ποτέ το τηλέφωνο, ακόμα και με καλώδιο δεδομένων. Ορίστε το να επιτρέπει δεδομένα.</string>
     <string name="help_pair">Συζεύξτε μέσω Bluetooth για κλήσεις.</string>
-    <string name="help_pair_detail">Οι κλήσεις παίζονται μέσω του αυτοκινήτου μόλις συζευχτούν το τηλέφωνο και το αυτοκίνητο. Το Gearslip προσφέρει σύζευξη την πρώτη φορά που συνδέετε.</string>
+    <string name="help_pair_detail">Οι κλήσεις παίζονται μέσω του αυτοκινήτου μόλις συζευχτούν το τηλέφωνο και το αυτοκίνητο. Το DriveSentinel προσφέρει σύζευξη την πρώτη φορά που συνδέετε.</string>
     <string name="help_answer">Απαντήστε στις κλήσεις από την οθόνη του αυτοκινήτου.</string>
-    <string name="help_answer_detail">Ορίστε το Gearslip ως εφαρμογή caller ID και spam. Χωρίς αυτό, οι κλήσεις χτυπούν ακόμα, αλλά μόνο το τηλέφωνο μπορεί να απαντήσει.</string>
+    <string name="help_answer_detail">Ορίστε το DriveSentinel ως εφαρμογή caller ID και spam. Χωρίς αυτό, οι κλήσεις χτυπούν ακόμα, αλλά μόνο το τηλέφωνο μπορεί να απαντήσει.</string>
     <string name="help_prompt">Διακόψτε την ηχητική ειδοποίηση κάθε διαδρομή.</string>
     <string name="help_prompt_detail">Συνδέστε το τηλέφωνο σε υπολογιστή με ενεργό USB debugging και εκτελέστε το μία φορά. Αν το παραλείψετε, πατάτε Start κάθε φορά που ξεκινάτε.</string>
     <string name="help_readable">Διατηρήστε τις ειδοποιήσεις αναγνώσιμες.</string>
-    <string name="help_readable_detail">Το Android κρύπτει τι λένε οι ειδοποιήσεις ενώ μοιράζεται ήχο. Εκτελέστε το και αυτό και το Gearslip αφαιρεί αυτό μόνο όταν η μουσική πηγαίνει στο αυτοκίνητο.</string>
-    <string name="help_which_cars_body">Οι περισσότερες αυτοκίνες αποδέχονται το πιστοποιητικό aasdk. Από περίπου το 2020, κάποιες αυτοκίνες πρόσθεσαν νεότερους ελέγχους ασφαλείας που το απορρίπτουν και σε αυτές το Gearslip χρειάζεται δικό σας πιστοποιητικό.</string>
+    <string name="help_readable_detail">Το Android κρύπτει τι λένε οι ειδοποιήσεις ενώ μοιράζεται ήχο. Εκτελέστε το και αυτό και το DriveSentinel αφαιρεί αυτό μόνο όταν η μουσική πηγαίνει στο αυτοκίνητο.</string>
+    <string name="help_which_cars_body">Οι περισσότερες αυτοκίνες αποδέχονται το πιστοποιητικό aasdk. Από περίπου το 2020, κάποιες αυτοκίνες πρόσθεσαν νεότερους ελέγχους ασφαλείας που το απορρίπτουν και σε αυτές το DriveSentinel χρειάζεται δικό σας πιστοποιητικό.</string>
 
     <!-- Updates -->
     <string name="update_downloaded_ask">Κατεβήκε. Το Android ρωτάει πριν την εγκατάσταση.</string>
@@ -300,11 +300,11 @@
     <string name="update_once_a_day">Μία φορά την ημέρα</string>
 
     <!--  -->
-    <string name="update_unplug_first">Αποσυνδέστε από το αυτοκίνητο για εγκατάσταση. Η εγκατάσταση κλείνει το Gearslip.</string>
-    <string name="update_card_title">Gearslip %1$s είναι διαθέσιμο</string>
+    <string name="update_unplug_first">Αποσυνδέστε από το αυτοκίνητο για εγκατάσταση. Η εγκατάσταση κλείνει το DriveSentinel.</string>
+    <string name="update_card_title">DriveSentinel %1$s είναι διαθέσιμο</string>
     <string name="update_downloading">Κατέβασμα… %1$d%%</string>
     <string name="update_debug_manual">Οι debug εκδόσεις ελέγχουν μόνο όταν πατάτε Έλεγχος τώρα</string>
-    <string name="update_checks_daily">Το Gearslip ελέγχει μία φορά την ημέρα</string>
+    <string name="update_checks_daily">Το DriveSentinel ελέγχει μία φορά την ημέρα</string>
     <string name="update_version_out">Η έκδοση %1$s είναι διαθέσιμη</string>
     <string name="update_version_ready">Η έκδοση %1$s είναι έτοιμη για εγκατάσταση</string>
     <string name="update_dialog_status">Έκδοση %1$s. %2$s.</string>
@@ -320,11 +320,11 @@
     <string name="about_copy_address">Αντιγραφή διεύθυνσης</string>
     <string name="close">Κλείσιμο</string>
     <string name="about_matrix">Ενταχθείτε στην κουβέντα στο Matrix</string>
-    <string name="about_matrix_sub">Μιλήστε με άλλους οδηγούς για αυτοκίνητα, εφαρμογές και Gearslip</string>
+    <string name="about_matrix_sub">Μιλήστε με άλλους οδηγούς για αυτοκίνητα, εφαρμογές και DriveSentinel</string>
     <string name="about_translate">Βοηθήστε στη μετάφραση του Gearslip</string>
     <string name="about_translate_sub">Διορθώστε ή προσθέστε τη γλώσσα σας στο Weblate. Μερικές μεταφράσεις ξεκίνησαν ως μηχανικές.</string>
     <string name="about_source">Πηγαίος κώδικας</string>
-    <string name="about_source_sub">Αναγνώστε ή αλλάξτε τον κώδικα του Gearslip υπό το AGPL</string>
+    <string name="about_source_sub">Αναγνώστε ή αλλάξτε τον κώδικα του DriveSentinel υπό το AGPL</string>
     <string name="about_voice_credits">Credits φωνής</string>
 
     <!--  -->
@@ -343,11 +343,11 @@
 
     <!--  -->
     <string name="certsetup_loaded">Τα αυτοκίνητα αποδέχονται μόνο πιστοποιητικά που εξέδωσε η Google και έχετε ένα φορτωμένο.</string>
-    <string name="certsetup_choose">Τα αυτοκίνητα αποδέχονται μόνο πιστοποιητικά που εξέδωσε η Google. Το Gearslip δεν περιλαμβάνει ένα τέτοιο, οπότε επιλέξτε το δικό σας.</string>
+    <string name="certsetup_choose">Τα αυτοκίνητα αποδέχονται μόνο πιστοποιητικά που εξέδωσε η Google. Το DriveSentinel δεν περιλαμβάνει ένα τέτοιο, οπότε επιλέξτε το δικό σας.</string>
     <string name="certsetup_aasdk_sub">Το open-source έργο aasdk δημοσιεύει αυτό το πιστοποιητικό στο github.com/opencardev/aasdk. Οι περισσότερες εταιρείες το αποδέχονται. Κάποιες από περίπου το 2020 και μετά το απορρίπτουν και τότε χρειάζεται να εισάγετε το δικό σας.</string>
 
     <!-- Storage -->
-    <string name="storage_title">Αποθήκευση Gearslip</string>
+    <string name="storage_title">Αποθήκευση DriveSentinel</string>
     <string name="storage_measuring">Μέτρηση…</string>
     <string name="storage_lyrics">Στίχοι</string>
     <string name="storage_clear">Εκκαθάριση</string>
@@ -355,18 +355,18 @@
     <string name="storage_remove">Αφαίρεση</string>
     <string name="storage_logs">Παλιά αρχεία καταγραφής</string>
     <string name="storage_other">Άλλα προσωρινά αρχεία</string>
-    <string name="storage_delete_all">Διαγραφή όλων των δεδομένων Gearslip</string>
+    <string name="storage_delete_all">Διαγραφή όλων των δεδομένων DriveSentinel</string>
 
     <!--  -->
-    <string name="storage_total">Τα δεδομένα του Gearslip καταλαμβάνουν %1$s της αποθήκευσης του τηλεφώνου.</string>
+    <string name="storage_total">Τα δεδομένα του DriveSentinel καταλαμβάνουν %1$s της αποθήκευσης του τηλεφώνου.</string>
     <plurals name="storage_lyrics_detail">
         <item quantity="one">%1$d τραγούδι · %2$s. Οι διαγραμμένοι στίχοι κατεβαίνουν ξανά όταν τους ανοίγετε.</item>
         <item quantity="other">%1$d τραγούδια · %2$s. Οι διαγραμμένοι στίχοι κατεβαίνουν ξανά όταν τους ανοίγετε.</item>
     </plurals>
     <string name="storage_voice_detail">%1$s. Χρειάζονται για εντολές φωνής· κατεβάστε τα ξανά στις Ρυθμίσεις.</string>
     <string name="storage_logs_detail">%1$s. Αρχεία καταγραφής από προηγούμενες εκκινήσεις· η καταγραφή αυτής της εκκίνησης παραμένει.</string>
-    <string name="storage_other_detail">%1$s. Ενημερώσεις και άλλα αρχεία που έχει κατεβάσει το Gearslip και μπορεί να τα ξανακατεβάσει.</string>
-    <string name="storage_delete_armed">Πατήστε ξανά Διαγραφή για να διαγράψετε τις ρυθμίσεις, τα πιστοποιητικά, τα μοντέλα φωνής και τα αρχεία καταγραφής. Το Gearslip κλείνει και ξεκινά από την αρχή την επόμενη φορά.</string>
+    <string name="storage_other_detail">%1$s. Ενημερώσεις και άλλα αρχεία που έχει κατεβάσει το DriveSentinel και μπορεί να τα ξανακατεβάσει.</string>
+    <string name="storage_delete_armed">Πατήστε ξανά Διαγραφή για να διαγράψετε τις ρυθμίσεις, τα πιστοποιητικά, τα μοντέλα φωνής και τα αρχεία καταγραφής. Το DriveSentinel κλείνει και ξεκινά από την αρχή την επόμενη φορά.</string>
     <string name="storage_delete_sub">Ρυθμίσεις, πιστοποιητικά, μοντέλα φωνής, στίχοι και αρχεία καταγραφής.</string>
     <string name="storage_delete">Διαγραφή</string>
     <string name="storage_delete_ellipsis">Διαγραφή…</string>
@@ -380,7 +380,7 @@
     <string name="donate_body">Το Gearslip είναι δωρεάν, χωρίς διαφημίσεις και χωρίς παρακολούθηση. Αν σας βοηθά να ξεκινήσετε, η υποστήριξή σας το κρατά ζωντανό.</string>
 
     <!-- Wireless -->
-    <string name="wireless_needs_permission">Το Gearslip χρειάζεται άδεια Bluetooth και πρόσβαση σε κοντινό Wi-Fi για αυτό.</string>
+    <string name="wireless_needs_permission">Το DriveSentinel χρειάζεται άδεια Bluetooth και πρόσβαση σε κοντινό Wi-Fi για αυτό.</string>
     <string name="wireless_enable_permission">Ενεργοποίηση άδειας γειτονικών συσκευών</string>
     <string name="wireless_connect">Σύνδεση ασύρματα</string>
     <string name="wireless_which_car">Ποιο αυτοκίνητο;</string>
@@ -424,9 +424,9 @@
     <string name="audio_open_settings">Άνοιγμα ρυθμίσεων εφαρμογής</string>
 
     <!--  -->
-    <string name="audio_bt_body">Το Android θεωρεί τη μουσική που στέλνει το Gearslip στο αυτοκίνητο σαν κοινοποίηση οθόνης, οπότε ζητάει κάθε φορά. Μέσω Bluetooth δεν ζητάει ποτέ. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
-    <string name="audio_keep_usb">Ή συνεχίστε τον ήχο μέσω Gearslip και σταματήστε μόνιμα το ερώτημα: συνδέστε το τηλέφωνο με υπολογιστή μέσω USB με ενεργό την debug και τρέξτε αυτό μία φορά.</string>
-    <string name="audio_mic_body">Το Android επιτρέπει σε μια εφαρμογή να στέλνει ήχο άλλων εφαρμογών στο αυτοκίνητο μόνο αν έχει άδεια μικροφώνου. Είναι απενεργοποιημένο για το Gearslip, οπότε η μουσική παίζει στο τηλέφωνο. Ενεργοποιήστε την στην ενότητα Άδειες → Μικρόφωνο.</string>
+    <string name="audio_bt_body">Το Android θεωρεί τη μουσική που στέλνει το DriveSentinel στο αυτοκίνητο σαν κοινοποίηση οθόνης, οπότε ζητάει κάθε φορά. Μέσω Bluetooth δεν ζητάει ποτέ. Μπορείτε να το αλλάξετε αργότερα στις Ρυθμίσεις.</string>
+    <string name="audio_keep_usb">Ή συνεχίστε τον ήχο μέσω DriveSentinel και σταματήστε μόνιμα το ερώτημα: συνδέστε το τηλέφωνο με υπολογιστή μέσω USB με ενεργό την debug και τρέξτε αυτό μία φορά.</string>
+    <string name="audio_mic_body">Το Android επιτρέπει σε μια εφαρμογή να στέλνει ήχο άλλων εφαρμογών στο αυτοκίνητο μόνο αν έχει άδεια μικροφώνου. Είναι απενεργοποιημένο για το DriveSentinel, οπότε η μουσική παίζει στο τηλέφωνο. Ενεργοποιήστε την στην ενότητα Άδειες → Μικρόφωνο.</string>
 
     <!-- Phone keyboard -->
     <string name="typing_close">Κλείσιμο πληκτρολογίου αυτοκινήτου</string>
@@ -467,11 +467,11 @@
     <string name="carset_no_profile">Δεν βρέθηκε προφίλ οχήματος</string>
 
     <!--  -->
-    <string name="carset_audio_note">Η λειτουργία Through Gearslip στέλνει τον ήχο του τηλεφώνου μέσω της σύνδεσης με το αυτοκίνητο, καλωδίου ή ασύρματα. Το Android ζητά να μοιραστείτε την οθόνη κάθε φορά που οδηγείτε και μερικές εφαρμογές το μπλοκάρουν. Το Bluetooth αναπαράγει τον ήχο όπως κανονικά και το Android δεν ζητάει ποτέ.</string>
+    <string name="carset_audio_note">Η λειτουργία Through DriveSentinel στέλνει τον ήχο του τηλεφώνου μέσω της σύνδεσης με το αυτοκίνητο, καλωδίου ή ασύρματα. Το Android ζητά να μοιραστείτε την οθόνη κάθε φορά που οδηγείτε και μερικές εφαρμογές το μπλοκάρουν. Το Bluetooth αναπαράγει τον ήχο όπως κανονικά και το Android δεν ζητάει ποτέ.</string>
     <string name="car_directions_over_music">Οδηγίες μέσω του καναλιού μουσικής</string>
-    <string name="car_directions_over_music_note">Για αυτοκίνητα που αποσυνδέονται ή επανεκκινούν μετά από προφορική οδηγία. Το Gearslip αναμειγνύει κάθε οδηγία στη μουσική αντί να χρησιμοποιεί το κανάλι οδηγιών του αυτοκινήτου.</string>
-    <string name="carset_directions_note">Το Gearslip διαβάζει κάθε οδηγία δυνατά μέσω των ηχείων του αυτοκινήτου και η μουσική χαμηλώνει ενώ μιλάει. Απενεργοποιήστε το αν η φωνή της εφαρμογής πλοήγησής σας παίζει ήδη στο αυτοκίνητο.</string>
-    <string name="carset_phone_speech_note">Ακούει μέσω της υπηρεσίας αναγνώρισης φωνής του τηλεφώνου αντί για αυτή του Gearslip. Στα περισσότερα τηλέφωνα είναι αυτή της Google, η οποία μπορεί να στείλει τη φωνή σας στη Google. Το GrapheneOS δεν έχει καμία, οπότε το Gearslip χρησιμοποιεί τη δική του.</string>
+    <string name="car_directions_over_music_note">Για αυτοκίνητα που αποσυνδέονται ή επανεκκινούν μετά από προφορική οδηγία. Το DriveSentinel αναμειγνύει κάθε οδηγία στη μουσική αντί να χρησιμοποιεί το κανάλι οδηγιών του αυτοκινήτου.</string>
+    <string name="carset_directions_note">Το DriveSentinel διαβάζει κάθε οδηγία δυνατά μέσω των ηχείων του αυτοκινήτου και η μουσική χαμηλώνει ενώ μιλάει. Απενεργοποιήστε το αν η φωνή της εφαρμογής πλοήγησής σας παίζει ήδη στο αυτοκίνητο.</string>
+    <string name="carset_phone_speech_note">Ακούει μέσω της υπηρεσίας αναγνώρισης φωνής του τηλεφώνου αντί για αυτή του DriveSentinel. Στα περισσότερα τηλέφωνα είναι αυτή της Google, η οποία μπορεί να στείλει τη φωνή σας στη Google. Το GrapheneOS δεν έχει καμία, οπότε το DriveSentinel χρησιμοποιεί τη δική του.</string>
     <string name="carset_vehicle_data_note">Προσθέτει μια πλακίδα Δεδομένα οχήματος: ζωντανή, ωμή καταγραφή του καναλιού αισθητήρων της κεφαλής. Οι ετικέτες πεδίων (ταχύτητα, στροφές, καύσιμα...) μεταφέρονται από άλλα projects reverse-engineering και δεν έχουν επαληθευτεί για αυτό το αυτοκίνητο — αντιμετωπίστε τες ως εκτίμηση, όχι ως πραγματικότητα, μέχρι να δείτε εσείς οι ίδιοι ότι αλλάζουν.</string>
     <string name="carset_adaptive_note">Μειώνει την ποιότητα της εικόνας όταν το αυτοκίνητο ή το Wi-Fi του δεν μπορούν να ανταποκριθούν και την αυξάνει ξανά όταν μπορέσουν. Ισχύει στην επόμενη σύνδεση.</string>
     <string name="carset_usable_height">Χρήσιμο ύψος %1$dpx από 480</string>
@@ -490,11 +490,11 @@
 
     <!--  -->
     <string name="media_keeps_library">%1$s διατηρεί τη βιβλιοθήκη του κλειστή.</string>
-    <string name="media_needs_access">Το Gearslip μπορεί να το ελέγξει μόλις έχει πρόσβαση Ειδοποιήσεων στο τηλέφωνο. Να το επιτρέψετε στις Ρυθμίσεις &gt; Ειδοποιήσεις &gt; Πρόσβαση ειδοποιήσεων.</string>
+    <string name="media_needs_access">Το DriveSentinel μπορεί να το ελέγξει μόλις έχει πρόσβαση Ειδοποιήσεων στο τηλέφωνο. Να το επιτρέψετε στις Ρυθμίσεις &gt; Ειδοποιήσεις &gt; Πρόσβαση ειδοποιήσεων.</string>
     <string name="media_not_running">%1$s δεν εκτελείται.</string>
-    <string name="media_not_running_body">%1$s αναπαράγει μέσω του δικού player του Gearslip, αλλά μόνο ενώ είναι ανοιχτό στο τηλέφωνο. Ανοίξτε το μία φορά και συνεχίζει να παίζει εδώ στο αυτοκίνητο.</string>
+    <string name="media_not_running_body">%1$s αναπαράγει μέσω του δικού player του DriveSentinel, αλλά μόνο ενώ είναι ανοιχτό στο τηλέφωνο. Ανοίξτε το μία φορά και συνεχίζει να παίζει εδώ στο αυτοκίνητο.</string>
     <string name="media_open_app">Άνοιγμα %1$s</string>
-    <string name="media_refused">%1$s αρνήθηκε να επιτρέψει την περιήγηση στο Gearslip.</string>
+    <string name="media_refused">%1$s αρνήθηκε να επιτρέψει την περιήγηση στο DriveSentinel.</string>
     <string name="media_refused_body">Ορισμένες εφαρμογές μουσικής δέχονται μόνο τον δικό host της Google.</string>
     <string name="media_connecting">Σύνδεση με %1$s…</string>
     <string name="media_search">Αναζήτηση %1$s</string>
@@ -517,8 +517,8 @@
     <string name="media_play">Αναπαραγωγή</string>
 
     <!--  -->
-    <string name="media_queue_empty_idle">Κανένα αναπαραγόμενο - δεν ενημερώνει κάθε εφαρμογή το Gearslip για το επόμενο.</string>
-    <string name="media_queue_empty_playing">Μόνο ό,τι παίζει ήδη - δεν ενημερώνει κάθε εφαρμογή το Gearslip για το επόμενο.</string>
+    <string name="media_queue_empty_idle">Κανένα αναπαραγόμενο - δεν ενημερώνει κάθε εφαρμογή το DriveSentinel για το επόμενο.</string>
+    <string name="media_queue_empty_playing">Μόνο ό,τι παίζει ήδη - δεν ενημερώνει κάθε εφαρμογή το DriveSentinel για το επόμενο.</string>
 
     <!-- Player controls -->
     <string name="player_previous">Προηγούμενο</string>
@@ -611,7 +611,7 @@
 
     <!-- Weather -->
     <string name="weather_waiting_fix">Αναμονή για σήμα θέσης.</string>
-    <string name="weather_allow_location">Επιτρέψτε στη Gearslip πρόσβαση στη θέση για να βλέπετε τον καιρό.</string>
+    <string name="weather_allow_location">Επιτρέψτε στη DriveSentinel πρόσβαση στη θέση για να βλέπετε τον καιρό.</string>
     <string name="weather_unreachable">Δεν ήταν δυνατή η σύνδεση με την υπηρεσία καιρού.</string>
     <string name="weather_clear">Καθαρός</string>
     <string name="weather_mostly_clear">Περισσότερο καθαρός</string>
@@ -657,7 +657,7 @@
     <string name="dialer_search">Αναζήτηση επαφών</string>
 
     <!--  -->
-    <string name="dialer_needs_permission">Η Gearslip χρειάζεται άδεια Τηλέφωνο και Επαφές για κλήσεις από εδώ. Επιτρέψτε τις στο τηλέφωνο όταν είστε σταθμευμένοι.</string>
+    <string name="dialer_needs_permission">Η DriveSentinel χρειάζεται άδεια Τηλέφωνο και Επαφές για κλήσεις από εδώ. Επιτρέψτε τις στο τηλέφωνο όταν είστε σταθμευμένοι.</string>
     <string name="dialer_no_match">Καμία επαφή δεν ταιριάζει με \"%1$s\".</string>
     <string name="dialer_call_who">Κλήση σε %1$s;</string>
 
@@ -667,10 +667,10 @@
     <string name="carui_understand">Το καταλαβαίνω</string>
 
     <!--  -->
-    <string name="carui_unofficial">Η Gearslip είναι μη επίσημο λογισμικό: δεν έχει δημιουργηθεί ή ελεγχθεί από κανέναν κατασκευαστή αυτοκινήτων και μπορεί να αποτύχει χωρίς προειδοποίηση.</string>
+    <string name="carui_unofficial">Η DriveSentinel είναι μη επίσημο λογισμικό: δεν έχει δημιουργηθεί ή ελεγχθεί από κανέναν κατασκευαστή αυτοκινήτων και μπορεί να αποτύχει χωρίς προειδοποίηση.</string>
     <string name="carui_never_interact">Μην αλληλεπιδράσετε ποτέ με αυτή την οθόνη ενώ οδηγείτε. Ορίστε τη διαδρομή ή το τραγούδι πριν φύγετε και κρατήστε την προσοχή σας στο δρόμο.</string>
     <string name="carui_this_app">Η εφαρμογή</string>
-    <string name="carui_app_unsupported">%1$s δεν λειτουργεί ακόμη με τη Gearslip.</string>
+    <string name="carui_app_unsupported">%1$s δεν λειτουργεί ακόμη με τη DriveSentinel.</string>
     <string name="carui_app_unsupported_body">Δεν ξεκίνησε. Ορισμένες εφαρμογές τρέχουν μόνο στο Google Android Auto.</string>
 
     <!-- Nav bar -->
@@ -694,7 +694,7 @@
     <string name="notif_title">Ειδοποιήσεις</string>
     <string name="notif_clear_all">Καθαρισμός όλων</string>
     <string name="notif_empty">Ακόμα τίποτα. Οι νέες ειδοποιήσεις από το τηλέφωνο θα εμφανιστούν εδώ.</string>
-    <string name="notif_off">Οι ειδοποιήσεις είναι απενεργοποιημένες. Επιτρέψτε στην Gearslip πρόσβαση στις ειδοποιήσεις under Ρυθμίσεις &gt; Ειδοποιήσεις &gt; Πρόσβαση ειδοποιήσεων στο τηλέφωνο.</string>
+    <string name="notif_off">Οι ειδοποιήσεις είναι απενεργοποιημένες. Επιτρέψτε στην DriveSentinel πρόσβαση στις ειδοποιήσεις under Ρυθμίσεις &gt; Ειδοποιήσεις &gt; Πρόσβαση ειδοποιήσεων στο τηλέφωνο.</string>
     <string name="notif_replied">Απαντήθηκε</string>
 
     <!-- Messages -->
@@ -739,7 +739,7 @@
     <string name="call_ringing">Ήδη χτυπά δυνατά - απαντήστε εδώ, ή αφήστε το να χτυπήσει.</string>
 
     <!-- Screen sharing -->
-    <string name="phoneapps_touch_off">Η αφή είναι απενεργοποιημένη. Ενεργοποιήστε την Gearslip under Ρυθμίσεις &gt; Προσβασιμότητα στο τηλέφωνο.</string>
+    <string name="phoneapps_touch_off">Η αφή είναι απενεργοποιημένη. Ενεργοποιήστε την DriveSentinel under Ρυθμίσεις &gt; Προσβασιμότητα στο τηλέφωνο.</string>
 
     <!-- What's new in the car -->
     <string name="whatsnew_show_after">Εμφάνιση μετά από ενημερώσεις</string>
@@ -754,7 +754,7 @@
     <string name="keyboard_submit">Υποβολή</string>
 
     <!-- Launcher -->
-    <string name="launcher_broken">Δεν λειτουργεί με τη Gearslip</string>
+    <string name="launcher_broken">Δεν λειτουργεί με τη DriveSentinel</string>
 
     <!-- Car app stage -->
     <string name="stage_car_app">Εφαρμογή αυτοκινήτου</string>
@@ -856,25 +856,25 @@
 
     <!-- Cluster screen -->
     <string name="car_cluster_video">Εμφάνιση της κάρτας στην οθόνη του πίνακα</string>
-    <string name="car_cluster_video_note">Για αυτοκίνητο με δεύτερη οθόνη στον πίνακα οργάνων: το Gearslip εμφανίζει εκεί την επόμενη στροφή. Ισχύει στην επόμενη σύνδεση.</string>
+    <string name="car_cluster_video_note">Για αυτοκίνητο με δεύτερη οθόνη στον πίνακα οργάνων: το DriveSentinel εμφανίζει εκεί την επόμενη στροφή. Ισχύει στην επόμενη σύνδεση.</string>
 
     <!-- Connection status on Home -->
     <string name="status_idle">Μη συνδεδεμένο</string>
-    <string name="status_idle_detail">Συνδέστε στη θύρα USB του αυτοκινήτου ή συνδεθείτε ασύρματα. Το Gearslip ανοίγει αυτόματα όταν το αυτοκίνητο απαντήσει.</string>
+    <string name="status_idle_detail">Συνδέστε στη θύρα USB του αυτοκινήτου ή συνδεθείτε ασύρματα. Το DriveSentinel ανοίγει αυτόματα όταν το αυτοκίνητο απαντήσει.</string>
     <string name="status_no_car">Το τηλέφωνο φορτίζει, αλλά κανένα αυτοκίνητο δεν απάντησε. Ορισμένα καλώδια φορτίζουν μόνο· δοκιμάστε ένα που μεταφέρει δεδομένα.</string>
     <string name="status_no_car_graphene">Το τηλέφωνο φορτίζει, αλλά κανένα αυτοκίνητο δεν απάντησε. Ελέγξτε ότι ο έλεγχος θύρας USB-C, υπό Ασφάλεια &amp; ιδιωτικότητα, επιτρέπει τα δεδομένα και δεν είναι ρυθμισμένο σε Φόρτιση-μόνο.</string>
-    <string name="status_stuck_cable">Το αυτοκίνητο δεν έχει εμφανίσει το Gearslip ακόμα. Αποσυνδέστε το καλώδιο, περιμένετε λίγα δευτερόλεπτα και ξανασυνδέστε το. Αν συνεχιστεί, δοκιμάστε άλλο καλώδιο ή θύρα USB και κοινοποιήστε το αρχείο καταγραφής σε ένα θέμα.</string>
-    <string name="status_stuck_wireless">Το αυτοκίνητο δεν έχει εμφανίσει το Gearslip ακόμα. Απενεργοποιήστε και ενεργοποιήστε ξανά το αυτοκίνητο, ή συνδεθείτε με καλώδιο. Αν συνεχιστεί, κοινοποιήστε το αρχείο καταγραφής σε ένα θέμα.</string>
+    <string name="status_stuck_cable">Το αυτοκίνητο δεν έχει εμφανίσει το DriveSentinel ακόμα. Αποσυνδέστε το καλώδιο, περιμένετε λίγα δευτερόλεπτα και ξανασυνδέστε το. Αν συνεχιστεί, δοκιμάστε άλλο καλώδιο ή θύρα USB και κοινοποιήστε το αρχείο καταγραφής σε ένα θέμα.</string>
+    <string name="status_stuck_wireless">Το αυτοκίνητο δεν έχει εμφανίσει το DriveSentinel ακόμα. Απενεργοποιήστε και ενεργοποιήστε ξανά το αυτοκίνητο, ή συνδεθείτε με καλώδιο. Αν συνεχιστεί, κοινοποιήστε το αρχείο καταγραφής σε ένα θέμα.</string>
     <string name="settings_bt_address">Διεύθυνση Bluetooth του τηλεφώνου</string>
-    <string name="settings_bt_address_off">Όχι ρυθμισμένη. Μόνο για αυτοκίνητο που χάνει το Bluetooth όταν συνδέεται το Gearslip.</string>
-    <string name="settings_bt_address_hint">Αντιγράψτε την από τις Ρυθμίσεις του Android, υπό Περί τηλεφώνου. Το Gearslip τη περνά στο αυτοκίνητο, ώστε να γνωρίζει ότι το τηλέφωνο στο καλώδιο είναι αυτό με το οποίο έχει ζευγώσει.</string>
+    <string name="settings_bt_address_off">Όχι ρυθμισμένη. Μόνο για αυτοκίνητο που χάνει το Bluetooth όταν συνδέεται το DriveSentinel.</string>
+    <string name="settings_bt_address_hint">Αντιγράψτε την από τις Ρυθμίσεις του Android, υπό Περί τηλεφώνου. Το DriveSentinel τη περνά στο αυτοκίνητο, ώστε να γνωρίζει ότι το τηλέφωνο στο καλώδιο είναι αυτό με το οποίο έχει ζευγώσει.</string>
     <string name="settings_bt_address_invalid">Αυτή δεν είναι διεύθυνση Bluetooth. Θα πρέπει να μοιάζει με 12:34:56:78:9A:BC.</string>
     <string name="settings_use_as_launcher">Χρήση ως εκτοξευτής</string>
-    <string name="settings_use_as_launcher_off">Για κεφαλαιακή μονάδα ή tablet στο ταμπλό. Η οθόνη του αυτοκινήτου του Gearslip γίνεται η αρχική οθόνη της συσκευής.</string>
-    <string name="settings_use_as_launcher_on">Το Gearslip μπορεί να είναι η αρχική οθόνη αυτής της συσκευής. Επιλέξτε το υπό Προεπιλεγμένη εφαρμογή αρχικής οθόνης.</string>
+    <string name="settings_use_as_launcher_off">Για κεφαλαιακή μονάδα ή tablet στο ταμπλό. Η οθόνη του αυτοκινήτου του DriveSentinel γίνεται η αρχική οθόνη της συσκευής.</string>
+    <string name="settings_use_as_launcher_on">Το DriveSentinel μπορεί να είναι η αρχική οθόνη αυτής της συσκευής. Επιλέξτε το υπό Προεπιλεγμένη εφαρμογή αρχικής οθόνης.</string>
     <string name="app_all_apps">Όλες οι εφαρμογές</string>
-    <string name="launcher_in_car">Αυτή η συσκευή είναι συνδεδεμένη σε αυτοκίνητο, οπότε το Gearslip είναι στην οθόνη του αυτοκινήτου.</string>
-    <string name="launcher_open_gearslip">Άνοιγμα Gearslip</string>
+    <string name="launcher_in_car">Αυτή η συσκευή είναι συνδεδεμένη σε αυτοκίνητο, οπότε το DriveSentinel είναι στην οθόνη του αυτοκινήτου.</string>
+    <string name="launcher_open_gearslip">Άνοιγμα DriveSentinel</string>
     <string name="status_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="status_connecting">Σύνδεση</string>
     <string name="status_projecting">Προβολή</string>
@@ -883,7 +883,7 @@
     <string name="status_disconnected_detail">Η κεφαλαιακή μονάδα δεν είναι πλέον συνδεδεμένη.</string>
     <string name="places_title">Αποθηκευμένες τοποθεσίες</string>
     <string name="places_sub">Πείτε “πλοήγηση στο σπίτι” σε οποιαδήποτε εφαρμογή χάρτων</string>
-    <string name="places_intro">Πείτε “πλοήγηση στο σπίτι”, “οδήγησέ με στη δουλειά” ή “πλοήγηση σε” ένα όνομα δικό σας και το Gearslip στέλνει αυτή τη διεύθυνση στην εφαρμογή χάρτη σας.</string>
+    <string name="places_intro">Πείτε “πλοήγηση στο σπίτι”, “οδήγησέ με στη δουλειά” ή “πλοήγηση σε” ένα όνομα δικό σας και το DriveSentinel στέλνει αυτή τη διεύθυνση στην εφαρμογή χάρτη σας.</string>
     <string name="places_home">Σπίτι</string>
     <string name="places_work">Δουλειά</string>
     <string name="places_other">Τοποθεσία %1$d</string>
@@ -891,7 +891,7 @@
     <string name="places_address">Διεύθυνση</string>
     <string name="places_here">Χρήση της τρέχουσας θέσης μου</string>
     <string name="places_finding">Εύρεση θέσης…</string>
-    <string name="places_not_found">Το Gearslip δεν μπόρεσε να βρει πού βρίσκεστε. Ελέγξτε ότι η τοποθεσία είναι ενεργή.</string>
+    <string name="places_not_found">Το DriveSentinel δεν μπόρεσε να βρει πού βρίσκεστε. Ελέγξτε ότι η τοποθεσία είναι ενεργή.</string>
     <string name="places_clear">Εκκαθάριση</string>
     <string name="settings_language">Γλώσσα</string>
     <string name="settings_language_phone">Ίδια με το τηλέφωνο</string>

@@ -1,3 +1,9 @@
+# DriveSentinel
+
+DriveSentinel is a modified version of Gearslip (https://github.com/twinksoftware/Gearslip),
+changed by kherio from December 2026 and distributed under the same AGPL-3.0 license.
+The original notice follows. Its commercial license offer is Twink Software LLC's.
+
 # License
 
 Gearslip is licensed under the GNU Affero General Public License v3.0. The full text is in `LICENSE`.

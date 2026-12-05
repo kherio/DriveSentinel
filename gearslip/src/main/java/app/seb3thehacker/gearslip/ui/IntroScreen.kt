@@ -197,7 +197,7 @@ fun IntroScreen(
                     when (step) {
                         IntroStep.WELCOME -> Welcome()
                         IntroStep.VOICE -> Page(step, null, "Voice", "Bring your own AI.",
-                            "Ask the car anything. Gearslip runs its own commands and passes every other question to a chat model you host, such as Ollama.") {
+                            "Ask the car anything. DriveSentinel runs its own commands and passes every other question to a chat model you host, such as Ollama.") {
                             VoiceCard { onOpenCarGroup(CarGroup.SOUND) }
                         }
                         IntroStep.WALLPAPER -> Page(step, Icons.Filled.AccountBox, "Wallpaper", "A wallpaper for your apps.",
@@ -206,13 +206,13 @@ fun IntroScreen(
                             "Each car remembers its own choice, so your car and a rental can differ.") { SoundCard() }
                         IntroStep.CALLS -> Page(step, Icons.Filled.Call, "Calls", "Your people, one tap away.",
                             "Up to eight favourites sit at the top of the car's Phone app. Calls also ring on the car when another app screens them.") { CallsCard() }
-                        IntroStep.UPDATES -> Page(step, Icons.Filled.Lock, "Updates", "You decide when Gearslip updates.",
+                        IntroStep.UPDATES -> Page(step, Icons.Filled.Lock, "Updates", "You decide when DriveSentinel updates.",
                             "Pick how you hear about new versions.") { UpdatesCard() }
                         IntroStep.DEV -> Page(step, null, "For developers", "Make an app for the car.",
-                            "Add a small library, describe each screen, and Gearslip draws it in the car's own style.",
+                            "Add a small library, describe each screen, and DriveSentinel draws it in the car's own style.",
                             custom = { GearslipLogo(Modifier.size(cq(24f))) }) { DevCard() }
                         IntroStep.DONE -> Page(step, Icons.Filled.Check, "That's 0.5", "Thank you. Let's drive.",
-                            "Gearslip has been downloaded 10,000 times. Everyone who tried it, reported a bug, or sent a trace from your car made it better. Everything you picked here can change later on Home.") { DoneCard(onOpenWhatsNew) }
+                            "DriveSentinel is a fork of Gearslip. Everyone who tried Gearslip, reported a bug, or sent a trace from your car made it better. Everything you picked here can change later on Home.") { DoneCard(onOpenWhatsNew) }
                     }
                 }
                 Spacer(Modifier.height(cq(3f)))
@@ -386,7 +386,7 @@ private fun Ui.VoiceCard(onSetUp: () -> Unit) {
     val speech by CarSettings.speechServer.collectAsState()
     val ai by CarSettings.aiServer.collectAsState()
     Bubble("“How long should I boil an egg?”", true, "voice", 400)
-    Bubble("About ten minutes for hard-boiled.", false, "voice", 1100, extra = "Your server answered. Gearslip reads it aloud.")
+    Bubble("About ten minutes for hard-boiled.", false, "voice", 1100, extra = "Your server answered. DriveSentinel reads it aloud.")
     Rule()
     Label(
         "Hearing you", "Your phone turns speech into text. A server such as whisper.cpp can do it instead.",
@@ -445,11 +445,11 @@ private fun Ui.SoundCard() {
     Column(verticalArrangement = Arrangement.spacedBy(cq(2f))) {
         Option(route == CarSettings.AudioRoute.BLUETOOTH, "Bluetooth", "Always works, and Android never asks.") { CarSettings.setAudioRoute(CarSettings.AudioRoute.BLUETOOTH) }
         Option(
-            route == CarSettings.AudioRoute.GEARSLIP, "Through Gearslip",
+            route == CarSettings.AudioRoute.GEARSLIP, "Through DriveSentinel",
             "Sound goes over the same cable or Wi-Fi as the picture. Android asks to share the screen each drive.",
         ) { CarSettings.setAudioRoute(CarSettings.AudioRoute.GEARSLIP) }
         Option(
-            route == CarSettings.AudioRoute.SHIZUKU, "Through Gearslip with Shizuku",
+            route == CarSettings.AudioRoute.SHIZUKU, "Through DriveSentinel with Shizuku",
             "No question each drive, and your map app's voice comes through too. The free Shizuku app has to be running.", tag = "Optional",
         ) {
             CarSettings.setAudioRoute(CarSettings.AudioRoute.SHIZUKU)
@@ -500,7 +500,7 @@ private fun Ui.CallsCard() {
             Box(Modifier.size(size).border(BorderStroke(1.5.dp, c.outline), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Add, "Add a favourite", tint = c.primary, modifier = Modifier.size(cq(5f)))
             }
-            Label("Add a favourite", "You pick each number, so Gearslip never reads your contacts. ${Favourites.MAX - people.size} spots left.")
+            Label("Add a favourite", "You pick each number, so DriveSentinel never reads your contacts. ${Favourites.MAX - people.size} spots left.")
         }
     } else {
         Text("That's all eight. Change them later in the car settings.", color = c.onVariant, style = TextStyle(fontSize = sp(3.15f)))
@@ -524,7 +524,7 @@ private fun Ui.UpdatesCard() {
         Option(auto, "Install automatically", "Three days after release, on Wi-Fi with no car connected.") { askInstall() }
     }
     Text(
-        "Every update comes from Gearslip's GitHub releases and is checked before it installs.",
+        "Every update comes from DriveSentinel's GitHub releases and is checked before it installs.",
         color = c.onVariant, style = TextStyle(fontSize = sp(3.1f), lineHeight = sp(4.3f)),
     )
 }
@@ -577,7 +577,7 @@ private fun Ui.WideBadge() {
         }
         Text("WORKS WITH", color = Color.White, style = TextStyle(fontSize = sp(2.8f), fontWeight = FontWeight.Medium, letterSpacing = sp(.3f)),
             modifier = Modifier.offset(x = w * (58f / 180f), y = w * (9f / 180f)))
-        Text("Gearslip", color = Color.White, style = TextStyle(fontSize = sp(6.6f), fontWeight = FontWeight.SemiBold),
+        Text("DriveSentinel", color = Color.White, style = TextStyle(fontSize = sp(6.6f), fontWeight = FontWeight.SemiBold),
             modifier = Modifier.offset(x = w * (57f / 180f), y = w * (17f / 180f)))
     }
 }
@@ -599,7 +599,7 @@ private fun Ui.FlatBadge() {
             }
         }
         Text("works with", color = Color.White, maxLines = 1, style = TextStyle(fontSize = sp(3f)), modifier = Modifier.padding(start = w * (21f / 140f)))
-        Text("Gearslip", color = Color.White, maxLines = 1, style = TextStyle(fontSize = sp(3f)), modifier = Modifier.padding(start = w * (90f / 140f)))
+        Text("DriveSentinel", color = Color.White, maxLines = 1, style = TextStyle(fontSize = sp(3f)), modifier = Modifier.padding(start = w * (90f / 140f)))
     }
 }
 
@@ -626,7 +626,7 @@ private fun Ui.DevCard() {
     listOf(
         "Add the SDK" to "One line from JitPack: gearslip-sdk. Free to use in closed or open apps.",
         "Describe a screen" to "A list, a grid, a pane, or a message. Test it in the car preview.",
-        "Add the badge" to "Two manifest lines and the badge below. Gearslip marks your app in its list.",
+        "Add the badge" to "Two manifest lines and the badge below. DriveSentinel marks your app in its list.",
     ).forEachIndexed { i, (title, note) ->
         Row(Modifier.up(entrance("dev$i", 150 + i * 120, 450), cq(4f)), horizontalArrangement = Arrangement.spacedBy(cq(3f)), verticalAlignment = Alignment.Top) {
             Box(Modifier.size(cq(6f)).clip(CircleShape).background(tone), contentAlignment = Alignment.Center) {
@@ -651,7 +651,7 @@ private fun Ui.DevCard() {
         )
         OutlineButton(if (copied) "Copied" else "Copy prompt") {
             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-            cm.setPrimaryClip(android.content.ClipData.newPlainText("Gearslip app prompt", AGENT_PROMPT))
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("DriveSentinel app prompt", AGENT_PROMPT))
             copied = true
         }
     }

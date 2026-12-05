@@ -96,11 +96,11 @@ object UpdateChecker {
 
     /** Automatic installs wait this long after a release goes up, so a bad one can be pulled first. */
     internal const val SILENT_HOLD_MS = 3 * DAY_MS
-    private const val LATEST = "https://api.github.com/repos/twinksoftware/gearslip/releases/latest"
+    private const val LATEST = "https://api.github.com/repos/kherio/drivesentinel/releases/latest"
     /** Newest first, pre-releases included. Ten covers any run of betas between two releases. */
     /** Where GitHub serves a release's files from, lowercased. */
-    private const val RELEASES_PATH = "/twinksoftware/gearslip/releases/download/"
-    private const val ALL = "https://api.github.com/repos/twinksoftware/gearslip/releases?per_page=10"
+    private const val RELEASES_PATH = "/kherio/drivesentinel/releases/download/"
+    private const val ALL = "https://api.github.com/repos/kherio/drivesentinel/releases?per_page=10"
 
     /** Set when the driver tapped Install but first had to allow installs from Gearslip. */
     @Volatile private var installWhenAllowed = false
@@ -227,9 +227,9 @@ object UpdateChecker {
                     key = "gearslip-update",
                     id = CarNotifications.nextId(),
                     packageName = app.packageName,
-                    appLabel = "Gearslip",
-                    title = "Gearslip ${release.version} is out",
-                    text = "Update in the Gearslip app or from GitHub",
+                    appLabel = "DriveSentinel",
+                    title = "DriveSentinel ${release.version} is out",
+                    text = "Update in the DriveSentinel app or from GitHub",
                     postedAt = System.currentTimeMillis(),
                     icon = runCatching { app.packageManager.getApplicationIcon(app.packageName).toBitmap(96, 96) }.getOrNull(),
                     reply = null,
@@ -261,7 +261,7 @@ object UpdateChecker {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
-            .setContentTitle("Gearslip ${release.version} is out")
+            .setContentTitle("DriveSentinel ${release.version} is out")
             .setContentText("Tap to update.")
             .setContentIntent(open)
             .setAutoCancel(true)
@@ -335,7 +335,7 @@ object UpdateChecker {
         flow.value = State.Downloading(release, 0f)
         Thread({
             val dir = updatesDir(app).apply { deleteRecursively(); mkdirs() }
-            val apk = File(dir, "Gearslip-${release.version}.apk")
+            val apk = File(dir, "DriveSentinel-${release.version}.apk")
             flow.value = runCatching {
                 fetchApk(release, apk)
                 checkSigner(app, apk)
@@ -482,7 +482,7 @@ object UpdateChecker {
             connectTimeout = 15_000
             readTimeout = 15_000
             setRequestProperty("Accept", "application/vnd.github+json")
-            setRequestProperty("User-Agent", "Gearslip/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "DriveSentinel/${BuildConfig.VERSION_NAME}")
         }
         try {
             if (conn.responseCode == 404) return null // no stable release yet
@@ -520,20 +520,20 @@ object UpdateChecker {
     }
 
     /**
-     * Only Gearslip's own releases: the address has to be on GitHub, under twinksoftware, over
+     * Only Gearslip's own releases: the address has to be on GitHub, under kherio, over
      * HTTPS, and GitHub has to say what the file's SHA-256 is, so a damaged or swapped file never
      * reaches the installer.
      */
     private fun fetchApk(release: Release, into: File) {
         val url = runCatching { java.net.URI(release.apkUrl) }.getOrNull()
         if (url?.scheme != "https" || url.host != "github.com" || !url.path.lowercase().startsWith(RELEASES_PATH)) {
-            error("That update isn't from Gearslip's releases, so it wasn't downloaded.")
+            error("That update isn't from DriveSentinel's releases, so it wasn't downloaded.")
         }
         if (release.sha256 == null) error("GitHub didn't say what the update should contain. Try again later.")
         val conn = (URL(release.apkUrl).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
             readTimeout = 30_000
-            setRequestProperty("User-Agent", "Gearslip/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "DriveSentinel/${BuildConfig.VERSION_NAME}")
         }
         try {
             if (conn.responseCode !in 200..299) error("GitHub answered ${conn.responseCode}")
@@ -580,7 +580,7 @@ object UpdateChecker {
         val candidate = pm.getPackageArchiveInfo(apk.path, flags)?.signingInfo
             ?: error("The update couldn't be read. Try again.")
         val mine = pm.getPackageInfo(app.packageName, flags).signingInfo
-            ?: error("Gearslip couldn't read its own signature.")
+            ?: error("DriveSentinel couldn't read its own signature.")
         fun keys(info: android.content.pm.SigningInfo) =
             (if (info.hasMultipleSigners()) info.apkContentsSigners else info.signingCertificateHistory)
                 .map { it.toByteArray() }
@@ -588,7 +588,7 @@ object UpdateChecker {
         val theirs = keys(candidate)
         if (theirs.none { t -> ours.any { it.contentEquals(t) } }) {
             apk.delete()
-            error("The update isn't signed by Gearslip, so it wasn't installed.")
+            error("The update isn't signed by DriveSentinel, so it wasn't installed.")
         }
     }
 

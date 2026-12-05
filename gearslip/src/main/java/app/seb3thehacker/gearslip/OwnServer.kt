@@ -17,7 +17,7 @@ object OwnServer {
     /** Something went wrong in a way worth saying on the car screen. */
     class Failed(message: String) : IOException(message)
 
-    const val UNREACHABLE = "Couldn't reach your server. Check its address in Gearslip's settings."
+    const val UNREACHABLE = "Couldn't reach your server. Check its address in DriveSentinel's settings."
 
     private const val CONNECT_MS = 5_000
     private const val READ_MS = 30_000
@@ -53,8 +53,8 @@ object OwnServer {
             connection.setFixedLengthStreamingMode(body.size)
             connection.outputStream.use { it.write(body) }
             val code = connection.responseCode
-            if (code == 401 || code == 403) throw Failed("Your server refused the key. Check it in Gearslip's settings.")
-            if (code == 404) throw Failed("Your server doesn't answer at that address. Check it in Gearslip's settings.")
+            if (code == 401 || code == 403) throw Failed("Your server refused the key. Check it in DriveSentinel's settings.")
+            if (code == 404) throw Failed("Your server doesn't answer at that address. Check it in DriveSentinel's settings.")
             if (code !in 200..299) {
                 GearslipLog.w("own server: $url answered HTTP $code")
                 throw Failed("Your server had a problem (HTTP $code).")
