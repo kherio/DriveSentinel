@@ -241,7 +241,7 @@ private fun ServerRow(
 }
 
 @Composable
-private fun themeChoices() = listOf(AppTheme.PHONE to stringResource(R.string.choice_theme_phone), AppTheme.LIGHT to stringResource(R.string.choice_theme_light), AppTheme.DARK to stringResource(R.string.choice_theme_dark))
+private fun themeChoices() = listOf(AppTheme.AUTO to stringResource(R.string.choice_auto), AppTheme.PHONE to stringResource(R.string.choice_theme_phone), AppTheme.LIGHT to stringResource(R.string.choice_theme_light), AppTheme.DARK to stringResource(R.string.choice_theme_dark))
 @Composable
 private fun darkChoices() = listOf(
     DarkStyle.BLACK to stringResource(R.string.choice_dark_black),
@@ -544,6 +544,17 @@ val appColors by CarSettings.appColors.collectAsState()
             SettingsDivider()
             Choice(stringResource(R.string.car_app_theme), themeChoices(), theme, CarSettings::setAppTheme)
             SettingsDivider()
+            val palette by CarSettings.palette.collectAsState()
+            Choice(
+                stringResource(R.string.car_palette),
+                listOf(
+                    io.github.kherio.drivesentinel.car.theme.CarPalette.DRIVESENTINEL to stringResource(R.string.choice_palette_own),
+                    io.github.kherio.drivesentinel.car.theme.CarPalette.PHONE to stringResource(R.string.choice_palette_phone),
+                ),
+                palette, CarSettings::setPalette,
+            )
+            SettingsDivider()
+            // The phone app keeps the wallpaper colours, so its dark style applies there either way.
             if (theme != AppTheme.LIGHT) {
                 Choice(stringResource(R.string.car_dark_mode), darkChoices(), darkStyle, CarSettings::setDarkStyle)
                 SettingsDivider()

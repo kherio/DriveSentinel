@@ -311,6 +311,8 @@ private fun CoverPlayer(now: NowPlaying, modifier: Modifier, shape: androidx.com
     // Light text and buttons over the darkened cover, whatever the theme; the theme's own without one.
     val over = when {
         art == null || scheme.surface.luminance() < 0.5f -> scheme
+        CarSettings.palette.collectAsStateWithLifecycle().value == io.github.kherio.drivesentinel.car.theme.CarPalette.DRIVESENTINEL ->
+            io.github.kherio.drivesentinel.car.theme.DriveColors.dark
         else -> androidx.compose.material3.dynamicDarkColorScheme(LocalContext.current)
     }
     Surface(modifier = modifier.gsPanelShadow(shape), shape = shape, color = scheme.surfaceContainer) {

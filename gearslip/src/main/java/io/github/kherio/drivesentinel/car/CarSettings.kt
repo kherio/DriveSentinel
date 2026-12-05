@@ -1,6 +1,7 @@
 package io.github.kherio.drivesentinel.car
 
 import io.github.kherio.drivesentinel.GearslipLog
+import io.github.kherio.drivesentinel.car.theme.CarPalette
 import io.github.kherio.drivesentinel.car.theme.DarkStyle
 import android.content.Context
 import io.github.kherio.drivesentinel.AppSettings
@@ -17,8 +18,8 @@ enum class Units { AUTO, IMPERIAL, METRIC }
 
 /** Where a new message shows: [NAV_BAR] turns the clock button into it, [CARD] floats a card top right. */
 
-/** The car UI's own colours. Separate from [NightMode], which is about the light outside (the map). */
-enum class AppTheme { PHONE, LIGHT, DARK }
+/** Whether the car UI is light or dark. [AUTO] follows the light outside, as [NightMode] decides it. */
+enum class AppTheme { AUTO, PHONE, LIGHT, DARK }
 
 /** A screen's width and height in pixels, as someone typed it: "1280x480". */
 data class ScreenSize(val width: Int, val height: Int) {
@@ -87,6 +88,7 @@ private const val KEY_LOCATION_WARNING = "car_location_warning"
     private const val KEY_PLAYER_LEFT = "car_player_left"
     private const val KEY_NAV_MIC = "car_nav_mic"
 private const val KEY_APP_COLORS = "car_app_colors"
+    private const val KEY_PALETTE = "car_palette"
     private const val KEY_DEFAULT_HIDDEN = "car_default_hidden"
     private const val KEY_THEME = "car_app_theme"
     private const val KEY_UI_THEME = "car_ui_theme"
@@ -146,7 +148,11 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private val playerLeftFlow = MutableStateFlow(false)
     private val navMicFlow = MutableStateFlow(true)
     private val appColorsFlow = MutableStateFlow(true)
-    private val themeFlow = MutableStateFlow(AppTheme.PHONE)
+    private val paletteFlow = MutableStateFlow(CarPalette.DRIVESENTINEL)
+
+    /** DriveSentinel's own blue, or the phone's wallpaper colours. */
+    val palette: StateFlow<CarPalette> = paletteFlow
+    private val themeFlow = MutableStateFlow(AppTheme.AUTO)
     val appTheme: StateFlow<AppTheme> = themeFlow
     private val darkStyleFlow = MutableStateFlow(DarkStyle.BLACK)
 
@@ -570,8 +576,11 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         lastNavFlow.value = AppSettings.getString(app, KEY_LAST_NAV, "").ifEmpty { null }
         lastMediaFlow.value = AppSettings.getString(app, KEY_LAST_MEDIA, "").ifEmpty { null }
         themeFlow.value = runCatching {
-            AppTheme.valueOf(AppSettings.getString(app, KEY_THEME, AppTheme.PHONE.name))
-        }.getOrDefault(AppTheme.PHONE)
+            AppTheme.valueOf(AppSettings.getString(app, KEY_THEME, AppTheme.AUTO.name))
+        }.getOrDefault(AppTheme.AUTO)
+        paletteFlow.value = runCatching {
+            CarPalette.valueOf(AppSettings.getString(app, KEY_PALETTE, CarPalette.DRIVESENTINEL.name))
+        }.getOrDefault(CarPalette.DRIVESENTINEL)
         darkStyleFlow.value = runCatching {
             DarkStyle.valueOf(AppSettings.getString(app, KEY_DARK_STYLE, DarkStyle.BLACK.name))
         }.getOrDefault(DarkStyle.BLACK)
@@ -674,6 +683,11 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     fun setLastMedia(component: String) {
         lastMediaFlow.value = component
         AppSettings.putString(app, KEY_LAST_MEDIA, component)
+    }
+
+    fun setPalette(palette: CarPalette) {
+        paletteFlow.value = palette
+        AppSettings.putString(app, KEY_PALETTE, palette.name)
     }
 
     fun setAppTheme(theme: AppTheme) {

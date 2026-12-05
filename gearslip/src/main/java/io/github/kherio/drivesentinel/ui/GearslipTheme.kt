@@ -30,7 +30,7 @@ fun GearslipTheme(content: @Composable () -> Unit) {
 fun gearslipDark(): Boolean {
     val theme by io.github.kherio.drivesentinel.car.CarSettings.appTheme.collectAsState()
     return when (theme) {
-        io.github.kherio.drivesentinel.car.AppTheme.PHONE -> isSystemInDarkTheme()
+        io.github.kherio.drivesentinel.car.AppTheme.AUTO, io.github.kherio.drivesentinel.car.AppTheme.PHONE -> isSystemInDarkTheme()
         io.github.kherio.drivesentinel.car.AppTheme.LIGHT -> false
         io.github.kherio.drivesentinel.car.AppTheme.DARK -> true
     }

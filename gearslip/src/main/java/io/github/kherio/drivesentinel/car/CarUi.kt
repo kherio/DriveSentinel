@@ -1,5 +1,7 @@
 package io.github.kherio.drivesentinel.car
 
+import io.github.kherio.drivesentinel.car.theme.CarPalette
+import io.github.kherio.drivesentinel.car.theme.DriveColors
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material.icons.filled.Call
 import io.github.kherio.drivesentinel.call.CarCalls
@@ -107,7 +109,7 @@ import java.util.Date
 /**
  * The whole car screen: the current screen on top, the nav bar along the bottom.
  *
- * Colours follow the phone's theme (Material You). The size setting scales everything by
+ * Colours are DriveSentinel's own, or the phone's theme (Material You) if the driver picks that. The size setting scales everything by
  * changing the density, so text, icons and touch targets grow together.
  */
 @Composable
@@ -120,12 +122,18 @@ fun CarUi() {
     val mediaApp by CarServices.mediaApp.collectAsState()
     val darkOutside by CarEnvironment.darkOutside.collectAsState()
     val appContext = LocalContext.current.applicationContext
+    val palette by CarSettings.palette.collectAsState()
     val dark = when (appTheme) {
+        AppTheme.AUTO -> darkOutside
         AppTheme.PHONE -> phoneDark
         AppTheme.LIGHT -> false
         AppTheme.DARK -> true
     }
-    val colors = (if (dark) dynamicDarkColorScheme(appContext) else dynamicLightColorScheme(appContext)).withTintedSurfaces(dark, darkStyle)
+    val colors = when (palette) {
+        CarPalette.DRIVESENTINEL -> DriveColors.scheme(dark)
+        CarPalette.PHONE ->
+            (if (dark) dynamicDarkColorScheme(appContext) else dynamicLightColorScheme(appContext)).withTintedSurfaces(dark, darkStyle)
+    }
     val base = LocalDensity.current
     val insets by CarEnvironment.insets.collectAsState()
     val navigator = remember {
