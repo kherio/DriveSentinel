@@ -120,6 +120,9 @@ class CarNavigator(startId: String) {
         sidePanel = if (sidePanel == SidePanel.NONE) SidePanel.CONTROLS else SidePanel.NONE
     }
 
+    /** Whether Home is showing the small player card over the map, so the bar's pill steps aside. */
+    var miniPlayer by mutableStateOf(false)
+
     fun showSidePlayer() { sidePanel = SidePanel.CONTROLS }
 
     fun showSideLyrics() { sidePanel = SidePanel.LYRICS }

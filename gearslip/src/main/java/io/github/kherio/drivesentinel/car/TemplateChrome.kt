@@ -176,6 +176,9 @@ internal val LocalSidePanelInset = compositionLocalOf { 0.dp }
 internal val cardEdge @Composable get() = if (LocalCardsAtEnd.current) CoverEdge.END else CoverEdge.START
 internal val buttonEdge @Composable get() = if (LocalCardsAtEnd.current) CoverEdge.START else CoverEdge.END
 
+/** How much of the bottom of the map, above the nav bar, the small player card covers. */
+internal val LocalMiniPlayerInset = compositionLocalOf { 0.dp }
+
 /**
  * The floating nav bar, as far as the app's map is concerned. Its full [height] at once rather
  * than following the slide, so the app is told once instead of every frame.
@@ -308,7 +311,7 @@ private fun NavigationCard(info: RoutingInfo, modifier: Modifier) {
     // so it reads as part of this turn without widening the card or hiding more of the map.
     val outline = androidx.compose.runtime.remember { CardOutline() }
     val fill = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = CARD_SEE_THROUGH)
-    val radius = with(androidx.compose.ui.platform.LocalDensity.current) { 16.dp.toPx() }
+    val radius = with(androidx.compose.ui.platform.LocalDensity.current) { CARD_CORNER.toPx() }
     Box(
         modifier
             .graphicsLayer {
@@ -340,8 +343,11 @@ private fun NavigationCard(info: RoutingInfo, modifier: Modifier) {
 
 private const val NEXT_TURN_ID = 3
 
+/** The turn card's corners, as round as the other cards over the map. */
+private val CARD_CORNER = 24.dp
+
 /** How much of the map's colour the navigation cards cover: the route shows faintly through them. */
-private const val CARD_SEE_THROUGH = 0.88f
+private const val CARD_SEE_THROUGH = 0.96f
 
 /** Where the card ends and how wide the tab under it is, written by [FitColumn] as it lays out. */
 private class CardOutline {
@@ -378,12 +384,16 @@ private data class TabbedCardShape(val body: Int, val tab: Int, val radius: Floa
 @Composable
 private fun ManeuverHeader(info: RoutingInfo, step: Step, modifier: Modifier) {
     val scheme = MaterialTheme.colorScheme
+    // Solid, strong blue by day with white on it; the deeper one at night, which doesn't glare.
+    val dark = scheme.surface.luminanceIsDark()
+    val fill = if (dark) scheme.primaryContainer else scheme.primary
+    val content = if (dark) scheme.onPrimaryContainer else scheme.onPrimary
     Column(
-        modifier.background(scheme.primaryContainer.copy(alpha = CARD_SEE_THROUGH)).padding(16.dp),
+        modifier.background(fill).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         androidx.compose.runtime.CompositionLocalProvider(
-            androidx.compose.material3.LocalContentColor provides scheme.onPrimaryContainer,
+            androidx.compose.material3.LocalContentColor provides content,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CarGlyph(step.maneuver?.icon, Modifier.size(64.dp))
@@ -392,7 +402,7 @@ private fun ManeuverHeader(info: RoutingInfo, step: Step, modifier: Modifier) {
                 if (distance.isNotEmpty()) {
                     Text(
                         distance,
-                        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+                        style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold),
                         maxLines = 1,
                     )
                 }
@@ -407,7 +417,7 @@ private fun ManeuverHeader(info: RoutingInfo, step: Step, modifier: Modifier) {
                 Text(
                     road,
                     style = ChromeType.body,
-                    color = scheme.onPrimaryContainer.copy(alpha = 0.8f),
+                    color = content.copy(alpha = 0.85f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

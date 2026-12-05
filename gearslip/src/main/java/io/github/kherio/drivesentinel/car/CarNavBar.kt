@@ -595,6 +595,8 @@ private fun NavNowPlaying(navigator: CarNavigator, selected: Boolean, modifier: 
     }
     // The media screen is the full player already; the pill would only repeat its controls.
     if (navigator.current == CarScreen.Media) return
+    // Likewise while the map carries the small player card.
+    if (navigator.current == CarScreen.Home && navigator.miniPlayer) return
     val context = LocalContext.current
     val art by produceState(now.art, now.art, now.artUri) { value = now.art ?: MediaArt.load(context, now.artUri) }
     val position by produceState(now.currentPosition(), now) {

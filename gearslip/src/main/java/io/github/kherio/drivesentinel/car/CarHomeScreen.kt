@@ -62,6 +62,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.car.app.navigation.model.NavigationTemplate
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.kherio.drivesentinel.host.CarAppConnection
 import io.github.kherio.drivesentinel.media.CarMedia
@@ -109,13 +110,36 @@ fun CarHome() {
     // The map runs edge to edge underneath; the player floats over one side of it as a card, with
     // a gap all round. The map's surface keeps its size when the card comes and goes, so the app
     // only re-centres its map instead of drawing onto a new surface.
+    val navTemplate by CarServices.nav.template.collectAsStateWithLifecycle()
+    val pan by CarServices.nav.panMode.collectAsStateWithLifecycle()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val column = (maxWidth / PLAYER_SHARE).coerceIn(PLAYER_MIN_WIDTH, PLAYER_MAX_WIDTH)
+        // The small player over the drive: only while the music plays, the map is the driving view
+        // and the screen has room for it beside the turn card and the map's buttons.
+        val mini = onHome && phase == CarMedia.Phase.READY && now.isActive && panel == SidePanel.NONE &&
+            navStatus.phase == CarAppConnection.Phase.RUNNING && navTemplate is NavigationTemplate && !pan &&
+            !LocalShortScreen.current && maxWidth >= MINI_PLAYER_MIN_SCREEN
+        androidx.compose.runtime.DisposableEffect(mini) {
+            navigator.miniPlayer = mini
+            onDispose { navigator.miniPlayer = false }
+        }
         androidx.compose.runtime.CompositionLocalProvider(
             LocalCardsAtEnd provides (splitScreen && playerLeft),
             LocalSidePanelInset provides if (splitScreen) column else 0.dp,
+            LocalMiniPlayerInset provides if (mini) MINI_PLAYER_HEIGHT + CARD_GAP else 0.dp,
         ) {
             MapPane(navStatus, frame)
+        }
+        if (mini) {
+            val buttons = mapButtonSize() + CARD_GAP
+            MiniPlayer(
+                now,
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = buttons + CARD_GAP, bottom = LocalNavBarInset.current + CARD_GAP)
+                    .width(MINI_PLAYER_WIDTH)
+                    .height(MINI_PLAYER_HEIGHT),
+            )
         }
         androidx.compose.animation.AnimatedVisibility(
             splitScreen,
@@ -139,6 +163,66 @@ fun CarHome() {
                 LocalShortScreen.current -> CoverPlayer(now, card)
                 else -> DockedPlayer(now, card)
             }
+        }
+    }
+}
+
+/** The narrowest screen with room for the small player beside the turn card. */
+private val MINI_PLAYER_MIN_SCREEN = 800.dp
+private val MINI_PLAYER_WIDTH = 360.dp
+private val MINI_PLAYER_HEIGHT = 76.dp
+
+/**
+ * What is playing, in a card at the bottom of the map: cover and title (tap for the full player),
+ * play, next, and the button that opens the whole player beside the map.
+ */
+@Composable
+private fun MiniPlayer(now: NowPlaying, modifier: Modifier) {
+    val navigator = LocalCarNavigator.current
+    val media = CarServices.media
+    val scheme = MaterialTheme.colorScheme
+    val art = rememberArt(now)
+    val playerLeft by CarSettings.playerLeft.collectAsStateWithLifecycle()
+    Surface(modifier = modifier.gsPanelShadow(CARD_SHAPE), shape = CARD_SHAPE, color = scheme.surfaceContainer) {
+        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { navigator.media() },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)).background(scheme.surfaceVariant)) {
+                    art?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        now.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        now.artist, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Spacer(Modifier.width(8.dp))
+            GsIconButton(
+                if (now.playing) MediaIcons.Pause else Icons.Filled.PlayArrow,
+                stringResource(if (now.playing) R.string.player_pause else R.string.media_play),
+                media::togglePlay,
+                tone = GsTone.Primary, size = 52.dp, iconSize = 30.dp, shape = CircleShape,
+            )
+            Spacer(Modifier.width(6.dp))
+            GsIconButton(
+                MediaIcons.Next, stringResource(R.string.player_next), media::next,
+                enabled = now.canDo(PlaybackState.ACTION_SKIP_TO_NEXT), size = 44.dp, iconSize = 26.dp,
+            )
+            Spacer(Modifier.width(6.dp))
+            GsIconButton(
+                if (playerLeft) MediaIcons.DockLeft else MediaIcons.DockRight,
+                stringResource(R.string.navbar_dock_player),
+                navigator::togglePlayerDock,
+                size = 44.dp, iconSize = 24.dp,
+            )
         }
     }
 }
