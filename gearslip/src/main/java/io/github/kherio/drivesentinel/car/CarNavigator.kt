@@ -42,7 +42,8 @@ sealed interface CarScreen {
     data class App(val id: String) : CarScreen
 }
 
-enum class SidePanel { NONE, CONTROLS, LYRICS }
+/** [PANEL] is the driving panel: music, the next appointment and the saved places. */
+enum class SidePanel { NONE, CONTROLS, LYRICS, PANEL }
 
 /** One step on the breadcrumb trail: the screen it shows and the word for it in the trail. */
 data class Crumb(val screen: CarScreen, val label: String, @param:StringRes val labelRes: Int = 0) {
@@ -113,7 +114,8 @@ class CarNavigator(startId: String) {
      */
     fun togglePlayerDock() {
         if (current != CarScreen.Home) {
-            sidePanel = SidePanel.CONTROLS
+            // The driving panel already has the player, so it stays.
+            if (sidePanel != SidePanel.PANEL) sidePanel = SidePanel.CONTROLS
             home()
             return
         }
@@ -126,6 +128,12 @@ class CarNavigator(startId: String) {
     fun showSidePlayer() { sidePanel = SidePanel.CONTROLS }
 
     fun showSideLyrics() { sidePanel = SidePanel.LYRICS }
+
+    /** Home with the driving panel beside the map. */
+    fun showPanel() {
+        sidePanel = SidePanel.PANEL
+        home()
+    }
 
     fun closeSidePanel() { sidePanel = SidePanel.NONE }
 

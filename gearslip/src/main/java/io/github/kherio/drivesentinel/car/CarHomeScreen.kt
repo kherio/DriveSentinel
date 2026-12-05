@@ -62,6 +62,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.mutableStateOf
+import io.github.kherio.drivesentinel.AppSettings
 import androidx.car.app.navigation.model.NavigationTemplate
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.kherio.drivesentinel.host.CarAppConnection
@@ -101,7 +103,24 @@ fun CarHome() {
         if (onHome && seenHome[0]) CarServices.nav.replaceDeadSurface()
         if (onHome) seenHome[0] = true
     }
-    val splitScreen = phase == CarMedia.Phase.READY && now.isActive && panel != SidePanel.NONE
+    // The player and lyrics need something playing; the driving panel stands on its own.
+    val splitScreen = panel == SidePanel.PANEL ||
+        (phase == CarMedia.Phase.READY && now.isActive && panel != SidePanel.NONE)
+    // The panel is how the driver likes Home, so it comes back on the next drive.
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        if (navigator.current == CarScreen.Home && navigator.sidePanel == SidePanel.NONE &&
+            AppSettings.getString(context, KEY_PANEL, "") == "1"
+        ) {
+            navigator.showPanel()
+        }
+    }
+    var panelSeen by remember { mutableStateOf(false) }
+    LaunchedEffect(panel) {
+        if (panel == SidePanel.PANEL) panelSeen = true
+        // Only once it has been up here, so the first frame doesn't forget it before it is restored.
+        if (panelSeen) AppSettings.putString(context, KEY_PANEL, if (panel == SidePanel.PANEL) "1" else "0")
+    }
     val playerLeft by CarSettings.playerLeft.collectAsStateWithLifecycle()
     // What the card showed last, so it still has something to show while it slides away.
     val shown = remember { androidx.compose.runtime.mutableStateOf(SidePanel.CONTROLS) }
@@ -159,6 +178,7 @@ fun CarHome() {
                     bottom = LocalNavBarInset.current + CARD_GAP,
                 )
             when {
+                shown.value == SidePanel.PANEL -> DrivePanel(now.takeIf { phase == CarMedia.Phase.READY && it.isActive }, frame, card)
                 shown.value == SidePanel.LYRICS -> SideLyrics(now, card)
                 LocalShortScreen.current -> CoverPlayer(now, card)
                 else -> DockedPlayer(now, card)
@@ -166,6 +186,9 @@ fun CarHome() {
         }
     }
 }
+
+/** Whether Home was last left with the driving panel up. */
+private const val KEY_PANEL = "car_drive_panel"
 
 /** The narrowest screen with room for the small player beside the turn card. */
 private val MINI_PLAYER_MIN_SCREEN = 800.dp

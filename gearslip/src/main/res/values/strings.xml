@@ -1229,4 +1229,11 @@
     <string name="key_like">Like</string>
     <string name="key_shuffle">Shuffle</string>
     <string name="key_queue">Queue</string>
+    <string name="app_panel">Panel</string>
+    <string name="panel_close">Close panel</string>
+    <string name="panel_next">Next up</string>
+    <string name="panel_no_calendar">Allow calendar access on your phone</string>
+    <string name="panel_home">Home</string>
+    <string name="panel_work">Work</string>
+    <string name="panel_not_set">%1$s: not set</string>
 </resources>

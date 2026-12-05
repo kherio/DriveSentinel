@@ -23,6 +23,10 @@ internal object CarIcons {
 
     val Exit = line("Exit", "M14,4h5v16h-5M10,8l-4,4l4,4M6,12h10")
 
+    val Panel = line("Panel", "M4,4h16a1,1 0 0 1 1,1v14a1,1 0 0 1 -1,1h-16a1,1 0 0 1 -1,-1v-14a1,1 0 0 1 1,-1zM14,4v16M14,12h7")
+
+    val Work = line("Work", "M4,8h16a1,1 0 0 1 1,1v10a1,1 0 0 1 -1,1h-16a1,1 0 0 1 -1,-1v-10a1,1 0 0 1 1,-1zM9,8v-3h6v3M3,13h18")
+
     private fun line(name: String, path: String) = ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).addPath(
         addPathNodes(path),
         stroke = SolidColor(Color.Black),
