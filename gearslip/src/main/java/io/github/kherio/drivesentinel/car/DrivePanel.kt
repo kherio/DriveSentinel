@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.kherio.drivesentinel.R
@@ -239,11 +240,12 @@ private fun PlaceButton(label: String, icon: ImageVector, set: Boolean, enabled:
         shape = PANEL_SHAPE,
     ) {
         Column(Modifier.padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, null, Modifier.size(26.dp), tint = if (enabled) scheme.primary else scheme.onSurfaceVariant)
+            // With no address the words need both lines, so the icon makes way for them.
+            if (set) Icon(icon, null, Modifier.size(26.dp), tint = if (enabled) scheme.primary else scheme.onSurfaceVariant)
             Text(
                 if (set) label else stringResource(R.string.panel_not_set, label),
                 style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center, maxLines = if (set) 1 else 2, overflow = TextOverflow.Ellipsis,
             )
         }
     }
