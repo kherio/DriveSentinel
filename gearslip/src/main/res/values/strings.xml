@@ -1223,4 +1223,7 @@
     <string name="car_palette">Car colors</string>
     <string name="choice_palette_phone">Phone</string>
     <string name="choice_palette_own" translatable="false">DriveSentinel</string>
+    <string name="bar_menu">Menu</string>
+    <string name="bar_map">Map</string>
+    <string name="bar_talk">Talk</string>
 </resources>

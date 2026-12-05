@@ -380,6 +380,7 @@ object AssistantCommands {
         val match = bestMatch(allEntries(context), wanted) { it.label }
             ?: return "I couldn't find an app called $name."
 
+        countUse(match)
         launchEntry(match, navigator, frame)
         return "Opening ${match.label}."
     }

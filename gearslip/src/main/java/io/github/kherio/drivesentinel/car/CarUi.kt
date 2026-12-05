@@ -161,7 +161,7 @@ fun CarUi() {
     }
     // The knob counts as a touch: the map's buttons can't be found while they're faded out.
     LaunchedEffect(controlsWake) { CarKeys.focusMoves.collect { controlsWake.touch() } }
-    remember(appContext) { Prefetch.warm(appContext, force = true); CarServices.init(appContext) }
+    remember(appContext) { Prefetch.warm(appContext, force = true); CarServices.init(appContext); AppUsage.startSession(appContext) }
     DisposableEffect(Unit) { onDispose { CarServices.shutdown() } }
     // Ask for the phone's sound as soon as the car connects, not only when a media app opens:
     // a video in the web browser or a map's voice needs it too. Asks once, after the car offers
@@ -428,7 +428,8 @@ fun CarUi() {
     }
 }
 
-internal val NAV_BAR_HEIGHT = 56.dp
+internal val NAV_BAR_HEIGHT: androidx.compose.ui.unit.Dp
+    @Composable get() = if (LocalShortScreen.current) 56.dp else 68.dp
 
 /**
  * Whether the car's screen is short: under [SHORT_SCREEN_HEIGHT] tall inside the car's margins, as a
