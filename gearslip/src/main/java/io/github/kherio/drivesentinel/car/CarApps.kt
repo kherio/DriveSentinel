@@ -5,7 +5,6 @@ import io.github.kherio.drivesentinel.R
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
@@ -27,10 +26,10 @@ class CarApp(
 object CarApps {
 
     val all: List<CarApp> = listOf(
-        CarApp("web", "Browser", R.string.app_browser, Icons.Filled.Search) {
+        CarApp("web", "Browser", R.string.app_browser, CarIcons.Browser) {
             WebApp(content = ProjectedContent.resolve(LocalContext.current))
         },
-        CarApp("phone", "Screen sharing", R.string.app_screen_sharing, Icons.Filled.Share) {
+        CarApp("phone", "Screen sharing", R.string.app_screen_sharing, CarIcons.ScreenSharing) {
             PhoneAppsScreen()
         },
         CarApp("dialer", "Phone", R.string.carset_phone, Icons.Filled.Call) {
