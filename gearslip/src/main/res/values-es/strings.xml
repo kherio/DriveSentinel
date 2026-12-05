@@ -336,7 +336,7 @@
     <string name="media_queue_empty_playing">Sólo lo que ya está jugando - no cada aplicación le dice a DriveSentinel lo que viene después.</string>
     <string name="player_previous">Anterior</string>
     <string name="player_next">Siguiente</string>
-    <string name="player_repeat">Repito</string>
+    <string name="player_repeat">Repetir</string>
     <string name="player_pause">Pausa</string>
     <string name="player_unlike">Diferente</string>
     <string name="player_like">Como</string>
