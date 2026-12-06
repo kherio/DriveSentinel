@@ -62,6 +62,22 @@ object DirectionsVoice {
     private var turnKey: String? = null
     private var stage = Stage.DONE
 
+    private val mutedFlow = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /**
+     * The driver's own mute for the spoken turns, from the speaker button over the map. The map
+     * app's mute can't do this: the words are DriveSentinel's, not the app's. It lasts until the
+     * button is pressed again, and the Spoken directions setting stays as it was.
+     */
+    val muted: kotlinx.coroutines.flow.StateFlow<Boolean> = mutedFlow
+
+    fun toggleMuted() {
+        val now = !mutedFlow.value
+        mutedFlow.value = now
+        // A turn already queued or being sent must not still come out after the press.
+        if (now) latest++
+    }
+
     fun init(context: Context) {
         if (tts != null) return
         appContext = context.applicationContext
@@ -137,6 +153,7 @@ object DirectionsVoice {
             return
         }
         if (!CarSettings.speakDirections.value) return quiet("Spoken directions is off in the car's Settings")
+        if (mutedFlow.value) return quiet("spoken directions are muted from the map")
         if (turn.rerouting) return quiet("the map app is rerouting")
         val step = turn.step
         val instruction = instruction(step) ?: return quiet("the map app gave this turn no words")

@@ -253,7 +253,7 @@ internal fun RightEdgeControls(
     val connection = LocalCarAppConnection.current
     val actions = actionStrip?.actions.orEmpty().filter { it.isDrawable() }
     val mapActions = mapActionStrip?.actions.orEmpty().filter { it.isDrawable() }
-    if (actions.isEmpty() && mapActions.isEmpty()) return
+    if (actions.isEmpty() && mapActions.isEmpty() && !LocalSpeakerButton.current) return
     // A template that stops offering Pan must not leave the screen stuck in pan mode.
     val hasPan = (actions + mapActions).any { it.type == Action.TYPE_PAN }
     androidx.compose.runtime.LaunchedEffect(hasPan) { if (!hasPan) connection.setPanMode(false) }
@@ -330,6 +330,8 @@ internal fun RightEdgeControls(
                     actions.forEach { ActionButton(it) }
                 }
             }
+            // The map app's own mute doesn't reach DriveSentinel's spoken turns, so this does.
+            if (LocalSpeakerButton.current && !(folded && open)) SpeakerButton()
             if (mapActions.isNotEmpty() && !(folded && open)) {
                 // Wraps into a second column on a short screen: a 1280x480 SOOEMAKA had the last
                 // buttons under the nav bar, out of reach.
@@ -344,6 +346,27 @@ internal fun RightEdgeControls(
             }
         }
     }
+}
+
+/** Whether the map's buttons include the speaker: only when DriveSentinel speaks the turns at all. */
+internal val LocalSpeakerButton = androidx.compose.runtime.compositionLocalOf { false }
+
+@Composable
+private fun SpeakerButton() {
+    val muted by DirectionsVoice.muted.collectAsState()
+    val speaks by CarSettings.speakDirections.collectAsState()
+    if (!speaks) return
+    val scheme = MaterialTheme.colorScheme
+    GsIconButton(
+        if (muted) MediaIcons.VolumeOff else MediaIcons.VolumeUp,
+        stringResource(if (muted) R.string.directions_unmute else R.string.directions_mute),
+        DirectionsVoice::toggleMuted,
+        colors = if (muted) GsColors(scheme.primary, scheme.onPrimary) else GsColors(scheme.surfaceContainer, scheme.onSurface),
+        size = mapButtonSize(),
+        iconSize = ICON_BUTTON_GLYPH,
+        shape = androidx.compose.foundation.shape.CircleShape,
+        modifier = Modifier.gsPanelShadow(androidx.compose.foundation.shape.CircleShape),
+    )
 }
 
 /** [large] is the pane's main call to action: it shares the card's full width, taller, in bigger type. */
