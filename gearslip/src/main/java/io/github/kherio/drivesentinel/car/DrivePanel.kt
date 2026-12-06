@@ -202,7 +202,7 @@ private fun PanelAgenda(modifier: Modifier) {
  * map app used last. A place with no address saved says so and does nothing.
  */
 @Composable
-private fun PanelPlaces(frame: CarEnvironment.Frame, modifier: Modifier) {
+internal fun PanelPlaces(frame: CarEnvironment.Frame, modifier: Modifier) {
     val navigator = LocalCarNavigator.current
     val context = LocalContext.current
     val places = remember { SavedPlaces.all(context) }
