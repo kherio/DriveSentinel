@@ -862,4 +862,7 @@
     <string name="panel_home">A casa</string>
     <string name="panel_work">Al trabajo</string>
     <string name="panel_not_set">%1$s: sin dirección</string>
+    <string name="welcome_morning">Buenos días</string>
+    <string name="welcome_afternoon">Buenas tardes</string>
+    <string name="welcome_evening">Buenas noches</string>
 </resources>
