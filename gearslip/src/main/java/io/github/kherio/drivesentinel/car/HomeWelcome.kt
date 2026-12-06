@@ -16,6 +16,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -48,8 +49,10 @@ internal fun HomeWelcome(frame: CarEnvironment.Frame, actions: @Composable () ->
         in 12..19 -> R.string.welcome_afternoon
         else -> R.string.welcome_evening
     }
+    val fade = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) { fade.animateTo(1f, androidx.compose.animation.core.tween(300)) }
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = if (short) 8.dp else 20.dp),
+        Modifier.fillMaxSize().graphicsLayer { alpha = fade.value }.padding(horizontal = 24.dp, vertical = if (short) 8.dp else 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(if (short) 6.dp else 10.dp, Alignment.CenterVertically),
     ) {

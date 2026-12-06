@@ -417,9 +417,15 @@ private fun NavChip(selected: Boolean, onClick: () -> Unit, content: @Composable
 @Composable
 private fun navColors(selected: Boolean): GsColors {
     val s = MaterialTheme.colorScheme
-    return if (selected) GsColors(s.primary, s.onPrimary)
-    else GsColors(s.surfaceContainerHighest, s.onSurface)
+    // Eases between the two so the highlight moves across the bar instead of jumping.
+    val spec = androidx.compose.animation.core.tween<Color>(NAV_EASE_MS)
+    val container by androidx.compose.animation.animateColorAsState(if (selected) s.primary else s.surfaceContainerHighest, spec, label = "navContainer")
+    val content by androidx.compose.animation.animateColorAsState(if (selected) s.onPrimary else s.onSurface, spec, label = "navContent")
+    return GsColors(container, content)
 }
+
+/** How long a nav bar button takes to light up or go dark. */
+private const val NAV_EASE_MS = 160
 
 /** The size of every icon on the nav bar. */
 private val NAV_ICON = 28.dp

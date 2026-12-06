@@ -7,6 +7,7 @@ import io.github.kherio.drivesentinel.car.theme.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,11 +61,19 @@ fun CallOverlay() {
     val context = LocalContext.current.applicationContext
 
     when (val s = state) {
-        is CallUiState.Ringing -> IncomingCall(s, onAnswer = { CarCalls.answer(context) }, onDecline = CarCalls::decline)
-        is CallUiState.Active -> if (InCallScreen.open) ActiveCall(s, context)
+        is CallUiState.Ringing -> FadeIn { IncomingCall(s, onAnswer = { CarCalls.answer(context) }, onDecline = CarCalls::decline) }
+        is CallUiState.Active -> if (InCallScreen.open) FadeIn { ActiveCall(s, context) }
         else -> {}
     }
     LaunchedEffect(state) { if (state !is CallUiState.Active) InCallScreen.open = false }
+}
+
+/** Fades its content in over a fifth of a second, so a call doesn't cut in on the screen. */
+@Composable
+private fun FadeIn(content: @Composable () -> Unit) {
+    val alpha = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) { alpha.animateTo(1f, androidx.compose.animation.core.tween(200)) }
+    Box(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha.value }) { content() }
 }
 
 /** The caller's initial in a round badge: the nearest thing to a photo that a phone number has. */
