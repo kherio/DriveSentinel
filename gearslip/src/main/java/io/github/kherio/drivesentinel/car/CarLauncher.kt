@@ -64,6 +64,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -358,10 +359,10 @@ fun CarLauncher() {
     Box(Modifier.fillMaxSize()) {
     AppsWallpaper()
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 108.dp),
+        columns = GridCells.Adaptive(minSize = if (LocalShortScreen.current) 108.dp else 124.dp),
         state = gridState,
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(20.dp),
+        contentPadding = PaddingValues(16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -504,16 +505,17 @@ internal fun BrokenBadge(size: androidx.compose.ui.unit.Dp, modifier: Modifier =
 @Composable
 private fun AppTile(tile: Tile, modifier: Modifier = Modifier) {
     val shape = MaterialTheme.shapes.extraLarge
-    // The whole tile wears the colour its icon is drawn on; the label flips to black or white to stay readable.
+    // A plain card, so every tile weighs the same and the icons do the telling apart. With App
+    // colors on, the whole tile wears the colour its icon is drawn on instead.
     val backdrop = rememberBackdrop(tile.icon)
     val tileColors = if (backdrop != null) GsColors(backdrop, if (backdrop.luminance() > 0.5f) Color.Black else Color.White)
-    else GsColors(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant)
+    else GsColors(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.onSurface)
     // A long press opens the app's menu (pin, close) - the same gesture everywhere apps are
     // shown, here and on the nav bar. GsIconBox marks it in the theme's style.
     GsIconBox(
         onClick = tile.onClick,
         onLongClick = tile.onLongClick,
-        modifier = modifier.height(120.dp),
+        modifier = modifier.height(if (LocalShortScreen.current) 112.dp else 136.dp),
         colors = tileColors,
         shape = shape,
     ) {
@@ -535,18 +537,25 @@ private fun AppTile(tile: Tile, modifier: Modifier = Modifier) {
                         )
                     }
                 }
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(if (LocalShortScreen.current) 6.dp else 10.dp))
                 TileLabel(tile)
             }
         }
     }
 }
 
+/** Every icon takes the same round space: an app's own icon fills it, a glyph sits in a tinted disc. */
 @Composable
 private fun TileIcon(tile: Tile) {
+    val size = if (LocalShortScreen.current) 52.dp else 68.dp
     when {
-        tile.icon != null -> Image(tile.icon, contentDescription = null, modifier = Modifier.size(52.dp))
-        tile.glyph != null -> Icon(tile.glyph, contentDescription = null, modifier = Modifier.size(52.dp))
+        tile.icon != null -> Image(tile.icon, contentDescription = null, modifier = Modifier.size(size).clip(CircleShape))
+        tile.glyph != null -> Box(
+            Modifier.size(size).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(tile.glyph, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(size * 0.55f))
+        }
     }
 }
 
@@ -555,7 +564,7 @@ private fun TileLabel(tile: Tile, maxLines: Int = 2, modifier: Modifier = Modifi
     Text(
         tile.label,
         modifier = modifier,
-        style = MaterialTheme.typography.labelLarge,
+        style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.SemiBold,
         textAlign = TextAlign.Center,
         maxLines = maxLines,
