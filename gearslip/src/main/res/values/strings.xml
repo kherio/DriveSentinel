@@ -1239,4 +1239,5 @@
     <string name="welcome_morning">Good morning</string>
     <string name="welcome_afternoon">Good afternoon</string>
     <string name="welcome_evening">Good evening</string>
+    <string name="call_minimise">Back to the map</string>
 </resources>

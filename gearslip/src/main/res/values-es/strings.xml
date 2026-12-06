@@ -865,4 +865,5 @@
     <string name="welcome_morning">Buenos días</string>
     <string name="welcome_afternoon">Buenas tardes</string>
     <string name="welcome_evening">Buenas noches</string>
+    <string name="call_minimise">Volver al mapa</string>
 </resources>
