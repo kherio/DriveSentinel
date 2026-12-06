@@ -203,7 +203,7 @@ private fun EventRow(event: AgendaEvent) {
 }
 
 /** stringResource(R.string.dash_today) events show just a time; later days get a weekday so a week's list stays readable. */
-private fun eventWhen(event: AgendaEvent, allDay: String): String {
+internal fun eventWhen(event: AgendaEvent, allDay: String): String {
     val zone = if (event.allDay) TimeZone.getTimeZone("UTC") else TimeZone.getDefault()
     val start = Calendar.getInstance(zone).apply { timeInMillis = event.startMillis }
     val today = Calendar.getInstance()
@@ -214,7 +214,7 @@ private fun eventWhen(event: AgendaEvent, allDay: String): String {
     return SimpleDateFormat("EEE", Locale.getDefault()).apply { timeZone = zone }.format(Date(event.startMillis)) + " " + time
 }
 
-private data class AgendaEvent(val title: String, val startMillis: Long, val allDay: Boolean)
+internal data class AgendaEvent(val title: String, val startMillis: Long, val allDay: Boolean)
 
 @Volatile private var cachedAgenda: List<AgendaEvent>? = null
 
@@ -229,7 +229,7 @@ fun warmDashboard(context: Context) {
  * event already under way still shows, a week ahead so tomorrow's does too, and skips ones
  * that have finished.
  */
-private fun fetchAgenda(context: Context): List<AgendaEvent> {
+internal fun fetchAgenda(context: Context): List<AgendaEvent> {
     if (context.checkSelfPermission(Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) {
         return emptyList()
     }

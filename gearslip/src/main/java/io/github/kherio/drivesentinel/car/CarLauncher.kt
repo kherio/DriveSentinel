@@ -324,7 +324,9 @@ fun CarLauncher() {
 
     val appOrder by CarSettings.appOrder.collectAsState()
     val hidden by CarSettings.hiddenApps.collectAsState()
-    val tiles = launcherOrder(all, showVehicleData, appOrder, hidden).map(::tileOf)
+    // The driving panel isn't an app, so it leads the grid rather than being sorted among them.
+    val panelTile = Tile(stringResource(R.string.app_panel), glyph = CarIcons.Panel) { navigator.showPanel() }
+    val tiles = listOf(panelTile) + launcherOrder(all, showVehicleData, appOrder, hidden).map(::tileOf)
     val shizukuReady = io.github.kherio.drivesentinel.shizuku.ShizukuSetup.state.collectAsState().value ==
         io.github.kherio.drivesentinel.shizuku.ShizukuSetup.State.READY
     val phoneApps = rememberPhoneApps(shizukuReady)

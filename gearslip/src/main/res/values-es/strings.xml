@@ -364,7 +364,7 @@
     <string name="crumb_reply">Respuesta</string>
     <string name="app_browser">Navegador</string>
     <string name="app_screen_sharing">Intercambio de pantallas</string>
-    <string name="app_exit">Exit</string>
+    <string name="app_exit">Salir</string>
     <string name="navapps_unpin">Unpin de la barra nav</string>
     <string name="navapps_full">Nav bar está lleno (%1$d grabado)</string>
     <string name="navapps_pin">Pin a nav bar</string>
@@ -855,4 +855,11 @@
     <string name="key_like">Me gusta</string>
     <string name="key_shuffle">Aleatorio</string>
     <string name="key_queue">Cola</string>
+    <string name="app_panel">Panel</string>
+    <string name="panel_close">Cerrar el panel</string>
+    <string name="panel_next">Próxima cita</string>
+    <string name="panel_no_calendar">Permite el acceso al calendario en el móvil</string>
+    <string name="panel_home">A casa</string>
+    <string name="panel_work">Al trabajo</string>
+    <string name="panel_not_set">%1$s: sin dirección</string>
 </resources>
