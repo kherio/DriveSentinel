@@ -103,7 +103,7 @@ fun CarAppStage(
                         .covers("side-panel", if (panelAtStart) CoverEdge.START else CoverEdge.END),
                 )
             }
-            BottomCover(navBar, Modifier.align(Alignment.BottomCenter))
+            BottomCover(navBar + LocalMiniPlayerInset.current, Modifier.align(Alignment.BottomCenter))
         }
         if (!embedded) ChromeBar(status, onDisconnect, Modifier.align(Alignment.TopCenter))
     }
