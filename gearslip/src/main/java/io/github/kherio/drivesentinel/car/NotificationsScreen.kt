@@ -140,8 +140,8 @@ internal fun AccessBanner(onOpen: () -> Unit) {
 @Composable
 private fun NotificationRow(n: CarNotification, onReply: (CarNotification) -> Unit) {
     Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -149,7 +149,7 @@ private fun NotificationRow(n: CarNotification, onReply: (CarNotification) -> Un
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            NotificationIcon(n)
+            NotificationIcon(n, size = 48.dp)
             Column(Modifier.weight(1f)) {
                 Text(
                     "${n.appLabel}  ·  ${DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(n.postedAt))}",
@@ -160,7 +160,7 @@ private fun NotificationRow(n: CarNotification, onReply: (CarNotification) -> Un
                     Text(n.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (n.text.isNotBlank()) {
-                    Text(n.text, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(n.text, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
             when {
