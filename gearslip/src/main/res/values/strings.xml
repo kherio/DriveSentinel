@@ -1226,4 +1226,7 @@
     <string name="bar_menu">Menu</string>
     <string name="bar_map">Map</string>
     <string name="bar_talk">Talk</string>
+    <string name="key_like">Like</string>
+    <string name="key_shuffle">Shuffle</string>
+    <string name="key_queue">Queue</string>
 </resources>

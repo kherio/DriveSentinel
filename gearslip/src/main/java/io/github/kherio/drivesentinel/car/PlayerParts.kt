@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material.icons.filled.List
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -132,9 +136,11 @@ internal fun TransportRow(now: NowPlaying, media: CarMedia, skip: Dp, modifier: 
 }
 
 /**
- * Like, shuffle and repeat, then up to [maxOther] of the app's other buttons, all icon-only. One
- * the app doesn't support stays on screen greyed out, so the row never shifts between apps.
- * [trailing] adds buttons of the caller's own at the end (the side column's lyrics button).
+ * Like, shuffle and repeat, then up to [maxOther] of the app's other buttons. One the app doesn't
+ * support stays on screen greyed out, so the row never shifts between apps. Icon-only, or with
+ * [labelled] as equal-width keys [size] tall with each one's name under its icon; [onQueue] then
+ * adds a key to the queue. [trailing] adds buttons of the caller's own at the end (the side
+ * column's lyrics button).
  */
 @Composable
 internal fun PlayModeRow(
@@ -144,6 +150,8 @@ internal fun PlayModeRow(
     modifier: Modifier = Modifier,
     maxOther: Int = 0,
     arrangement: Arrangement.Horizontal = Arrangement.SpaceEvenly,
+    labelled: Boolean = false,
+    onQueue: (() -> Unit)? = null,
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val modes by media.modes.collectAsState()
@@ -152,52 +160,81 @@ internal fun PlayModeRow(
     val repeatKnown = modes.repeat != PlaybackStateCompat.REPEAT_MODE_INVALID
     val shuffleOn = shuffleKnown && modes.shuffle != PlaybackStateCompat.SHUFFLE_MODE_NONE
     val repeatOn = repeatKnown && modes.repeat != PlaybackStateCompat.REPEAT_MODE_NONE
-    val icon = size * 0.52f
     Row(modifier, horizontalArrangement = arrangement, verticalAlignment = Alignment.CenterVertically) {
         // An app's own like, shuffle or repeat button shows whether it's on only through its icon,
         // so that icon is drawn, as Android Auto does, and lit when its name says it's on.
         // Gearslip's own stand in for apps that report a heart rating or shuffle and repeat modes.
         val likeAction = now.likeAction
+        val likeLabel = stringResource(R.string.key_like)
         if (likeAction != null) {
-            CustomActionButton(likeAction, media, size, on = liked == true)
+            CustomActionButton(likeAction, media, size, on = liked == true, labelled = labelled, label = likeLabel)
         } else {
-            GsIconButton(
+            ModeKey(
                 if (liked == true) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                 stringResource(if (liked == true) R.string.player_unlike else R.string.player_like),
-                media::toggleLike,
-                enabled = liked != null,
-                tone = if (liked == true) GsTone.Primary else GsTone.Neutral,
-                size = size, iconSize = icon,
+                likeLabel, labelled, size, media::toggleLike,
+                enabled = liked != null, on = liked == true,
             )
         }
         val shuffleAction = now.shuffleAction
+        val shuffleLabel = stringResource(R.string.key_shuffle)
         if (shuffleAction != null) {
-            CustomActionButton(shuffleAction, media, size, on = shuffleAction.on)
+            CustomActionButton(shuffleAction, media, size, on = shuffleAction.on, labelled = labelled, label = shuffleLabel)
         } else {
-            GsIconButton(
+            ModeKey(
                 MediaIcons.Shuffle, stringResource(if (shuffleOn) R.string.player_shuffle_off else R.string.player_shuffle_on),
-                media::toggleShuffle,
-                enabled = shuffleKnown,
-                tone = if (shuffleOn) GsTone.Primary else GsTone.Neutral,
-                size = size, iconSize = icon,
+                shuffleLabel, labelled, size, media::toggleShuffle,
+                enabled = shuffleKnown, on = shuffleOn,
             )
         }
         val repeatAction = now.repeatAction
+        val repeatLabel = stringResource(R.string.player_repeat)
         if (repeatAction != null) {
-            CustomActionButton(repeatAction, media, size, on = repeatAction.on)
+            CustomActionButton(repeatAction, media, size, on = repeatAction.on, labelled = labelled, label = repeatLabel)
         } else {
-            GsIconButton(
+            ModeKey(
                 if (modes.repeat == PlaybackStateCompat.REPEAT_MODE_ONE) MediaIcons.RepeatOne else MediaIcons.Repeat,
-                stringResource(R.string.player_repeat),
-                media::cycleRepeat,
-                enabled = repeatKnown,
-                tone = if (repeatOn) GsTone.Primary else GsTone.Neutral,
-                size = size, iconSize = icon,
+                repeatLabel, repeatLabel, labelled, size, media::cycleRepeat,
+                enabled = repeatKnown, on = repeatOn,
             )
         }
-        now.otherActions.take(maxOther).forEach { CustomActionButton(it, media, size) }
+        if (onQueue != null) {
+            val queueLabel = stringResource(R.string.key_queue)
+            ModeKey(Icons.Filled.List, queueLabel, queueLabel, labelled, size, onQueue)
+        }
+        now.otherActions.take(maxOther).forEach { CustomActionButton(it, media, size, labelled = labelled) }
         trailing()
     }
+}
+
+/** One of [PlayModeRow]'s own keys. */
+@Composable
+private fun RowScope.ModeKey(
+    icon: ImageVector,
+    description: String,
+    label: String,
+    labelled: Boolean,
+    size: Dp,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    on: Boolean = false,
+) {
+    val tone = if (on) GsTone.Primary else GsTone.Neutral
+    if (!labelled) {
+        GsIconButton(icon, description, onClick, enabled = enabled, tone = tone, size = size, iconSize = size * 0.52f)
+        return
+    }
+    GsIconBox(onClick, Modifier.weight(1f).height(size), gsColors(tone), enabled = enabled) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 4.dp)) {
+            Icon(icon, description, Modifier.size(size * 0.42f))
+            KeyLabel(label)
+        }
+    }
+}
+
+@Composable
+private fun KeyLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }
 
 /**
@@ -205,17 +242,27 @@ internal fun PlayModeRow(
  * not Gearslip's, so it's loaded from there. Its name stands in if the icon won't load.
  */
 @Composable
-private fun CustomActionButton(action: CustomAction, media: CarMedia, size: Dp, on: Boolean = false) {
+private fun RowScope.CustomActionButton(
+    action: CustomAction,
+    media: CarMedia,
+    size: Dp,
+    on: Boolean = false,
+    labelled: Boolean = false,
+    label: String = action.name,
+) {
     val icon = rememberActionIcon(action)
     GsIconBox(
         onClick = { media.custom(action) },
-        modifier = Modifier.size(size),
+        modifier = if (labelled) Modifier.weight(1f).height(size) else Modifier.size(size),
         colors = gsColors(if (on) GsTone.Primary else GsTone.Neutral),
     ) {
-        if (icon != null) {
-            Icon(icon, action.name, Modifier.size(size * 0.52f))
-        } else {
-            Text(action.name, style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 4.dp)) {
+            if (icon != null) {
+                Icon(icon, action.name, Modifier.size(size * if (labelled) 0.42f else 0.52f))
+                if (labelled) KeyLabel(label)
+            } else {
+                Text(action.name, style = MaterialTheme.typography.labelSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
         }
     }
 }
