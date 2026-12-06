@@ -176,6 +176,7 @@ internal fun RunningSlot.isShowing(current: CarScreen): Boolean = when (this) {
  * throw away the route or restart the session - otherwise a fresh launch.
  */
 internal fun openApp(entry: Entry, slot: RunningSlot?, navigator: CarNavigator, frame: CarEnvironment.Frame) {
+    countUse(entry)
     when (slot) {
         RunningSlot.NAV -> navigator.home()
         RunningSlot.BROWSE -> navigator.browse(entry.label)
@@ -183,6 +184,12 @@ internal fun openApp(entry: Entry, slot: RunningSlot?, navigator: CarNavigator, 
         RunningSlot.SCREEN -> Unit
         null -> launchEntry(entry, navigator, frame)
     }
+}
+
+/** Adds one use for the nav bar's most used apps. Maps live on the bar's own Map button, and Exit is no app. */
+internal fun countUse(entry: Entry) {
+    if (entry.template?.isNavigation == true || entry.builtIn === BuiltInApps.Exit || entry.builtIn === BuiltInApps.Settings) return
+    entry.componentId?.let(AppUsage::record)
 }
 
 internal fun closeApp(slot: RunningSlot, navigator: CarNavigator) {

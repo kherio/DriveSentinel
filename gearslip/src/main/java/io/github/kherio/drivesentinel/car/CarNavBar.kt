@@ -64,6 +64,8 @@ import androidx.compose.animation.animateContentSize
 import android.media.session.PlaybackState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -102,8 +104,8 @@ import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
 
-// The nav bar along the bottom of the car screen: home, apps, the assistant, running apps,
-// the next turn or a call, the player, and the clock. Split out of CarUi.kt.
+// The nav bar along the bottom of the car screen: menu, map, the most used apps, the next turn
+// or a call, the player, the assistant and the clock. Split out of CarUi.kt.
 
 /**
  * "Home > Apps > Settings", like a file manager's address bar: hidden at Home itself (nothing to
@@ -148,10 +150,9 @@ private fun BreadcrumbBar(navigator: CarNavigator) {
 }
 
 /**
- * Apps and open/pinned shortcuts on the left; now-playing pill against them; clock (tap for
- * calendar and weather), phone battery and the darkness signal on the right. Icon-only: a driver
- * reads a glyph faster than a label, and it keeps the bar short enough to leave the app underneath
- * more room.
+ * The menu at the far left; after a gap, the map and the apps used most; the turn, call or
+ * now-playing pill in the middle; the assistant and the clock (tap for calendar and weather) on
+ * the right.
  */
 @Composable
 internal fun CarNavBar(navigator: CarNavigator) {
@@ -162,43 +163,48 @@ internal fun CarNavBar(navigator: CarNavigator) {
 
     val pinnedIds by CarSettings.pinnedApps.collectAsState()
     val entries = rememberAllEntries()
-    val pinnedEntries = remember(entries, pinnedIds) {
-        pinnedIds.mapNotNull { id -> entries.find { it.componentId == id } }
-    }
     val frame by CarEnvironment.frame.collectAsState()
     val running = rememberRunningApps()
 
-    // A full-width strip along the bottom in the screens' own background, so it reads as part of
-    // the screen above rather than a panel on it. Over the player it's see-through, so the
+    // A full-width strip along the bottom in the card colour, so it stands off the screen above.
+    // Over the player it's see-through, so the
     // cover's glow carries on behind it.
     val overPlayer = navigator.current == CarScreen.Media
     val navMic by CarSettings.navMic.collectAsState()
-    Surface(color = if (overPlayer) androidx.compose.ui.graphics.Color.Transparent else MaterialTheme.colorScheme.background) {
+    Surface(color = if (overPlayer) androidx.compose.ui.graphics.Color.Transparent else MaterialTheme.colorScheme.surfaceContainer) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(NAV_BAR_HEIGHT).padding(horizontal = 10.dp)) {
+            // Labels need room: on a narrow or short screen the buttons are icons alone.
+            val labelled = !LocalShortScreen.current && maxWidth >= LABELS_MIN_WIDTH
+            val roomForExtraApp = maxWidth >= EXTRA_APP_MIN_WIDTH
+            val mediaFallback = AppUsage.startMedia
+            val ranked by AppUsage.ranked.collectAsState()
+            val usable = entries.filter { it.componentId != null && it.template?.isNavigation != true && it.builtIn !== BuiltInApps.Exit }
+                .associateBy { it.componentId!! }
+            val fallback = listOfNotNull(
+                mediaFallback,
+                usable.values.firstOrNull { it.builtIn === BuiltInApps.Phone }?.componentId,
+                usable.values.firstOrNull { it.messaging != null }?.componentId,
+                usable.values.firstOrNull { it.media != null }?.componentId,
+            )
+            val slotIds = UsageRanking.slots(pinnedIds, ranked, fallback, NAV_APP_SLOTS) { it in usable }
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-                // Home and Apps are two different places now, not a toggle on one button - the
-                // breadcrumb trail is how you retrace your steps, but reaching for either of
-                // these two from three screens deep in a media app shouldn't mean reading it
-                // first.
-                NavHomeButton(navigator, entries, running)
-                Spacer(Modifier.width(6.dp))
-                NavItem(MediaIcons.Apps, navigator.current == CarScreen.Apps) { navigator.apps() }
-                if (navMic) {
-                    Spacer(Modifier.width(6.dp))
-                    NavAssistantIcon()
+                // The menu stands alone at the far left; after a gap, the map and the apps used most.
+                NavKey(
+                    stringResource(R.string.bar_menu), labelled, selected = navigator.current == CarScreen.Apps,
+                    onClick = { navigator.apps() },
+                ) { Icon(MediaIcons.Apps, null, Modifier.size(NAV_ICON)) }
+                NavDivider()
+                NavHomeButton(navigator, entries, running, labelled)
+                slotIds.forEach { id -> usable[id]?.let { NavEntryIcon(it, running, navigator, frame, labelled) } }
+                // On a wide screen there is room for one more: something open that has no place yet.
+                if (roomForExtraApp) {
+                    running.keys.firstOrNull { it !in slotIds && running[it] != RunningSlot.NAV && it in usable }
+                        ?.let { usable[it] }
+                        ?.let {
+                            NavDivider()
+                            NavEntryIcon(it, running, navigator, frame, labelled)
+                        }
                 }
-
-                // Pinned shortcuts, then whatever else is open right now. A pinned app that's also
-                // open stays in its pinned spot, marked with a dot, instead of showing up twice.
-                // The map app lives on the Home button, so it never gets a second icon here.
-                val runningEntries = running.keys
-                    .filter { it !in pinnedIds && running[it] != RunningSlot.NAV }
-                    .mapNotNull { id -> entries.find { it.componentId == id } }
-                val shownPins = pinnedEntries.filter { running[it.componentId] != RunningSlot.NAV }
-                if (shownPins.isNotEmpty() || runningEntries.isNotEmpty()) NavDivider()
-                shownPins.forEach { entry -> NavEntryIcon(entry, running, navigator, frame) }
-                if (shownPins.isNotEmpty() && runningEntries.isNotEmpty()) NavDivider()
-                runningEntries.forEach { entry -> NavEntryIcon(entry, running, navigator, frame) }
 
                 // Next turn first, off the map only; the player shares the space when it fits,
                 // and gives way to the turn when it doesn't.
@@ -218,14 +224,20 @@ internal fun CarNavBar(navigator: CarNavigator) {
                     }
                 }
 
-                // Weather no longer has its own chip - the temperature alone (no icon, no room
-                // for one) sits where "Night"/"Day" used to, freeing a whole chip's width for the
-                // Home button above.
                 // The clock is also the notifications button: the dashboard lists them under the
                 // calendar and weather, and a dot here marks anything unread.
+                if (navMic) {
+                    NavKey(
+                        stringResource(R.string.bar_talk), labelled,
+                        selected = CarAssistant.state.collectAsState().value.phase != CarAssistant.Phase.IDLE,
+                        onClick = { CarAssistant.start() },
+                    ) { MicGlyph(Modifier.size(NAV_ICON)) }
+                    Spacer(Modifier.width(10.dp))
+                }
                 val unread by CarNotifications.unread.collectAsState()
+                val onDashboard = navigator.current == CarScreen.Dashboard || navigator.current is CarScreen.Notifications
                 NavChip(
-                    navigator.current == CarScreen.Dashboard || navigator.current is CarScreen.Notifications,
+                    onDashboard,
                     { navigator.dashboard() },
                 ) {
                     if (unread > 0) {
@@ -235,32 +247,25 @@ internal fun CarNavBar(navigator: CarNavigator) {
                                 .offset(x = 8.dp, y = (-2).dp)
                                 .size(8.dp)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary),
+                                .background(if (onDashboard) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary),
                         )
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
                             DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(now)),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
                         )
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            val quiet = androidx.compose.material3.LocalContentColor.current.copy(alpha = 0.8f)
                             if (battery.percent >= 0) {
-                                Text(
-                                    "${battery.percent}%",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                if (battery.charging) {
-                                    ChargingGlyph(Modifier.size(13.dp))
-                                }
+                                if (battery.charging) ChargingGlyph(Modifier.size(14.dp), quiet) else BatteryGlyph(battery.percent, quiet)
+                                Text("${battery.percent}%", style = MaterialTheme.typography.labelLarge, color = quiet)
                             }
                             weatherData?.let { w ->
-                                Text(
-                                    "  ·  ${w.temp}°",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
+                                Spacer(Modifier.width(4.dp))
+                                WeatherIcon(w.code, w.isDay, size = 18.dp)
+                                Text("${w.temp}°", style = MaterialTheme.typography.labelLarge, color = quiet)
                             }
                         }
                     }
@@ -270,52 +275,113 @@ internal fun CarNavBar(navigator: CarNavigator) {
     }
 }
 
+/** A battery outline filled to [percent]. */
+@Composable
+private fun BatteryGlyph(percent: Int, tint: Color) {
+    androidx.compose.foundation.Canvas(Modifier.size(width = 18.dp, height = 10.dp)) {
+        val line = 1.5.dp.toPx()
+        val body = size.width - 3.dp.toPx()
+        drawRoundRect(
+            tint, size = androidx.compose.ui.geometry.Size(body, size.height),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(line),
+        )
+        drawRect(
+            tint, topLeft = androidx.compose.ui.geometry.Offset(body, size.height * 0.3f),
+            size = androidx.compose.ui.geometry.Size(2.dp.toPx(), size.height * 0.4f),
+        )
+        val inset = line + 0.5.dp.toPx()
+        drawRect(
+            tint, topLeft = androidx.compose.ui.geometry.Offset(inset, inset),
+            size = androidx.compose.ui.geometry.Size((body - inset * 2) * percent.coerceIn(0, 100) / 100f, size.height - inset * 2),
+        )
+    }
+}
+
 /**
- * Home: the map, with the player or lyrics beside it. While a map app runs, the button wears that
- * app's icon and a long press offers to close it, so the app needs no icon of its own on the bar.
+ * One button on the bar: an icon, with its name under it where the screen has room. [open] draws
+ * the usual taskbar line along the bottom edge.
  */
 @Composable
-private fun NavHomeButton(navigator: CarNavigator, entries: List<Entry>, running: Map<String, RunningSlot>) {
-    val selected = navigator.current == CarScreen.Home
-    val navId = running.entries.firstOrNull { it.value == RunningSlot.NAV }?.key
-    val navEntry = navId?.let { id -> entries.find { it.componentId == id } }
-    val backdrop = rememberBackdrop(navEntry?.icon)
+private fun NavKey(
+    label: String,
+    labelled: Boolean,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    open: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
+    icon: @Composable () -> Unit,
+) {
+    val colors = navColors(selected)
     GsIconBox(
-        { navigator.home() },
-        colors = if (backdrop != null) GsColors(backdrop, if (backdrop.luminance() > 0.5f) Color.Black else Color.White)
-        else navColors(selected),
+        onClick,
+        modifier.padding(horizontal = 3.dp).size(width = if (labelled) 68.dp else 52.dp, height = if (labelled) 60.dp else 48.dp),
+        colors = colors,
         latched = selected,
-        onLongClick = navId?.let { id -> { navigator.showAppMenu(id) } },
+        onLongClick = onLongClick,
     ) {
-        val icon = navEntry?.icon
-        if (icon != null) {
-            Box(Modifier.padding(NAV_ITEM_PADDING).size(28.dp), contentAlignment = Alignment.Center) {
-                Image(icon, navEntry.label, Modifier.size(28.dp).clip(RoundedCornerShape(7.dp)))
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier.padding(horizontal = 4.dp).semantics { contentDescription = label },
+        ) {
+            Box(Modifier.size(NAV_ICON), contentAlignment = Alignment.Center) { icon() }
+            if (labelled) {
+                Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-        } else {
-            Icon(
-                ImageVector.vectorResource(R.drawable.navigation_24), contentDescription = stringResource(R.string.crumb_home),
-                modifier = Modifier.padding(NAV_ITEM_PADDING).size(28.dp),
+        }
+        if (open) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 2.dp)
+                    .size(width = 14.dp, height = 3.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(if (selected) colors.content else MaterialTheme.colorScheme.primary),
             )
         }
     }
 }
 
-/** Splits the nav bar's sections: Home and Apps, pinned apps, open apps. */
+/**
+ * Home: the map, with the player or lyrics beside it. While a map app runs, the button wears that
+ * app's icon and a long press offers to close it, so the app needs no icon of its own on the bar.
+ */
+@Composable
+private fun NavHomeButton(navigator: CarNavigator, entries: List<Entry>, running: Map<String, RunningSlot>, labelled: Boolean) {
+    val navId = running.entries.firstOrNull { it.value == RunningSlot.NAV }?.key
+    val navEntry = navId?.let { id -> entries.find { it.componentId == id } }
+    NavKey(
+        stringResource(R.string.bar_map), labelled,
+        selected = navigator.current == CarScreen.Home,
+        onClick = { navigator.home() },
+        onLongClick = navId?.let { id -> { navigator.showAppMenu(id) } },
+    ) {
+        val icon = navEntry?.icon
+        if (icon != null) {
+            Image(icon, null, Modifier.size(NAV_ICON).clip(RoundedCornerShape(7.dp)))
+        } else {
+            Icon(ImageVector.vectorResource(R.drawable.navigation_24), null, Modifier.size(NAV_ICON))
+        }
+    }
+}
+
+/** Splits the menu button from the apps. */
 @Composable
 private fun NavDivider() {
     Box(
         Modifier
-            .padding(horizontal = 10.dp)
-            .width(1.dp)
-            .height(28.dp)
+            .padding(horizontal = 9.dp)
+            .width(2.dp)
+            .height(36.dp)
             .background(MaterialTheme.colorScheme.outlineVariant),
     )
 }
 
 /**
- * A pinned or open app on the nav bar. Tapping brings it back without reconnecting if it's
- * already open; a long press opens its menu (pin, unpin, close).
+ * A pinned, much used or open app on the nav bar. Tapping brings it back without reconnecting if
+ * it's already open; a long press opens its menu (pin, unpin, close).
  */
 @Composable
 private fun NavEntryIcon(
@@ -323,61 +389,23 @@ private fun NavEntryIcon(
     running: Map<String, RunningSlot>,
     navigator: CarNavigator,
     frame: CarEnvironment.Frame,
+    labelled: Boolean,
 ) {
     val id = entry.componentId ?: return
     val slot = running[id]
-    Box(Modifier.padding(horizontal = 3.dp)) {
-        NavAppIcon(
-            entry,
-            open = slot != null,
-            showing = slot != null && slot.isShowing(navigator.current),
-            onLongClick = { navigator.showAppMenu(id) },
-        ) { openApp(entry, slot, navigator, frame) }
-    }
-}
-
-/** One open or pinned app's icon on the nav bar - the same fixed size and shape either way. */
-@Composable
-private fun NavAppIcon(
-    entry: Entry,
-    open: Boolean,
-    showing: Boolean,
-    onLongClick: () -> Unit,
-    onClick: () -> Unit,
-) {
-    val scheme = MaterialTheme.colorScheme
-    // The whole button wears the colour its icon is drawn on; the open app's is a little brighter.
-    val backdrop = rememberBackdrop(entry.icon)
-    GsIconBox(
-        onClick,
-        Modifier.size(44.dp),
-        colors = if (backdrop != null) GsColors(
-            if (showing) backdrop else backdrop.copy(alpha = 0.8f).compositeOver(scheme.surface),
-            if (backdrop.luminance() > 0.5f) Color.Black else Color.White,
-        )
-        else if (showing) GsColors(scheme.secondaryContainer, scheme.onSecondaryContainer)
-        else GsColors(scheme.surfaceVariant, scheme.onSurfaceVariant),
-        latched = showing,
-        onLongClick = onLongClick,
+    NavKey(
+        entry.shownLabel(), labelled,
+        selected = slot != null && slot.isShowing(navigator.current),
+        onClick = { openApp(entry, slot, navigator, frame) },
+        open = slot != null,
+        onLongClick = { navigator.showAppMenu(id) },
     ) {
-        entry.icon?.let { Image(it, entry.label, Modifier.size(30.dp).clip(RoundedCornerShape(8.dp))) }
-        entry.builtIn?.let { Icon(it.glyph, entry.shownLabel(), Modifier.size(26.dp)) }
-        // Only running apps get the line along the bottom edge, the usual taskbar mark for it.
-        if (open) {
-            Box(
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = 2.dp)
-                    .size(width = 12.dp, height = 3.dp)
-                    .clip(RoundedCornerShape(50))
-                    // Dark on a bright button, light on a dark one, so it never blends in.
-                    .background(if (backdrop != null) (if (backdrop.luminance() > 0.5f) Color.Black else Color.White) else scheme.primary),
-            )
-        }
+        entry.icon?.let { Image(it, null, Modifier.size(NAV_ICON).clip(RoundedCornerShape(7.dp))) }
+        entry.builtIn?.let { Icon(it.glyph, null, Modifier.size(NAV_ICON)) }
     }
 }
 
-/** A tappable group in the bar that stays highlighted while its screen is open, like [NavItem]. */
+/** A tappable group in the bar that stays highlighted while its screen is open, like [NavKey]. */
 @Composable
 private fun NavChip(selected: Boolean, onClick: () -> Unit, content: @Composable BoxScope.() -> Unit) {
     GsIconBox(onClick, colors = navColors(selected), latched = selected) {
@@ -389,33 +417,24 @@ private fun NavChip(selected: Boolean, onClick: () -> Unit, content: @Composable
 @Composable
 private fun navColors(selected: Boolean): GsColors {
     val s = MaterialTheme.colorScheme
-    return if (selected) GsColors(s.secondaryContainer, s.onSecondaryContainer)
+    return if (selected) GsColors(s.primary, s.onPrimary)
     else GsColors(s.surfaceContainerHighest, s.onSurface)
 }
 
-/**
- * Between Apps and whatever's actually open, not with the clock/battery group on the right - a
- * driver reaches for it right after deciding "not a tap for this", same gesture family as the
- * two buttons beside it.
- */
-@Composable
-private fun NavAssistantIcon() {
-    val state by CarAssistant.state.collectAsState()
-    val active = state.phase != CarAssistant.Phase.IDLE
-    GsIconBox({ CarAssistant.start() }, colors = navColors(active), latched = active) {
-        MicGlyph(Modifier.padding(NAV_ITEM_PADDING).size(28.dp))
-    }
-}
+/** The size of every icon on the nav bar. */
+private val NAV_ICON = 28.dp
 
-/** Inner padding of every icon on the nav bar, leaving each button room inside the 56dp bar. */
+/** Places for apps after the Map button. As many as can be pinned, so a pin always shows. */
+private const val NAV_APP_SLOTS = CarSettings.MAX_PINNED
+
+/** The narrowest bar that fits names under the buttons and still leaves the player its room. */
+private val LABELS_MIN_WIDTH = 760.dp
+
+/** The narrowest bar with room for one open app beyond its places. */
+private val EXTRA_APP_MIN_WIDTH = 1000.dp
+
+/** Inner padding of the turn pill. */
 private val NAV_ITEM_PADDING = 8.dp
-
-@Composable
-private fun NavItem(icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
-    GsIconBox(onClick, colors = navColors(selected), latched = selected) {
-        Icon(icon, contentDescription = null, modifier = Modifier.padding(NAV_ITEM_PADDING).size(28.dp))
-    }
-}
 
 /** Wall-clock time, ticking on the minute: no reason to redraw (and re-encode) more often. */
 @Composable

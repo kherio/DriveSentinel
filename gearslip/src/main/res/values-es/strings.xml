@@ -849,4 +849,7 @@
     <string name="cert_link_failed">No se pudo usar. %1$s</string>
     <string name="car_palette">Colores del coche</string>
     <string name="choice_palette_phone">Los del móvil</string>
+    <string name="bar_menu">Menú</string>
+    <string name="bar_map">Mapa</string>
+    <string name="bar_talk">Hablar</string>
 </resources>

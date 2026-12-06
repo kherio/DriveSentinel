@@ -147,7 +147,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
     private val playerTitleFlow = MutableStateFlow(false)
     private val playerLeftFlow = MutableStateFlow(false)
     private val navMicFlow = MutableStateFlow(true)
-    private val appColorsFlow = MutableStateFlow(true)
+    private val appColorsFlow = MutableStateFlow(false)
     private val paletteFlow = MutableStateFlow(CarPalette.DRIVESENTINEL)
 
     /** DriveSentinel's own blue, or the phone's wallpaper colours. */
@@ -589,7 +589,7 @@ private const val KEY_CLUSTER_VIDEO = "cluster_video_enabled"
         playerTitleFlow.value = AppSettings.getString(app, KEY_PLAYER_TITLE, "false") == "true"
         playerLeftFlow.value = AppSettings.getString(app, KEY_PLAYER_LEFT, "false") == "true"
         navMicFlow.value = AppSettings.getString(app, KEY_NAV_MIC, "true") == "true"
-        appColorsFlow.value = AppSettings.getString(app, KEY_APP_COLORS, "true") == "true"
+        appColorsFlow.value = AppSettings.getString(app, KEY_APP_COLORS, "false") == "true"
         pipeAudioFlow.value = AppSettings.getString(app, KEY_PIPE_AUDIO, "true") == "true"
         // Until the driver sets it, on for USB audio and off for Bluetooth, where the map app's
         // own voice already reaches the car.
