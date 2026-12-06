@@ -1220,4 +1220,7 @@
     <string name="home_app">App</string>
     <string name="status_cert_hint">If the car turned DriveSentinel down, set up another certificate under Connection.</string>
     <string name="status_cert_button">Certificate settings</string>
+    <string name="car_palette">Car colors</string>
+    <string name="choice_palette_phone">Phone</string>
+    <string name="choice_palette_own" translatable="false">DriveSentinel</string>
 </resources>

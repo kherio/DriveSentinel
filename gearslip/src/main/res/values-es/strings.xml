@@ -847,4 +847,6 @@
     <string name="cert_link_again">Descargar de nuevo</string>
     <string name="cert_link_done">Descargado y convertido. Se usará en la próxima conexión.</string>
     <string name="cert_link_failed">No se pudo usar. %1$s</string>
+    <string name="car_palette">Colores del coche</string>
+    <string name="choice_palette_phone">Los del móvil</string>
 </resources>

@@ -3,6 +3,7 @@ package io.github.kherio.drivesentinel.car
 import androidx.compose.ui.res.stringResource
 import io.github.kherio.drivesentinel.R
 
+import io.github.kherio.drivesentinel.car.theme.CarPalette
 import io.github.kherio.drivesentinel.car.theme.DarkStyle
 import io.github.kherio.drivesentinel.car.theme.*
 import android.os.Build
@@ -75,6 +76,7 @@ fun CarSettingsScreen() {
     val theme by CarSettings.appTheme.collectAsState()
     val uiTheme by CarSettings.uiTheme.collectAsState()
     val darkStyle by CarSettings.darkStyle.collectAsState()
+    val palette by CarSettings.palette.collectAsState()
     val clusterVideo by CarSettings.clusterVideoEnabled.collectAsState()
     val display by CarEnvironment.display.collectAsState()
     val vehicle by CarEnvironment.vehicle.collectAsState()
@@ -115,11 +117,21 @@ fun CarSettingsScreen() {
                     item {
                         ChoiceRow(
                             stringResource(R.string.car_app_theme),
-                            listOf(AppTheme.PHONE to stringResource(R.string.choice_theme_phone), AppTheme.LIGHT to stringResource(R.string.choice_theme_light), AppTheme.DARK to stringResource(R.string.choice_theme_dark)),
+                            listOf(AppTheme.AUTO to stringResource(R.string.choice_auto), AppTheme.PHONE to stringResource(R.string.choice_theme_phone), AppTheme.LIGHT to stringResource(R.string.choice_theme_light), AppTheme.DARK to stringResource(R.string.choice_theme_dark)),
                             theme,
                         ) { CarSettings.setAppTheme(it) }
                     }
-                    if (theme != AppTheme.LIGHT) item {
+                    item {
+                        ChoiceRow(
+                            stringResource(R.string.car_palette),
+                            listOf(
+                                CarPalette.DRIVESENTINEL to stringResource(R.string.choice_palette_own),
+                                CarPalette.PHONE to stringResource(R.string.choice_palette_phone),
+                            ),
+                            palette,
+                        ) { CarSettings.setPalette(it) }
+                    }
+                    if (theme != AppTheme.LIGHT && palette == CarPalette.PHONE) item {
                         ChoiceRow(
                             stringResource(R.string.car_dark_mode),
                             listOf(
