@@ -862,4 +862,6 @@
     <string name="panel_home">A casa</string>
     <string name="panel_work">Al trabajo</string>
     <string name="panel_not_set">%1$s: sin dirección</string>
+    <string name="directions_mute">Silenciar indicaciones</string>
+    <string name="directions_unmute">Activar indicaciones</string>
 </resources>
