@@ -1281,4 +1281,5 @@
     <string name="server_use_groq">Use Groq (free, needs a key from console.groq.com)</string>
     <string name="drive_assistant_search">Let the assistant search the web</string>
     <string name="drive_assistant_search_note">When it needs current facts, your question is sent to DuckDuckGo and the results to the AI service.</string>
+    <string name="notif_remove">Remove notification</string>
 </resources>
