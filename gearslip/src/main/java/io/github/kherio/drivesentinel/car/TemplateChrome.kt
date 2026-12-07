@@ -31,6 +31,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -640,8 +642,10 @@ private fun MapPaneLayout(
     val atEnd = LocalCardsAtEnd.current
     val cardEdge = cardEdge
     val autoStartHeld = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    // The card can be folded away to give the whole map back; a small tab brings it back.
+    var folded by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
-        if (!pan) {
+        if (!pan && !folded) {
             ChromeSurface(
                 Modifier
                     .align(if (atEnd) Alignment.TopEnd else Alignment.TopStart)
@@ -669,6 +673,24 @@ private fun MapPaneLayout(
                     ) { pane() }
                 }
             }
+        }
+        if (!pan) {
+            val scheme = MaterialTheme.colorScheme
+            val edge = cardColumnWidth(maxWidth) - 6.dp
+            // Beside the card's top edge while it is up, in the corner it came from once it is folded.
+            val inset = if (folded) 12.dp else edge
+            GsIconButton(
+                if (folded == atEnd) Icons.Filled.KeyboardArrowLeft else Icons.Filled.KeyboardArrowRight,
+                stringResource(if (folded) R.string.pane_show else R.string.pane_hide),
+                { folded = !folded },
+                modifier = Modifier
+                    .align(if (atEnd) Alignment.TopEnd else Alignment.TopStart)
+                    .padding(top = 20.dp, start = if (atEnd) 0.dp else inset, end = if (atEnd) inset else 0.dp)
+                    .gsPanelShadow(androidx.compose.foundation.shape.CircleShape),
+                colors = GsColors(scheme.surfaceContainer, scheme.onSurface),
+                size = 44.dp, iconSize = 28.dp,
+                shape = androidx.compose.foundation.shape.CircleShape,
+            )
         }
         RightEdgeControls(
             if (pan) null else actionStrip,
