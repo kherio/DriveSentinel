@@ -320,7 +320,22 @@ private fun SearchPanel(
     onClose: () -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
-    var typing by remember { mutableStateOf(true) }
+    // While the car is moving the keyboard stays away: the driver says what to look for.
+    val driving by DrivingMode.active.collectAsState()
+    var typing by remember { mutableStateOf(!DrivingMode.active.value) }
+    var listening by remember { mutableStateOf(false) }
+    var heardError by remember { mutableStateOf<String?>(null) }
+    val dictate = {
+        listening = true
+        heardError = null
+        CarAssistant.dictate(
+            onPartial = { query = it },
+            onResult = { query = it; listening = false },
+            onError = { listening = false; heardError = it },
+        )
+    }
+    LaunchedEffect(Unit) { if (DrivingMode.active.value) dictate() }
+    DisposableEffect(Unit) { onDispose { CarAssistant.cancel() } }
     val results by media.results.collectAsStateWithLifecycle()
     LaunchedEffect(query) {
         delay(SEARCH_PAUSE_MS)
@@ -342,16 +357,22 @@ private fun SearchPanel(
             SearchField(
                 query,
                 stringResource(R.string.media_search, appLabel),
-                Modifier.weight(1f).clickable { typing = true },
+                Modifier.weight(1f).clickable { if (driving) dictate() else typing = true },
                 onClear = {
                     query = ""
-                    typing = true
+                    if (driving) dictate() else typing = true
                 },
             )
+            if (driving) {
+                GsIconButton(MediaIcons.Mic, stringResource(R.string.media_search_speak), { dictate() }, size = ICON_BUTTON_SIZE)
+            }
         }
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
             val entries = current?.entries
             when {
+                trimmed.isEmpty() && listening -> SearchNote(stringResource(R.string.media_search_listening))
+                trimmed.isEmpty() && heardError != null -> SearchNote(heardError.orEmpty())
+                trimmed.isEmpty() && driving -> SearchNote(stringResource(R.string.media_search_say))
                 trimmed.isEmpty() -> SearchNote(stringResource(R.string.media_search_hint))
                 unsupported && canPickForYou ->
                     SearchNote(stringResource(R.string.media_search_no_list, appLabel))
@@ -373,7 +394,7 @@ private fun SearchPanel(
                 }
             }
         }
-        if (typing) {
+        if (typing && !driving) {
             CarKeyboard(
                 text = query,
                 onTextChange = { query = it },

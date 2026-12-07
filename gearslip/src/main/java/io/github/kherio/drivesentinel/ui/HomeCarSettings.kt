@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import io.github.kherio.drivesentinel.R
+import io.github.kherio.drivesentinel.car.DriveOptions
 import io.github.kherio.drivesentinel.car.theme.DarkStyle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -592,6 +593,32 @@ val appColors by CarSettings.appColors.collectAsState()
                 note = stringResource(R.string.car_driving_mode_note),
             )
             SettingsDivider()
+            if (CarSettings.drivingMode.collectAsState().value) {
+                val driveContext = androidx.compose.ui.platform.LocalContext.current
+                androidx.compose.runtime.remember(driveContext) { DriveOptions.load(driveContext) }
+                Choice(
+                    stringResource(R.string.drive_threshold),
+                    listOf(4, 7, 10, 15).map { it to "$it km/h" },
+                    DriveOptions.thresholdKmh.collectAsState().value,
+                    DriveOptions::setThreshold,
+                )
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_quiet), DriveOptions.quietNotifications.collectAsState().value, DriveOptions::setQuietNotifications, note = stringResource(R.string.drive_quiet_note))
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_read_aloud), DriveOptions.readAloud.collectAsState().value, DriveOptions::setReadAloud, note = stringResource(R.string.drive_read_aloud_note))
+                SettingsDivider()
+                Choice(
+                    stringResource(R.string.drive_speed_alert),
+                    listOf(0 to stringResource(R.string.drive_speed_off)) + listOf(50, 90, 110, 120, 130).map { it to "$it km/h" },
+                    DriveOptions.speedAlertKmh.collectAsState().value,
+                    DriveOptions::setSpeedAlert,
+                )
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_calm), DriveOptions.calmScreen.collectAsState().value, DriveOptions::setCalmScreen, note = stringResource(R.string.drive_calm_note))
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_parking), DriveOptions.parkingReminder.collectAsState().value, DriveOptions::setParkingReminder, note = stringResource(R.string.drive_parking_note))
+                SettingsDivider()
+            }
             Toggle(
                 stringResource(R.string.car_spoken_directions),
                 speakDirections,

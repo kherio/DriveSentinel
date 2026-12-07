@@ -46,6 +46,10 @@ data class CarNotification(
     val burst: Int = 1,
     /** Uptime when it popped up, which sets when the popup goes. 0 until it's shown. */
     val shownAt: Long = 0L,
+    /** The app's own category (alarm, reminder, call...), which decides what may interrupt a drive. */
+    val category: String? = null,
+    /** True for the card the car writes itself, such as the summary of a trip. */
+    val synthetic: Boolean = false,
 )
 
 /**
@@ -74,6 +78,26 @@ object CarNotifications {
     private val _listening = MutableStateFlow(false)
     val listening: StateFlow<Boolean> = _listening.asStateFlow()
 
+    /**
+     * Asked about each notification that would pop up: true keeps it off the screen until the
+     * driver stops. Set by the driving mode; null means nothing is held.
+     */
+    @Volatile var holdFilter: ((CarNotification) -> Boolean)? = null
+
+    /** Told about each popup that did go up, so the driving mode can read it aloud. */
+    @Volatile var onShown: ((CarNotification) -> Unit)? = null
+
+    private val _held = MutableStateFlow<List<CarNotification>>(emptyList())
+    /** What arrived, and was kept back, since the car started moving. */
+    val held: StateFlow<List<CarNotification>> = _held.asStateFlow()
+
+    /** Hands back what was held, emptying the list. They stay in the history. */
+    fun releaseHeld(): List<CarNotification> {
+        val out = _held.value
+        _held.value = emptyList()
+        return out
+    }
+
     private var nextId = 0L
     private var lastReplyKey: String? = null
     private var lastReplyAt = 0L
@@ -93,14 +117,21 @@ object CarNotifications {
         val echo = notification.key == lastReplyKey &&
             System.currentTimeMillis() - lastReplyAt < ECHO_WINDOW_MS
         if (quiet || echo) return
+        if (holdFilter?.invoke(notification) == true) {
+            _held.update { list -> (list.filterNot { it.key == notification.key } + notification).takeLast(MAX_HISTORY) }
+            return
+        }
         val now = android.os.SystemClock.uptimeMillis()
-        _popup.update { shown ->
-            if (shown?.key == notification.key) {
-                notification.copy(burst = shown.burst + 1, shownAt = now)
+        var shown: CarNotification = notification
+        _popup.update { before ->
+            shown = if (before?.key == notification.key) {
+                notification.copy(burst = before.burst + 1, shownAt = now)
             } else {
                 notification.copy(shownAt = now)
             }
+            shown
         }
+        onShown?.invoke(shown)
     }
 
     /** The phone dismissed it. It stays in history, but its reply intent is no longer trustworthy. */

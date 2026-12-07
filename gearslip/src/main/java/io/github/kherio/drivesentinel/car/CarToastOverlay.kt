@@ -60,3 +60,25 @@ internal fun CarToastOverlay(modifier: Modifier = Modifier) {
         )
     }
 }
+
+/** A chip with the speed while it is over the limit the driver set; gone the moment it isn't. */
+@Composable
+internal fun SpeedAlertChip(modifier: Modifier = Modifier) {
+    val over by DrivingMode.overSpeed.collectAsState()
+    if (!over) return
+    val limit by DriveOptions.speedAlertKmh.collectAsState()
+    Box(
+        modifier
+            .padding(16.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.errorContainer)
+            .semantics { liveRegion = LiveRegionMode.Assertive },
+    ) {
+        Text(
+            androidx.compose.ui.res.stringResource(io.github.kherio.drivesentinel.R.string.drive_speed_over, limit),
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            color = MaterialTheme.colorScheme.onErrorContainer,
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}

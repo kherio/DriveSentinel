@@ -373,6 +373,7 @@ fun CarUi() {
                         }
                         CarToastOverlay(Modifier.align(Alignment.BottomCenter).padding(bottom = homeInset))
                         CarAlertOverlay(Modifier.align(Alignment.TopCenter))
+                        SpeedAlertChip(Modifier.align(Alignment.TopStart))
                         CallPromptOverlay()
                         BluetoothPairOverlay()
                         PopupTimer()
