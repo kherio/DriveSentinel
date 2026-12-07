@@ -78,6 +78,12 @@ fun CarSettingsScreen() {
     val uiTheme by CarSettings.uiTheme.collectAsState()
     val darkStyle by CarSettings.darkStyle.collectAsState()
     val palette by CarSettings.palette.collectAsState()
+    val driveThreshold by DriveOptions.thresholdKmh.collectAsState()
+    val driveQuiet by DriveOptions.quietNotifications.collectAsState()
+    val driveRead by DriveOptions.readAloud.collectAsState()
+    val driveSpeed by DriveOptions.speedAlertKmh.collectAsState()
+    val driveCalm by DriveOptions.calmScreen.collectAsState()
+    val driveParking by DriveOptions.parkingReminder.collectAsState()
     val clusterVideo by CarSettings.clusterVideoEnabled.collectAsState()
     val display by CarEnvironment.display.collectAsState()
     val vehicle by CarEnvironment.vehicle.collectAsState()
@@ -239,6 +245,26 @@ fun CarSettingsScreen() {
                     item { Note(stringResource(R.string.carset_audio_note)) }
                     item {
                         SwitchRow(stringResource(R.string.car_driving_mode), stringResource(R.string.car_driving_mode_note), drivingMode) { CarSettings.setDrivingMode(it) }
+                    }
+                    if (drivingMode) {
+                        item {
+                            ChoiceRow(
+                                stringResource(R.string.drive_threshold),
+                                listOf(4, 7, 10, 15).map { it to "$it km/h" },
+                                driveThreshold,
+                            ) { DriveOptions.setThreshold(it) }
+                        }
+                        item { SwitchRow(stringResource(R.string.drive_quiet), stringResource(R.string.drive_quiet_note), driveQuiet) { DriveOptions.setQuietNotifications(it) } }
+                        item { SwitchRow(stringResource(R.string.drive_read_aloud), stringResource(R.string.drive_read_aloud_note), driveRead) { DriveOptions.setReadAloud(it) } }
+                        item {
+                            ChoiceRow(
+                                stringResource(R.string.drive_speed_alert),
+                                listOf(0 to stringResource(R.string.drive_speed_off)) + listOf(50, 90, 110, 120, 130).map { it to "$it km/h" },
+                                driveSpeed,
+                            ) { DriveOptions.setSpeedAlert(it) }
+                        }
+                        item { SwitchRow(stringResource(R.string.drive_calm), stringResource(R.string.drive_calm_note), driveCalm) { DriveOptions.setCalmScreen(it) } }
+                        item { SwitchRow(stringResource(R.string.drive_parking), stringResource(R.string.drive_parking_note), driveParking) { DriveOptions.setParkingReminder(it) } }
                     }
                     item {
                         SwitchRow(stringResource(R.string.car_spoken_directions), stringResource(R.string.carset_directions_note), speakDirections) { CarSettings.setSpeakDirections(it) }

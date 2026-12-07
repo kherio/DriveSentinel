@@ -16,15 +16,27 @@ import android.os.SystemClock
  */
 object CarMotion {
 
-    private const val MOVING_MS = 2.0f          // about 7 km/h
+    /** Metres per second above which the car counts as moving; set from the driving options. */
+    @Volatile var movingMs = 2.0f
     private const val STALE_MS = 15_000L
 
     private var listener: LocationListener? = null
     private var speed = 0f
     private var fixAt = 0L
+    private var lat = 0.0
+    private var lon = 0.0
+    private var hasPosition = false
+
+    /** Current speed in km/h, or 0 without a recent fix. */
+    val kmh: Int
+        get() = if (SystemClock.elapsedRealtime() - fixAt < STALE_MS) (speed * 3.6f).toInt() else 0
+
+    /** The last position, or null if there has been no fix. */
+    val position: Pair<Double, Double>?
+        get() = if (hasPosition) lat to lon else null
 
     val moving: Boolean
-        get() = SystemClock.elapsedRealtime() - fixAt < STALE_MS && speed > MOVING_MS
+        get() = SystemClock.elapsedRealtime() - fixAt < STALE_MS && speed > movingMs
 
     fun start(context: Context) {
         if (listener != null) return
@@ -34,6 +46,7 @@ object CarMotion {
             override fun onLocationChanged(location: Location) {
                 speed = if (location.hasSpeed()) location.speed else 0f
                 fixAt = SystemClock.elapsedRealtime()
+                lat = location.latitude; lon = location.longitude; hasPosition = true
             }
         }
         listener = l

@@ -399,6 +399,10 @@ private fun AppsWallpaper() {
     val mode by CarWallpaper.mode.collectAsState()
     val background = MaterialTheme.colorScheme.background
     val dark = background.luminance() < 0.5f
+    // A busy picture is one more thing to look at: while driving it makes way for the plain colour.
+    val driving by DrivingMode.active.collectAsState()
+    val calm by DriveOptions.calmScreen.collectAsState()
+    if (driving && calm) return
     when (mode) {
         CarWallpaper.Mode.OFF -> Unit
         CarWallpaper.Mode.PHOTO -> {
