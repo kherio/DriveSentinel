@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -119,19 +121,26 @@ private fun ConversationCard(n: CarNotification, onRead: () -> Unit, onReply: ()
     val dim = n.read || n.replied
     var quick by rememberSaveable(n.key) { mutableStateOf(false) }
 
+    // A new conversation stands out: a tinted card and an accent bar down its edge, so what is
+    // still unread can be told apart from what has been dealt with at a glance.
+    val scheme = MaterialTheme.colorScheme
     Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(24.dp),
+        color = if (dim) scheme.surfaceContainer else scheme.primaryContainer.copy(alpha = 0.45f),
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize()
             .clickable(enabled = lines.size > COLLAPSED_LINES) { expanded = !expanded },
     ) {
         Row(
-            Modifier.padding(14.dp),
+            Modifier.padding(start = 6.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            Box(
+                Modifier.padding(top = 2.dp).size(width = 5.dp, height = 52.dp)
+                    .background(if (dim) androidx.compose.ui.graphics.Color.Transparent else scheme.primary, RoundedCornerShape(50)),
+            )
             NotificationIcon(n, size = 52.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -204,7 +213,7 @@ private fun MessageLine(line: ChatLine, showSender: Boolean) {
     }
     Text(
         who + line.text,
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.titleMedium,
         color = if (line.sender == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
         maxLines = 3,
         overflow = TextOverflow.Ellipsis,
