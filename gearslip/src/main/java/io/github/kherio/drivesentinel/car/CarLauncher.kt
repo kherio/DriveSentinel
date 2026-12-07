@@ -358,10 +358,11 @@ fun CarLauncher() {
         onDispose { if (CarKeys.knobTaker === taker) CarKeys.knobTaker = null }
     }
 
+    val driving by DrivingMode.active.collectAsState()
     Box(Modifier.fillMaxSize()) {
     AppsWallpaper()
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = if (LocalShortScreen.current) 108.dp else 124.dp),
+        columns = GridCells.Adaptive(minSize = (if (LocalShortScreen.current) 108.dp else 124.dp) + if (driving) 24.dp else 0.dp),
         state = gridState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),

@@ -586,6 +586,13 @@ val appColors by CarSettings.appColors.collectAsState()
         }
         CarGroup.SOUND -> {
             Toggle(
+                stringResource(R.string.car_driving_mode),
+                CarSettings.drivingMode.collectAsState().value,
+                CarSettings::setDrivingMode,
+                note = stringResource(R.string.car_driving_mode_note),
+            )
+            SettingsDivider()
+            Toggle(
                 stringResource(R.string.car_spoken_directions),
                 speakDirections,
                 CarSettings::setSpeakDirections,
