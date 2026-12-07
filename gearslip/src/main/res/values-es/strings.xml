@@ -904,4 +904,7 @@
     <string name="parking_ago_hours">hace %1$d h</string>
     <string name="parking_go">Ir al coche</string>
     <string name="parking_dismiss">Olvidar el sitio</string>
+    <string name="server_use_groq">Usar Groq (gratis, necesita una clave de console.groq.com)</string>
+    <string name="drive_assistant_search">Dejar que el asistente busque en internet</string>
+    <string name="drive_assistant_search_note">Cuando necesita datos actuales, tu pregunta se envía a DuckDuckGo y los resultados al servicio de IA.</string>
 </resources>

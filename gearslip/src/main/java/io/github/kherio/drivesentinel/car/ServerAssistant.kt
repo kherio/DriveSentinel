@@ -42,27 +42,70 @@ object ServerAssistant {
         Otherwise, answer the question yourself.
     """.trimIndent()
 
+    private const val SEARCH_PREFIX = "SEARCH:"
+
+    /** Only added when the driver has turned the web search on. */
+    private val SEARCH_PROMPT = """
+
+        If you need current information you don't have (news, scores, prices, opening hours, anything
+        recent), reply with only one line, "$SEARCH_PREFIX " followed by a short web search query.
+    """.trimIndent()
+
+    /** The last few exchanges, so a follow-up makes sense. Kept in memory only, and forgotten after a pause. */
+    private val history = ArrayDeque<Pair<String, String>>()
+    private var lastAt = 0L
+    private const val KEEP_TURNS = 4
+    private const val FORGET_AFTER_MS = 5 * 60_000L
+
+    fun forget() = synchronized(history) { history.clear() }
+
     val enabled: Boolean get() = CarSettings.aiServer.value.on
 
     suspend fun ask(heard: String): Answer = withContext(Dispatchers.IO) {
         val server = CarSettings.aiServer.value
+        val now = System.currentTimeMillis()
+        val searching = DriveOptions.assistantSearch.value
+        val past = synchronized(history) {
+            if (now - lastAt > FORGET_AFTER_MS) history.clear()
+            history.toList()
+        }
+        var text = complete(server, if (searching) PROMPT + SEARCH_PROMPT else PROMPT, past, heard)
+        val query = text.replace(Regex("(?s)<think>.*?</think>"), "").trim().lineSequence()
+            .map { it.trim() }.firstOrNull { it.startsWith(SEARCH_PREFIX, ignoreCase = true) }
+            ?.substring(SEARCH_PREFIX.length)?.trim()
+        if (searching && !query.isNullOrBlank()) {
+            val found = WebSearch.search(query)
+            val extra = if (found.isBlank()) "The web search found nothing; say so briefly and answer only if you can."
+            else "Web results for \"$query\":\n$found\nAnswer from these in one or two spoken sentences."
+            text = complete(server, PROMPT + "\n\n" + extra, past, heard)
+        }
+        val answer = parse(text)
+        if (answer is Answer.Say) synchronized(history) {
+            history.addLast(heard to answer.text)
+            while (history.size > KEEP_TURNS) history.removeFirst()
+            lastAt = now
+        }
+        answer
+    }
+
+    private fun complete(server: CarSettings.Server, system: String, past: List<Pair<String, String>>, heard: String): String {
         val url = OwnServer.endpoint(server.url, "/v1/chat/completions", listOf("/chat/completions"))
+        val messages = JSONArray().put(JSONObject().put("role", "system").put("content", system))
+        past.forEach { (said, replied) ->
+            messages.put(JSONObject().put("role", "user").put("content", said))
+            messages.put(JSONObject().put("role", "assistant").put("content", replied))
+        }
+        messages.put(JSONObject().put("role", "user").put("content", heard))
         val request = JSONObject()
             .put("model", server.model.ifBlank { DEFAULT_MODEL })
             .put("stream", false)
             .put("temperature", 0.2)
-            .put("max_tokens", 120)
-            .put(
-                "messages",
-                JSONArray()
-                    .put(JSONObject().put("role", "system").put("content", PROMPT))
-                    .put(JSONObject().put("role", "user").put("content", heard)),
-            )
+            .put("max_tokens", 160)
+            .put("messages", messages)
         val reply = OwnServer.post(server, url, "application/json", request.toString().toByteArray())
-        val text = runCatching {
+        return runCatching {
             JSONObject(reply).getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content")
         }.getOrElse { throw OwnServer.Failed("Your AI server sent back something DriveSentinel can't read.") }
-        parse(text)
     }
 
     /** A "DO:" line anywhere in the reply is a command; anything else is said as it is. */

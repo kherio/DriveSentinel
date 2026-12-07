@@ -1278,4 +1278,7 @@
     <string name="parking_ago_hours">%1$d h ago</string>
     <string name="parking_go">Go to the car</string>
     <string name="parking_dismiss">Forget the spot</string>
+    <string name="server_use_groq">Use Groq (free, needs a key from console.groq.com)</string>
+    <string name="drive_assistant_search">Let the assistant search the web</string>
+    <string name="drive_assistant_search_note">When it needs current facts, your question is sent to DuckDuckGo and the results to the AI service.</string>
 </resources>

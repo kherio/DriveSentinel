@@ -181,6 +181,7 @@ private fun ServerRow(
     example: String,
     server: CarSettings.Server,
     onSave: (CarSettings.Server) -> Unit,
+    preset: CarSettings.Server? = null,
 ) {
     var editing by remember { mutableStateOf(false) }
     SettingsRow(
@@ -206,6 +207,10 @@ private fun ServerRow(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(hint, style = MaterialTheme.typography.bodyMedium)
+                if (preset != null) TextButton({
+                    url = preset.url
+                    if (model.isBlank()) model = preset.model
+                }) { Text(stringResource(R.string.server_use_groq)) }
                 OutlinedTextField(
                     url, { url = it.trim() },
                     label = { Text(stringResource(R.string.server_address)) },
@@ -644,7 +649,12 @@ val appColors by CarSettings.appColors.collectAsState()
             SettingsDivider()
             ServerRow(stringResource(R.string.car_speech_server), stringResource(R.string.car_speech_server_note), stringResource(R.string.speech_server_hint), "http://192.168.1.20:8080", speechServer, CarSettings::setSpeechServer)
             SettingsDivider()
-            ServerRow(stringResource(R.string.car_ai_server), stringResource(R.string.car_ai_server_note), stringResource(R.string.ai_server_hint), "http://192.168.1.20:11434", aiServer, CarSettings::setAiServer)
+            ServerRow(stringResource(R.string.car_ai_server), stringResource(R.string.car_ai_server_note), stringResource(R.string.ai_server_hint), "http://192.168.1.20:11434", aiServer, CarSettings::setAiServer,
+                preset = CarSettings.Server("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", ""))
+            SettingsDivider()
+            val searchContext = androidx.compose.ui.platform.LocalContext.current
+            androidx.compose.runtime.remember(searchContext) { DriveOptions.load(searchContext) }
+            Toggle(stringResource(R.string.drive_assistant_search), DriveOptions.assistantSearch.collectAsState().value, DriveOptions::setAssistantSearch, note = stringResource(R.string.drive_assistant_search_note))
             SettingsDivider()
             Toggle(stringResource(R.string.car_app_commands), appCommands, CarSettings::setAppCommands, note = stringResource(R.string.car_app_commands_note))
         }
