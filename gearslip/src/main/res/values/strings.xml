@@ -1244,4 +1244,5 @@
     <string name="pane_show">Show panel</string>
     <string name="directions_mute">Mute spoken directions</string>
     <string name="directions_unmute">Unmute spoken directions</string>
+    <string name="notif_remove">Remove notification</string>
 </resources>

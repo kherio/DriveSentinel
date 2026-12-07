@@ -108,6 +108,12 @@ object CarNotifications {
         _history.update { list -> list.map { if (it.key == key) it.copy(reply = null, markRead = null) else it } }
     }
 
+    /** The driver removed one from the list. Only the car's copy goes; the phone's own stays. */
+    fun remove(key: String) {
+        _history.update { list -> list.filterNot { it.key == key } }
+        _popup.update { if (it?.key == key) null else it }
+    }
+
     fun dismissPopup(id: Long) {
         _popup.update { if (it?.id == id) null else it }
     }
