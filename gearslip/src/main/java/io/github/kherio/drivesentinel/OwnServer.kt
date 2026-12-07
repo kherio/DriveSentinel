@@ -54,6 +54,7 @@ object OwnServer {
             connection.outputStream.use { it.write(body) }
             val code = connection.responseCode
             if (code == 401 || code == 403) throw Failed("Your server refused the key. Check it in DriveSentinel's settings.")
+            if (code == 429) throw Failed("The AI service's free limit is used up for now. Try again in a moment.")
             if (code == 404) throw Failed("Your server doesn't answer at that address. Check it in DriveSentinel's settings.")
             if (code !in 200..299) {
                 GearslipLog.w("own server: $url answered HTTP $code")

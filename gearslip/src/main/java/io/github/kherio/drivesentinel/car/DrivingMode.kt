@@ -40,6 +40,10 @@ internal object DrivingMode {
     private const val SUMMARY_KEY = "drivesentinel:trip-summary"
     private const val MIN_TRIP_S = 120
 
+    /** The last trip's summary, for "how was the trip". Memory only. */
+    @Volatile var lastSummary: String? = null
+        private set
+
     private var tripSeconds = 0
     private var tripMeters = 0.0
     private var tripMaxKmh = 0
@@ -128,6 +132,7 @@ internal object DrivingMode {
             val who = held.map { it.title.ifBlank { it.appLabel } }.distinct()
             parts += context.resources.getQuantityString(R.plurals.drive_summary_held, held.size, held.size, who.take(3).joinToString(", "))
         }
+        lastSummary = parts.joinToString(". ")
         CarNotifications.post(
             CarNotification(
                 key = SUMMARY_KEY,

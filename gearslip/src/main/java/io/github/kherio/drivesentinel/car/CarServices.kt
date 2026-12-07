@@ -357,6 +357,7 @@ object CarServices {
     /** The car went away: nothing should keep running for a screen that no longer exists. */
     fun shutdown() {
         DrivingMode.stop()
+        ServerAssistant.forget()
         context?.let { io.github.kherio.drivesentinel.notify.CarMotion.stop(it) }
         io.github.kherio.drivesentinel.call.CarCalls.stop()
         runCatching { nav.disconnect() }
