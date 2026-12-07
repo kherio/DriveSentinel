@@ -285,13 +285,15 @@ private fun NavigationBars(
             }
         }
         val buttons = @Composable {
-            RightEdgeControls(
-                if (pan) null else template.actionStrip,
-                template.mapActionStrip,
-                Modifier.padding(12.dp),
-                mapActionsModifier = Modifier.covers("nav-buttons", buttonEdge),
-                alignment = if (atEnd) Alignment.Start else Alignment.End,
-            )
+            androidx.compose.runtime.CompositionLocalProvider(LocalSpeakerButton provides true) {
+                RightEdgeControls(
+                    if (pan) null else template.actionStrip,
+                    template.mapActionStrip,
+                    Modifier.padding(12.dp),
+                    mapActionsModifier = Modifier.covers("nav-buttons", buttonEdge),
+                    alignment = if (atEnd) Alignment.Start else Alignment.End,
+                )
+            }
         }
         Row(Modifier.fillMaxSize()) {
             if (atEnd) buttons() else cards()

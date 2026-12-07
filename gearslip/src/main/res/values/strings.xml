@@ -1238,4 +1238,6 @@
     <string name="panel_not_set">%1$s: not set</string>
     <string name="pane_hide">Hide panel</string>
     <string name="pane_show">Show panel</string>
+    <string name="directions_mute">Mute spoken directions</string>
+    <string name="directions_unmute">Unmute spoken directions</string>
 </resources>
