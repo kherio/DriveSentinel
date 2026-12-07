@@ -1236,4 +1236,6 @@
     <string name="panel_home">Home</string>
     <string name="panel_work">Work</string>
     <string name="panel_not_set">%1$s: not set</string>
+    <string name="directions_mute">Mute spoken directions</string>
+    <string name="directions_unmute">Unmute spoken directions</string>
 </resources>
