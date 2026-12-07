@@ -546,7 +546,8 @@ private fun NavCallPill(call: CallUiState.Active, modifier: Modifier = Modifier)
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = false),
+                // Opens the full call screen.
+                modifier = Modifier.weight(1f, fill = false).clip(RoundedCornerShape(8.dp)).clickable { InCallScreen.open = true }.padding(vertical = 8.dp),
             )
             Text(
                 "%d:%02d".format(elapsed / 60, elapsed % 60),

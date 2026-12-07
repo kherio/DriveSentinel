@@ -1236,6 +1236,10 @@
     <string name="panel_home">Home</string>
     <string name="panel_work">Work</string>
     <string name="panel_not_set">%1$s: not set</string>
+    <string name="welcome_morning">Good morning</string>
+    <string name="welcome_afternoon">Good afternoon</string>
+    <string name="welcome_evening">Good evening</string>
+    <string name="call_minimise">Back to the map</string>
     <string name="pane_hide">Hide panel</string>
     <string name="pane_show">Show panel</string>
     <string name="directions_mute">Mute spoken directions</string>

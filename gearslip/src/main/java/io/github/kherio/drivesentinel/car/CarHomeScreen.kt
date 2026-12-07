@@ -304,17 +304,12 @@ private fun MapPane(status: CarAppConnection.Status, frame: CarEnvironment.Frame
                 // IDLE with a last app on record means the driver stopped it themselves - it will
                 // not come back on its own, so the screen must offer a way to bring it back rather
                 // than sit on a "starting" message that never resolves.
-                Text(stringResource(R.string.home_map_stopped), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text(
-                    stringResource(R.string.home_map_stopped_body),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(Modifier.height(8.dp))
                 // Side by side, the same size, the likely one lit: one clear choice, not a stack.
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    StatusButton(stringResource(R.string.home_reopen_map), GsTone.Primary) { scope.launch { CarServices.reconnectNav(frame) } }
-                    StatusButton(stringResource(R.string.home_car_apps), GsTone.Tonal) { navigator.apps() }
+                HomeWelcome(frame) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        StatusButton(stringResource(R.string.home_reopen_map), GsTone.Primary) { scope.launch { CarServices.reconnectNav(frame) } }
+                        StatusButton(stringResource(R.string.home_car_apps), GsTone.Tonal) { navigator.apps() }
+                    }
                 }
             } else {
                 // Autostart is still picking one - a navigation app is installed, so this resolves
