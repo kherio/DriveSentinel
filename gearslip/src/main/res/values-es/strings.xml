@@ -866,4 +866,8 @@
     <string name="welcome_afternoon">Buenas tardes</string>
     <string name="welcome_evening">Buenas noches</string>
     <string name="call_minimise">Volver al mapa</string>
+    <string name="pane_hide">Ocultar panel</string>
+    <string name="pane_show">Mostrar panel</string>
+    <string name="directions_mute">Silenciar indicaciones</string>
+    <string name="directions_unmute">Activar indicaciones</string>
 </resources>
