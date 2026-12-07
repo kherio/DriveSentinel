@@ -1244,6 +1244,7 @@
     <string name="pane_show">Show panel</string>
     <string name="directions_mute">Mute spoken directions</string>
     <string name="directions_unmute">Unmute spoken directions</string>
+    <string name="notif_remove">Remove notification</string>
     <string name="car_driving_mode">Driving mode</string>
     <string name="car_driving_mode_note">Bigger buttons while the car moves, and the browser, screen sharing and settings wait until it stops.</string>
     <string name="driving_parked_only">Only available when parked</string>

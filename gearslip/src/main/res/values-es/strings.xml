@@ -870,6 +870,7 @@
     <string name="pane_show">Mostrar panel</string>
     <string name="directions_mute">Silenciar indicaciones</string>
     <string name="directions_unmute">Activar indicaciones</string>
+    <string name="notif_remove">Quitar notificación</string>
     <string name="car_driving_mode">Modo conducción</string>
     <string name="car_driving_mode_note">Botones más grandes mientras el coche se mueve; el navegador, compartir pantalla y los ajustes esperan a que pare.</string>
     <string name="driving_parked_only">Solo disponible con el coche parado</string>
