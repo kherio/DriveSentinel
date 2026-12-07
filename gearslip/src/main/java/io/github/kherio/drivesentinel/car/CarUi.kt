@@ -373,6 +373,7 @@ fun CarUi() {
                         }
                         CarToastOverlay(Modifier.align(Alignment.BottomCenter).padding(bottom = homeInset))
                         CarAlertOverlay(Modifier.align(Alignment.TopCenter))
+                        SpeedAlertChip(Modifier.align(Alignment.TopStart))
                         CallPromptOverlay()
                         BluetoothPairOverlay()
                         PopupTimer()
@@ -429,7 +430,11 @@ fun CarUi() {
 }
 
 internal val NAV_BAR_HEIGHT: androidx.compose.ui.unit.Dp
-    @Composable get() = if (LocalShortScreen.current) 56.dp else 68.dp
+    @Composable get() {
+        // A little taller at speed, for bigger targets.
+        val driving by DrivingMode.active.collectAsState()
+        return if (LocalShortScreen.current) (if (driving) 64.dp else 56.dp) else (if (driving) 80.dp else 68.dp)
+    }
 
 /**
  * Whether the car's screen is short: under [SHORT_SCREEN_HEIGHT] tall inside the car's margins, as a

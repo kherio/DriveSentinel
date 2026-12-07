@@ -78,6 +78,7 @@ class GearslipNotificationListener : NotificationListenerService() {
                 lines = lines,
                 isGroup = style?.isGroupConversation == true,
                 markRead = markReadOf(n),
+                category = n.category,
             ),
             quiet || !alerts(sbn, style != null),
         )

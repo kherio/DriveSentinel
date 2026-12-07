@@ -871,4 +871,41 @@
     <string name="directions_mute">Silenciar indicaciones</string>
     <string name="directions_unmute">Activar indicaciones</string>
     <string name="notif_remove">Quitar notificación</string>
+    <string name="car_driving_mode">Modo conducción</string>
+    <string name="car_driving_mode_note">Botones más grandes mientras el coche se mueve; el navegador, compartir pantalla y los ajustes esperan a que pare.</string>
+    <string name="driving_parked_only">Solo disponible con el coche parado</string>
+
+    <string name="drive_threshold">La conducción empieza a</string>
+    <string name="drive_quiet">Retener notificaciones al conducir</string>
+    <string name="drive_quiet_note">Los mensajes esperan a que pares. Llamadas, alarmas y favoritos sí pasan.</string>
+    <string name="drive_read_aloud">Leer mensajes en voz alta</string>
+    <string name="drive_read_aloud_note">Los mensajes nuevos se leen mientras conduces y puedes responder por voz.</string>
+    <string name="drive_speed_alert">Aviso de velocidad</string>
+    <string name="drive_speed_off">Desactivado</string>
+    <string name="drive_speed_over">Más de %1$d km/h</string>
+    <string name="drive_calm">Pantalla tranquila al conducir</string>
+    <string name="drive_calm_note">Quita el fondo de la página de Apps para que haya menos que mirar.</string>
+    <string name="drive_parking">Recordar dónde aparco</string>
+    <string name="drive_parking_note">Guarda el sitio solo en este móvil y te ofrece volver desde Inicio.</string>
+    <string name="drive_summary_title">Resumen del trayecto</string>
+    <string name="drive_summary_trip">%1$d min · %2$s %3$s · máx. %4$d %5$s</string>
+    <string name="drive_unit_km">km</string>
+    <string name="drive_unit_mi">mi</string>
+    <string name="drive_unit_kmh">km/h</string>
+    <string name="drive_unit_mph">mph</string>
+    <plurals name="drive_summary_held">
+        <item quantity="one">%1$d mensaje te esperaba, de %2$s</item>
+        <item quantity="other">%1$d mensajes te esperaban, de %2$s</item>
+    </plurals>
+    <string name="media_search_speak">Buscar por voz</string>
+    <string name="media_search_listening">Escuchando…</string>
+    <string name="media_search_say">Toca el micrófono y di qué poner</string>
+    <string name="parking_title">Tu coche está aparcado</string>
+    <string name="parking_ago_min">hace %1$d min</string>
+    <string name="parking_ago_hours">hace %1$d h</string>
+    <string name="parking_go">Ir al coche</string>
+    <string name="parking_dismiss">Olvidar el sitio</string>
+    <string name="server_use_groq">Usar Groq (gratis, necesita una clave de console.groq.com)</string>
+    <string name="drive_assistant_search">Dejar que el asistente busque en internet</string>
+    <string name="drive_assistant_search_note">Cuando necesita datos actuales, tu pregunta se envía a DuckDuckGo y los resultados al servicio de IA.</string>
 </resources>

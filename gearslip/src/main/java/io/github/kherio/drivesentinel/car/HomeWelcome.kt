@@ -78,6 +78,7 @@ internal fun HomeWelcome(frame: CarEnvironment.Frame, actions: @Composable () ->
         }
         if (!short) Spacer(Modifier.height(8.dp))
         PanelPlaces(frame, Modifier.width(if (short) 360.dp else 420.dp))
+        ParkingCard(frame, Modifier.width(if (short) 360.dp else 420.dp))
         if (!short) Spacer(Modifier.height(4.dp))
         actions()
     }

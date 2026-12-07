@@ -82,6 +82,7 @@ object CarServices {
     fun init(appContext: Context) {
         context = appContext.applicationContext
         io.github.kherio.drivesentinel.notify.CarMotion.start(appContext)
+        DrivingMode.start(appContext)
         io.github.kherio.drivesentinel.call.CarCalls.start(appContext)
         CarAssistant.init(appContext)
         // Lets music start through Shizuku with no phone screen up to ask for consent.
@@ -355,6 +356,8 @@ object CarServices {
 
     /** The car went away: nothing should keep running for a screen that no longer exists. */
     fun shutdown() {
+        DrivingMode.stop()
+        ServerAssistant.forget()
         context?.let { io.github.kherio.drivesentinel.notify.CarMotion.stop(it) }
         io.github.kherio.drivesentinel.call.CarCalls.stop()
         runCatching { nav.disconnect() }
