@@ -15,6 +15,24 @@ object Changelog {
 
     val releases = listOf(
         Release(
+            6001, "0.6.0-alpha",
+            listOf(
+                "DriveSentinel, a fork of Gearslip, with a new look: blue light and dark themes that follow the car's day and night.",
+                "The bottom bar has Menu at the far left, then the map and the apps you use most, which reorder themselves by use.",
+                "A new menu with line icons and card tiles, and a Home screen with the player, your next appointment, and Home and Work buttons.",
+                "Calls have new screens for an incoming and an ongoing call.",
+                "The notification list has an X on each one, and messages show as a card at the top.",
+                "The map's side card folds away with a tab, and a speaker button mutes the spoken turns.",
+                "Driving mode starts on its own once the car moves, with bigger buttons. The web browser, screen sharing and settings wait until you stop. Choose the speed it starts at.",
+                "While driving, notifications wait until you stop. Calls, alarms, reminders and your favourites still come through.",
+                "While driving, new messages are read aloud, and music search works by voice instead of the keyboard.",
+                "A red alert appears if you go over a speed you set. The screen drops its wallpaper to be calmer.",
+                "When you stop you get a trip summary, and Home offers to take you back to where you parked.",
+                "The assistant can use a free Groq account, remembers your last questions, and can search the web if you allow it. Try \"where did I park\", \"take me to my car\", \"trip summary\" or \"how fast am I going\".",
+                "Spanish wording fixed, such as \"No suena nada\" for no music playing.",
+            ),
+        ),
+        Release(
             4001, "0.4.0-alpha",
             listOf(
                 "The web browser opens on your bookmarks, with the search engine you choose and ads blocked.",
