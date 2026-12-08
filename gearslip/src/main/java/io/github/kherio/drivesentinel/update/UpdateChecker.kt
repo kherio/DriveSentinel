@@ -48,9 +48,10 @@ import java.security.MessageDigest
  * Nothing runs in the background otherwise, and nothing else is sent: the request is the same one
  * a browser makes for the release page. Debug builds never check on their own.
  *
- * On Stable, a new version also installs by itself on Wi-Fi while no car is connected, without
- * Android asking, once Gearslip has installed itself before. Android allows that only to the app
- * that installed the current version, so the first update from a browser download still asks.
+ * With Install automatically on, a new version installs by itself on Wi-Fi while no car is
+ * connected, as soon as the app opens (the check repeats every half hour of opening). Android asks
+ * nothing once DriveSentinel has installed itself before; it allows that only to the app that
+ * installed the current version, so the first update from a browser download still asks.
  *
  * The APK is checked against the size and SHA-256 GitHub lists for it, and Android refuses an
  * update signed with a different key, so a bad download can't replace the app.
@@ -135,7 +136,8 @@ object UpdateChecker {
     fun channel(context: Context): Channel {
         val p = prefs(context)
         p.getString(KEY_CHANNEL, null)?.let { saved -> Channel.entries.firstOrNull { it.name == saved }?.let { return it } }
-        return if (p.getBoolean(KEY_BETA, false)) Channel.ALPHA else Channel.STABLE
+        // Every DriveSentinel release is still a pre-release, so Stable would never find one.
+        return Channel.ALPHA
     }
 
     /**
@@ -151,8 +153,11 @@ object UpdateChecker {
         if (autoCheckEnabled(context) && !BuildConfig.DEBUG) check(context)
     }
 
-    private fun dueForCheck(context: Context) =
-        !BuildConfig.DEBUG && autoCheckEnabled(context) && System.currentTimeMillis() - prefs(context).getLong(KEY_CHECKED_AT, 0) >= DAY_MS
+    private fun dueForCheck(context: Context, every: Long = DAY_MS) =
+        !BuildConfig.DEBUG && autoCheckEnabled(context) && System.currentTimeMillis() - prefs(context).getLong(KEY_CHECKED_AT, 0) >= every
+
+    /** With automatic installs on, opening the app looks again after this long, so a new release isn't a day away. */
+    private const val OPEN_CHECK_MS = 30 * 60 * 1000L
 
     /** Gearslip came to the front: check if a day has passed, and finish an install that waited on permission. */
     fun onAppOpened(context: Context) {
@@ -167,21 +172,21 @@ object UpdateChecker {
         val forCar = (context as? Activity)?.intent?.action in
             setOf(UsbManager.ACTION_USB_ACCESSORY_ATTACHED, WirelessAuto.ACTION_CAR_NEARBY)
         if (current is State.Ready) {
-            if (!forCar) installQuietly(context.applicationContext, current.release)
+            if (!forCar) installQuietly(context.applicationContext, current.release, onOpen = true)
             return
         }
-        if (current != State.Idle) return
+        if (current != State.Idle && current != State.UpToDate) return
         // A release found earlier still shows after Android closed the app.
         savedRelease(context)?.let { flow.value = State.Available(it) }
         val app = context.applicationContext
-        if (dueForCheck(context)) {
+        if (dueForCheck(context, if (silentEnabled(context)) OPEN_CHECK_MS else DAY_MS)) {
             flow.value = State.Checking
             Thread({
                 flow.value = checkNow(app)
-                (flow.value as? State.Available)?.let { if (!forCar) installQuietly(app, it.release) }
+                (flow.value as? State.Available)?.let { if (!forCar) installQuietly(app, it.release, onOpen = true) }
             }, "gearslip-update").start()
         } else if (!forCar) {
-            savedRelease(app)?.let { installQuietly(app, it) }
+            savedRelease(app)?.let { installQuietly(app, it, onOpen = true) }
         }
     }
 
@@ -306,12 +311,15 @@ object UpdateChecker {
      * three days old. Returns false when it
      * didn't start, so the caller tells the driver the usual way.
      */
-    private fun installQuietly(app: Context, release: Release): Boolean {
+    private fun installQuietly(app: Context, release: Release, onOpen: Boolean = false): Boolean {
+        // Opening the app is the driver's own cue, so it installs at once. After a drive, with the app
+        // closed, a release still waits three days so a bad one can be pulled first.
+        val old = release.publishedAt > 0 && System.currentTimeMillis() - release.publishedAt >= SILENT_HOLD_MS
         val ok = !BuildConfig.DEBUG && autoCheckEnabled(app) && silentEnabled(app) &&
-            channel(app) == Channel.STABLE && !carConnected && onWifi(app) &&
+            !carConnected && onWifi(app) &&
             app.packageManager.canRequestPackageInstalls() &&
             prefs(app).getString(KEY_SILENT_REFUSED, null) != release.version &&
-            release.publishedAt > 0 && System.currentTimeMillis() - release.publishedAt >= SILENT_HOLD_MS
+            (onOpen || old)
         if (!ok) return false
         GearslipLog.i("update: installing ${release.version} without asking")
         val current = flow.value

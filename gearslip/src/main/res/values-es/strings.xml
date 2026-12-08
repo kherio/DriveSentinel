@@ -870,4 +870,6 @@
     <string name="pane_show">Mostrar panel</string>
     <string name="directions_mute">Silenciar indicaciones</string>
     <string name="directions_unmute">Activar indicaciones</string>
+    <string name="update_mode_auto">Instalar automáticamente</string>
+    <string name="update_mode_auto_sub">Al abrir la app, en cuanto haya una versión nueva, con Wi-Fi y sin el coche conectado.</string>
 </resources>
