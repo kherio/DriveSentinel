@@ -162,6 +162,7 @@ internal fun CarNavBar(navigator: CarNavigator) {
     val weatherData = (weather as? WeatherState.Ready)?.data
 
     val pinnedIds by CarSettings.pinnedApps.collectAsState()
+    val hiddenIds by CarSettings.hiddenApps.collectAsState()
     val entries = rememberAllEntries()
     val frame by CarEnvironment.frame.collectAsState()
     val running = rememberRunningApps()
@@ -178,7 +179,8 @@ internal fun CarNavBar(navigator: CarNavigator) {
             val roomForExtraApp = maxWidth >= EXTRA_APP_MIN_WIDTH
             val mediaFallback = AppUsage.startMedia
             val ranked by AppUsage.ranked.collectAsState()
-            val usable = entries.filter { it.componentId != null && it.template?.isNavigation != true && it.builtIn !== BuiltInApps.Exit }
+            // An app hidden under Apps on the phone stays off the bar too, whatever it's used for.
+            val usable = entries.filter { it.componentId != null && it.componentId !in hiddenIds && it.template?.isNavigation != true && it.builtIn !== BuiltInApps.Exit }
                 .associateBy { it.componentId!! }
             val fallback = listOfNotNull(
                 mediaFallback,
