@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import io.github.kherio.drivesentinel.R
+import io.github.kherio.drivesentinel.car.DriveOptions
 import io.github.kherio.drivesentinel.car.theme.DarkStyle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -180,6 +181,7 @@ private fun ServerRow(
     example: String,
     server: CarSettings.Server,
     onSave: (CarSettings.Server) -> Unit,
+    preset: CarSettings.Server? = null,
 ) {
     var editing by remember { mutableStateOf(false) }
     SettingsRow(
@@ -205,6 +207,10 @@ private fun ServerRow(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(hint, style = MaterialTheme.typography.bodyMedium)
+                if (preset != null) TextButton({
+                    url = preset.url
+                    if (model.isBlank()) model = preset.model
+                }) { Text(stringResource(R.string.server_use_groq)) }
                 OutlinedTextField(
                     url, { url = it.trim() },
                     label = { Text(stringResource(R.string.server_address)) },
@@ -586,6 +592,39 @@ val appColors by CarSettings.appColors.collectAsState()
         }
         CarGroup.SOUND -> {
             Toggle(
+                stringResource(R.string.car_driving_mode),
+                CarSettings.drivingMode.collectAsState().value,
+                CarSettings::setDrivingMode,
+                note = stringResource(R.string.car_driving_mode_note),
+            )
+            SettingsDivider()
+            if (CarSettings.drivingMode.collectAsState().value) {
+                val driveContext = androidx.compose.ui.platform.LocalContext.current
+                androidx.compose.runtime.remember(driveContext) { DriveOptions.load(driveContext) }
+                Choice(
+                    stringResource(R.string.drive_threshold),
+                    listOf(4, 7, 10, 15).map { it to "$it km/h" },
+                    DriveOptions.thresholdKmh.collectAsState().value,
+                    DriveOptions::setThreshold,
+                )
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_quiet), DriveOptions.quietNotifications.collectAsState().value, DriveOptions::setQuietNotifications, note = stringResource(R.string.drive_quiet_note))
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_read_aloud), DriveOptions.readAloud.collectAsState().value, DriveOptions::setReadAloud, note = stringResource(R.string.drive_read_aloud_note))
+                SettingsDivider()
+                Choice(
+                    stringResource(R.string.drive_speed_alert),
+                    listOf(0 to stringResource(R.string.drive_speed_off)) + listOf(50, 90, 110, 120, 130).map { it to "$it km/h" },
+                    DriveOptions.speedAlertKmh.collectAsState().value,
+                    DriveOptions::setSpeedAlert,
+                )
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_calm), DriveOptions.calmScreen.collectAsState().value, DriveOptions::setCalmScreen, note = stringResource(R.string.drive_calm_note))
+                SettingsDivider()
+                Toggle(stringResource(R.string.drive_parking), DriveOptions.parkingReminder.collectAsState().value, DriveOptions::setParkingReminder, note = stringResource(R.string.drive_parking_note))
+                SettingsDivider()
+            }
+            Toggle(
                 stringResource(R.string.car_spoken_directions),
                 speakDirections,
                 CarSettings::setSpeakDirections,
@@ -610,7 +649,12 @@ val appColors by CarSettings.appColors.collectAsState()
             SettingsDivider()
             ServerRow(stringResource(R.string.car_speech_server), stringResource(R.string.car_speech_server_note), stringResource(R.string.speech_server_hint), "http://192.168.1.20:8080", speechServer, CarSettings::setSpeechServer)
             SettingsDivider()
-            ServerRow(stringResource(R.string.car_ai_server), stringResource(R.string.car_ai_server_note), stringResource(R.string.ai_server_hint), "http://192.168.1.20:11434", aiServer, CarSettings::setAiServer)
+            ServerRow(stringResource(R.string.car_ai_server), stringResource(R.string.car_ai_server_note), stringResource(R.string.ai_server_hint), "http://192.168.1.20:11434", aiServer, CarSettings::setAiServer,
+                preset = CarSettings.Server("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", ""))
+            SettingsDivider()
+            val searchContext = androidx.compose.ui.platform.LocalContext.current
+            androidx.compose.runtime.remember(searchContext) { DriveOptions.load(searchContext) }
+            Toggle(stringResource(R.string.drive_assistant_search), DriveOptions.assistantSearch.collectAsState().value, DriveOptions::setAssistantSearch, note = stringResource(R.string.drive_assistant_search_note))
             SettingsDivider()
             Toggle(stringResource(R.string.car_app_commands), appCommands, CarSettings::setAppCommands, note = stringResource(R.string.car_app_commands_note))
         }

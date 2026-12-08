@@ -250,3 +250,45 @@ private fun PlaceButton(label: String, icon: ImageVector, set: Boolean, enabled:
         }
     }
 }
+
+/**
+ * Where the car was left after the last drive, with a way back to it and a way to forget it.
+ * Gone after a day, or once the driver sets off again. Nothing when the reminder is off.
+ */
+@Composable
+internal fun ParkingCard(frame: CarEnvironment.Frame, modifier: Modifier = Modifier) {
+    val parked by DriveOptions.parked.collectAsState()
+    val enabled by DriveOptions.parkingReminder.collectAsState()
+    val driving by DrivingMode.active.collectAsState()
+    val spot = parked ?: return
+    if (!enabled || driving || System.currentTimeMillis() - spot.at > PARKING_KEEP_MS) return
+    val navigator = LocalCarNavigator.current
+    val entries = rememberAllEntries()
+    val lastNav by CarSettings.lastNav.collectAsState()
+    val navApps = entries.filter { it.template?.isNavigation == true }
+    val map = (navApps.firstOrNull { it.componentId == lastNav } ?: navApps.firstOrNull())?.template
+    val scheme = MaterialTheme.colorScheme
+    val minutes = ((System.currentTimeMillis() - spot.at) / 60_000L).toInt().coerceAtLeast(0)
+    val ago = if (minutes < 60) stringResource(R.string.parking_ago_min, minutes) else stringResource(R.string.parking_ago_hours, minutes / 60)
+    PanelCard(modifier) {
+        Row(Modifier.padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.parking_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(ago, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+            }
+            androidx.compose.material3.TextButton(
+                onClick = {
+                    val app = map ?: return@TextButton
+                    CarServices.connectNav(app, frame, "${spot.lat},${spot.lon}")
+                    navigator.home()
+                },
+                enabled = map != null,
+            ) { Text(stringResource(R.string.parking_go), style = MaterialTheme.typography.titleMedium) }
+            androidx.compose.material3.IconButton(onClick = { DriveOptions.clearParking() }) {
+                Icon(Icons.Filled.Close, stringResource(R.string.parking_dismiss))
+            }
+        }
+    }
+}
+
+private const val PARKING_KEEP_MS = 24 * 60 * 60_000L

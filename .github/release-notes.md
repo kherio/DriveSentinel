@@ -1,12 +1,12 @@
 DriveSentinel, a fork of Gearslip. Alpha software: set it up while parked.
 
-First DriveSentinel release, with a redesigned car screen:
+- Redesigned car screen: blue light and dark themes that follow the car's day and night, a bottom bar with the map and your most used apps, a card-tile menu, and a Home screen with the player, next appointment and Home / Work buttons.
+- New call screens, and a notification list where each one can be removed.
+- The map's side card folds away, and a speaker button mutes the spoken turns.
+- Driving mode: starts when the car moves, with bigger buttons. The browser, screen sharing and settings wait until you stop.
+- While driving: notifications are held until you stop (calls, alarms and favourites still come through), messages are read aloud, music search works by voice, and an optional speed alert and calmer screen.
+- After the drive: a trip summary, and a parking reminder with a way back to the car.
+- Assistant: connect your own AI server or a free Groq key for conversation, with short memory and optional web search. New voice commands: "where did I park", "take me to my car", "trip summary", "how fast am I going".
+- Spanish wording fixes.
 
-- Blue light and dark themes that switch automatically with the car's day/night state (phone colours still selectable).
-- Bottom bar: Menu at the far left, then the map and the apps you use most, which reorder themselves by use.
-- New menu with consistent line icons and card tiles.
-- Music screen with named Like, Shuffle, Repeat and Queue keys on wide screens.
-- Driving view: solid turn card, larger map buttons, and a small player card over the map.
-- New Panel: player, next calendar appointment, and Home / Work buttons (set the addresses under Saved places on the phone).
-
-Not every screen size has been tested; please report layouts that look wrong.
+Not tested in a car yet; please report problems and layouts that look wrong.

@@ -160,6 +160,8 @@ internal fun RunningSlot.isShowing(current: CarScreen): Boolean = when (this) {
  * throw away the route or restart the session - otherwise a fresh launch.
  */
 internal fun openApp(entry: Entry, slot: RunningSlot?, navigator: CarNavigator, frame: CarEnvironment.Frame) {
+    // Reading, typing and watching wait for the car to stop.
+    if (DrivingMode.blocks(entry)) return DrivingMode.explain()
     countUse(entry)
     when (slot) {
         RunningSlot.NAV -> navigator.home()

@@ -170,6 +170,7 @@ private fun NotificationRow(n: CarNotification, onReply: (CarNotification) -> Un
                     Text(stringResource(R.string.crumb_reply), Modifier.padding(start = 8.dp))
                 }
             }
+            GsIconButton(Icons.Filled.Close, stringResource(R.string.notif_remove), { CarNotifications.remove(n.key) })
         }
     }
 }

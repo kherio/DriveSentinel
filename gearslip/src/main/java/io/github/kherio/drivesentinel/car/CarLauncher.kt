@@ -358,10 +358,11 @@ fun CarLauncher() {
         onDispose { if (CarKeys.knobTaker === taker) CarKeys.knobTaker = null }
     }
 
+    val driving by DrivingMode.active.collectAsState()
     Box(Modifier.fillMaxSize()) {
     AppsWallpaper()
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = if (LocalShortScreen.current) 108.dp else 124.dp),
+        columns = GridCells.Adaptive(minSize = (if (LocalShortScreen.current) 108.dp else 124.dp) + if (driving) 24.dp else 0.dp),
         state = gridState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -398,6 +399,10 @@ private fun AppsWallpaper() {
     val mode by CarWallpaper.mode.collectAsState()
     val background = MaterialTheme.colorScheme.background
     val dark = background.luminance() < 0.5f
+    // A busy picture is one more thing to look at: while driving it makes way for the plain colour.
+    val driving by DrivingMode.active.collectAsState()
+    val calm by DriveOptions.calmScreen.collectAsState()
+    if (driving && calm) return
     when (mode) {
         CarWallpaper.Mode.OFF -> Unit
         CarWallpaper.Mode.PHOTO -> {

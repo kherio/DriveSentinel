@@ -53,6 +53,7 @@ object AssistantCommands {
         mediaCommand(heard)?.let { return it }
         navCommand(navigator, heard)?.let { return it }
         infoCommand(heard)?.let { return it }
+        driveCommand(context, navigator, frame, heard)?.let { return it }
         if (fromApp && (after(heard, CALL_TRIGGERS) != null || GIVE_A_CALL.matches(heard))) {
             return "Calls can't be started from another app."
         }
@@ -334,6 +335,34 @@ object AssistantCommands {
             }
         }
         else -> null
+    }
+
+    /** What the driving mode knows: where the car was left, the last trip, the speed now. */
+    private suspend fun driveCommand(context: Context, navigator: CarNavigator, frame: CarEnvironment.Frame, heard: String): String? {
+        val parked = DriveOptions.parked.value
+        return when {
+            heard.startsWith("where did i park") || heard.startsWith("where is my car") || heard.startsWith("where s my car") -> {
+                if (parked == null) "I don't know where you parked."
+                else {
+                    val minutes = ((System.currentTimeMillis() - parked.at) / 60_000L).toInt().coerceAtLeast(0)
+                    if (minutes < 60) "You parked $minutes minutes ago. Say take me to my car." else "You parked ${minutes / 60} hours ago. Say take me to my car."
+                }
+            }
+            heard in setOf("take me to my car", "navigate to my car", "go to my car", "find my car", "take me to the car") -> {
+                if (parked == null) return "I don't know where you parked."
+                val navApps = allEntries(context).filter { it.template?.isNavigation == true }
+                val map = (navApps.firstOrNull { it.componentId == CarSettings.lastNav.value } ?: navApps.firstOrNull())?.template
+                    ?: return "There's no map app to use."
+                CarServices.connectNav(map, frame, "${parked.lat},${parked.lon}")
+                navigator.home()
+                "Taking you to your car."
+            }
+            "trip summary" in heard || "how was the trip" in heard || "how was my trip" in heard || "how was the drive" in heard ->
+                DrivingMode.lastSummary ?: "There's no trip to summarise yet."
+            "how fast" in heard && ("going" in heard || "driving" in heard) ->
+                io.github.kherio.drivesentinel.notify.CarMotion.kmh.let { if (it <= 0) "I can't tell your speed right now." else "$it kilometres an hour." }
+            else -> null
+        }
     }
 
     private fun infoCommand(heard: String): String? = when {
