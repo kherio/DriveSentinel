@@ -1,5 +1,7 @@
 DriveSentinel, a fork of Gearslip. Alpha software: set it up while parked.
 
+- The app can update itself: when you open it, it looks for a newer version and installs it (turn on Install automatically under Updates).
+- The bottom bar no longer shows apps you hid under Apps.
 - The small player now sits in the bottom-right corner of the map, with smaller map buttons above it.
 - Redesigned car screen: blue light and dark themes that follow the car's day and night, a bottom bar with the map and your most used apps, a card-tile menu, and a Home screen with the player, next appointment and Home / Work buttons.
 - New call screens, and a notification list where each one can be removed.
