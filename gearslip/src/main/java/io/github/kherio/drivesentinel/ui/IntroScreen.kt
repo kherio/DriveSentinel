@@ -530,7 +530,7 @@ private fun Ui.UpdatesCard() {
 private fun Ui.DoneCard(onOpenWhatsNew: () -> Unit) {
     // Padded inside the rounded clip, so the words and chip never touch the edge.
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(cq(3f))).clickable(onClick = onOpenWhatsNew).padding(horizontal = cq(2.4f), vertical = cq(2f))) {
-        Label("What's new", "Every change in 0.5, and in each release before it.") { Chip("Open", tone, onTone) }
+        Label("What's new", "Every change in ${io.github.kherio.drivesentinel.BuildConfig.VERSION_NAME}, and in each release before it.") { Chip("Open", tone, onTone) }
     }
 }
 
