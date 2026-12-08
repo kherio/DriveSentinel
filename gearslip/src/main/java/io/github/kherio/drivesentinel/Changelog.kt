@@ -15,6 +15,14 @@ object Changelog {
 
     val releases = listOf(
         Release(
+            6031, "0.6.3-alpha",
+            listOf(
+                "The app can update itself: when you open it, it looks for a newer version and installs it. Turn on Install automatically under Updates.",
+                "The small player now sits in the bottom corner of the map, with smaller map buttons above it.",
+                "The bottom bar no longer shows apps you hid under Apps.",
+            ),
+        ),
+        Release(
             6001, "0.6.0-alpha",
             listOf(
                 "DriveSentinel, a fork of Gearslip, with a new look: blue light and dark themes that follow the car's day and night.",
