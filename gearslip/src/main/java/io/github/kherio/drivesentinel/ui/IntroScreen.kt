@@ -518,7 +518,7 @@ private fun Ui.UpdatesCard() {
         Option(!auto, "Tell me first", "A notification says a new version is ready.") {
             auto = false; UpdateChecker.setSilentEnabled(context, false); UpdateChecker.setAutoCheckEnabled(context, true)
         }
-        Option(auto, "Install automatically", "Three days after release, on Wi-Fi with no car connected.") { askInstall() }
+        Option(auto, "Install automatically", "When you open the app, as soon as a new version is out, on Wi-Fi and with no car connected.") { askInstall() }
     }
     Text(
         "Every update comes from DriveSentinel's GitHub releases and is checked before it installs.",

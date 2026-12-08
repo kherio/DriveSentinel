@@ -870,6 +870,8 @@
     <string name="pane_show">Mostrar panel</string>
     <string name="directions_mute">Silenciar indicaciones</string>
     <string name="directions_unmute">Activar indicaciones</string>
+    <string name="update_mode_auto">Instalar automáticamente</string>
+    <string name="update_mode_auto_sub">Al abrir la app, en cuanto haya una versión nueva, con Wi-Fi y sin el coche conectado.</string>
     <string name="notif_remove">Quitar notificación</string>
     <string name="car_driving_mode">Modo conducción</string>
     <string name="car_driving_mode_note">Botones más grandes mientras el coche se mueve; el navegador, compartir pantalla y los ajustes esperan a que pare.</string>
