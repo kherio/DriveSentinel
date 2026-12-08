@@ -238,7 +238,14 @@ private val LocalOverMap = androidx.compose.runtime.compositionLocalOf { false }
 
 /** The size of a round button: bigger over the map, where it is pressed while driving. */
 @Composable
-internal fun mapButtonSize() = if (LocalShortScreen.current) ICON_BUTTON_SIZE else MAP_BUTTON_SIZE
+internal fun mapButtonSize() = when {
+    LocalCompactButtons.current -> COMPACT_BUTTON_SIZE
+    LocalShortScreen.current -> ICON_BUTTON_SIZE
+    else -> MAP_BUTTON_SIZE
+}
+
+/** Set for the stack of map buttons while the small player has the corner under them. */
+private val LocalCompactButtons = androidx.compose.runtime.compositionLocalOf { false }
 
 @Composable
 internal fun RightEdgeControls(
@@ -285,12 +292,18 @@ internal fun RightEdgeControls(
         animationSpec = androidx.compose.animation.core.tween(if (visible) 150 else 500),
         label = "mapControls",
     )
+    // With the small player in the corner, the stack under the app's row shrinks to end above it.
+    val miniPlayer = LocalMiniPlayerInset.current
+    val compact = miniPlayer > 0.dp
+    // Keeps the smaller buttons centred under the full-size one at the end of the row above.
+    val inset = if (compact) (mapButtonSize() - COMPACT_BUTTON_SIZE) / 2 else 0.dp
+    val stackModifier = Modifier.padding(horizontal = inset)
     androidx.compose.runtime.CompositionLocalProvider(LocalOverMap provides true) {
         Column(
             modifier
                 // Clear of the nav bar's row even while it's hidden, so the buttons don't jump or
                 // wrap differently each time it slides in or out.
-                .padding(bottom = maxOf(0.dp, LocalNavBarRow.current - LocalNavBarInset.current))
+                .padding(bottom = maxOf(0.dp, LocalNavBarRow.current - LocalNavBarInset.current) + miniPlayer)
                 .alpha(alpha)
                 .focusRequester(knobFocus)
                 .focusGroup()
@@ -330,18 +343,20 @@ internal fun RightEdgeControls(
                     actions.forEach { ActionButton(it) }
                 }
             }
-            // The map app's own mute doesn't reach DriveSentinel's spoken turns, so this does.
-            if (LocalSpeakerButton.current && !(folded && open)) SpeakerButton()
-            if (mapActions.isNotEmpty() && !(folded && open)) {
-                // Wraps into a second column on a short screen: a 1280x480 SOOEMAKA had the last
-                // buttons under the nav bar, out of reach.
-                androidx.compose.foundation.layout.FlowColumn(
-                    mapActionsModifier,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    itemHorizontalAlignment = alignment,
-                ) {
-                    mapActions.forEach { ActionButton(it) }
+            androidx.compose.runtime.CompositionLocalProvider(LocalCompactButtons provides compact) {
+                // The map app's own mute doesn't reach DriveSentinel's spoken turns, so this does.
+                if (LocalSpeakerButton.current && !(folded && open)) androidx.compose.foundation.layout.Box(stackModifier) { SpeakerButton() }
+                if (mapActions.isNotEmpty() && !(folded && open)) {
+                    // Wraps into a second column on a short screen: a 1280x480 SOOEMAKA had the last
+                    // buttons under the nav bar, out of reach.
+                    androidx.compose.foundation.layout.FlowColumn(
+                        mapActionsModifier.then(stackModifier),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        itemHorizontalAlignment = alignment,
+                    ) {
+                        mapActions.forEach { ActionButton(it) }
+                    }
                 }
             }
         }
@@ -363,7 +378,7 @@ private fun SpeakerButton() {
         DirectionsVoice::toggleMuted,
         colors = if (muted) GsColors(scheme.primary, scheme.onPrimary) else GsColors(scheme.surfaceContainer, scheme.onSurface),
         size = mapButtonSize(),
-        iconSize = ICON_BUTTON_GLYPH,
+        iconSize = glyphSize(),
         shape = androidx.compose.foundation.shape.CircleShape,
         modifier = Modifier.gsPanelShadow(androidx.compose.foundation.shape.CircleShape),
     )
@@ -443,7 +458,7 @@ internal fun ActionButton(action: Action, large: Boolean = false, modifier: Modi
         } else if (title.isEmpty()) {
             // Every icon-only button - back, settings, the map's zoom and locate - is the same size.
             androidx.compose.foundation.layout.Box(Modifier.size(buttonSize), contentAlignment = Alignment.Center) {
-                if (hasGlyph) CarGlyph(action.icon, Modifier.size(ICON_BUTTON_GLYPH), standardFor(action))
+                if (hasGlyph) CarGlyph(action.icon, Modifier.size(glyphSize()), standardFor(action))
             }
         } else {
             // As tall as the round icon buttons beside it, so a "Search" pill in a row of them
@@ -667,3 +682,7 @@ private fun androidx.compose.ui.graphics.ImageBitmap.isPlainWhite(): Boolean {
 internal val ICON_BUTTON_SIZE = 54.dp
 private val MAP_BUTTON_SIZE = 62.dp
 private val ICON_BUTTON_GLYPH = 30.dp
+private val COMPACT_BUTTON_SIZE = 48.dp
+
+@Composable
+private fun glyphSize() = if (LocalCompactButtons.current) 26.dp else ICON_BUTTON_GLYPH
