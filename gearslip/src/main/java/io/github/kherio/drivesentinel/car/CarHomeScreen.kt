@@ -155,11 +155,10 @@ fun CarHome() {
             enter = androidx.compose.animation.slideInVertically(tween(220)) { it / 2 } + androidx.compose.animation.fadeIn(tween(180)),
             exit = androidx.compose.animation.slideOutVertically(tween(160)) { it / 2 } + androidx.compose.animation.fadeOut(tween(120)),
         ) {
-            val buttons = mapButtonSize() + CARD_GAP
             MiniPlayer(
                 now,
                 Modifier
-                    .padding(end = buttons + CARD_GAP, bottom = LocalNavBarInset.current + CARD_GAP)
+                    .padding(end = CARD_GAP, bottom = LocalNavBarInset.current + CARD_GAP)
                     .width(MINI_PLAYER_WIDTH)
                     .height(MINI_PLAYER_HEIGHT),
             )
